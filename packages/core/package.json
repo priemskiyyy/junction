@@ -19,7 +19,16 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/declare-intents",
+    "skills/junction-runtime",
+    "skills/consume-intents",
+    "skills/bind-accounts",
+    "skills/persist-intents",
+    "skills/write-source",
+    "skills/test-intents",
+    "skills/debug-intents",
+    "skills/migrate-to-junction"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -57,7 +66,8 @@
     "branch",
     "appsflyer",
     "typescript",
-    "junction"
+    "junction",
+    "tanstack-intent"
   ],
   "homepage": "https://priemskiyyy.github.io/junction/",
   "peerDependencies": {
