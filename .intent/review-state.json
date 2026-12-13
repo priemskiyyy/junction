@@ -567,6 +567,18 @@
       "evidence": [
         "Changed: _artifacts/domain_map.yaml, _artifacts/skill_spec.md, _artifacts/skill_tree.yaml, packages/adapters/adjust/skills/adjust-source/SKILL.md, packages/adapters/appsflyer-v6/skills/appsflyer-v6-source/SKILL.md, packages/adapters/appsflyer/skills/appsflyer-source/SKILL.md, packages/adapters/branch/skills/branch-source/SKILL.md, packages/adapters/detour/skills/detour-source/SKILL.md, packages/adapters/expo-notifications/skills/expo-notifications-source/SKILL.md, packages/adapters/expo-quick-actions/skills/expo-quick-actions-source/SKILL.md, packages/adapters/react-native/skills/linking-source/SKILL.md, packages/core/skills/bind-accounts/SKILL.md, packages/core/skills/consume-intents/SKILL.md, packages/core/skills/debug-intents/SKILL.md, packages/core/skills/debug-intents/references/events.md, packages/core/skills/declare-intents/SKILL.md, packages/core/skills/declare-intents/references/url-grammar.md, packages/core/skills/junction-runtime/SKILL.md, packages/core/skills/migrate-to-junction/SKILL.md, packages/core/skills/persist-intents/SKILL.md, packages/core/skills/test-intents/SKILL.md, packages/core/skills/write-source/SKILL.md, packages/react/skills/react-intents/SKILL.md at f5c47f3c297d0e0c3d176dc46394977271432ca1"
       ]
+    },
+    "source:CONTRIBUTING.md": {
+      "fingerprint": "52b74cd915daf60289a8eb46d516cc3765011678c44f4a0abd88c6420a1281b7",
+      "snapshot": {
+        "CONTRIBUTING.md": "14b43d385f07c905894385df0d7d57caf34b0101cfa25eaf6323711bbfd3361f"
+      },
+      "head": "9cf79442e89849883d45f3c33df8518c1562fe18",
+      "outcome": "no-change",
+      "reason": "Contributor guide and check script only; no skill teaches them",
+      "evidence": [
+        "Changed: CONTRIBUTING.md at 9cf79442e89849883d45f3c33df8518c1562fe18"
+      ]
     }
   }
 }
