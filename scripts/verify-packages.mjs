@@ -34,6 +34,9 @@ const rootManifest = readJson(path.join(workspace, "package.json"));
 const CORE = "@priemskiyyy/junction";
 const PACKED = ["README.md", "LICENSE", "package.json"];
 
+// The TanStack Intent skills a package lists in `files`, markdown only.
+const SKILL_FILE = /^skills\/[\w-]+\/(?:SKILL|references\/[\w-]+)\.md$/;
+
 const packages = ["packages", "packages/adapters", "packages/integrations"]
   .flatMap((group) =>
     readdirSync(path.join(workspace, group)).map((directory) => ({
@@ -141,7 +144,9 @@ const getTarballProblems = ({ manifest }, files) => {
       `packs no ${target}, which its exports point at`,
     ]),
     ...files.map((file) => [
-      !PACKED.includes(file) && !file.startsWith("dist/"),
+      !PACKED.includes(file) &&
+        !file.startsWith("dist/") &&
+        !SKILL_FILE.test(file),
       `packs ${file}, which is for this repository only`,
     ]),
     ...files.map((file) => [
