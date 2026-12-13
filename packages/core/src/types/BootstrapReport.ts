@@ -1,7 +1,8 @@
 /**
  * What `start()` resolves with once the startup work settled: the storage's
- * restoration and each source's launch read. It never waits for a deferred
- * link.
+ * restoration and each source's launch read. It waits for a deferred link
+ * only when a source resolves one in its launch read, never past
+ * `timeout.initial`.
  *
  * @example
  * ```ts

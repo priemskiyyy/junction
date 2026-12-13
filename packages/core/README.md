@@ -132,14 +132,14 @@ export const junction = new Junction({
 - A persistent handler runs only after its lease is stored, and only if its consumer is still the owner, the identity still matches and the intent has not expired. An intent whose lease was stored when the process ended comes back `interrupted` with `PROCESS_RESTARTED`: its effect may have happened, so Junction never replays it, and `retry(id)` is your decision.
 - A settled outcome is final in memory at once. When its write fails, `junction.storage.status` reads `unconfirmed` and `junction.storage.flush()` retries the write, never the handler; until a write succeeds, persistent intents wait with `storage`.
 - On restart, what the sources observe while the stored inbox restores waits for it. A corrupt or newer snapshot, or a failed read, blocks the storage instead of starting empty: persistent intents are refused with `storage-unavailable` until `junction.storage.reset()`. A stored intent its definition no longer accepts (another `version`, a payload `persist.schema` refuses) is quarantined with a diagnostic.
-- Every storage call has a bound, `timeout.storage`, 10 seconds by default. A read past it blocks the storage, as a failed read does, so a storage that never answers cannot hold every intent back. A write past it counts as failed, since it may still commit: persistent intents wait with `storage` and memory intents run, and the late write stays the only one in flight, so writes never overtake each other.
+- Every storage read and write has a bound, `timeout.storage`, 10 seconds by default. A read past it blocks the storage, as a failed read does, so a storage that never answers cannot hold every intent back. A write past it counts as failed, since it may still commit: persistent intents wait with `storage` and memory intents run, and the late write stays the only one in flight, so writes never overtake each other.
 - Deadlines survive a restart unchanged. Junction time starts no earlier than the last write's and moves on from there, so a clock set back since then extends no deadline and stops none.
 - `persist.schema` validates the payload as stored. A schema whose input differs from its output, such as one with a `transform`, needs a separate stored schema; an admission `persist.schema` would refuse is rejected at once, not after a restart.
 - No ordering of local storage and arbitrary effects gives exactly-once side effects. Where it matters, make the effect idempotent.
 
 ## Lifecycle
 
-- `start()` attaches every source synchronously, restores the stored inbox, and resolves once the storage and each launch read settled or timed out. It never rejects and never waits for a deferred link.
+- `start()` attaches every source synchronously, restores the stored inbox, and resolves once the storage and each launch read settled or timed out. It never rejects, and waits for a deferred link only when a source resolves one in its launch read, never past `timeout.initial`.
 - `dispatch(name, input, options?)` admits an intent your application raises itself; `inspect(source, input)` explains what an input would become without admitting it.
 - `dispose()` detaches every source, invalidates the running attempt and silences late callbacks. It never shuts an SDK down.
 - `now` is the one clock Junction reads, `Date.now` by default.

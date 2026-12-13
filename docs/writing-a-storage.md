@@ -35,7 +35,7 @@ export const mapStorage: InboxStorage = {
 
 Junction serializes the writes and coalesces the changes made while one is in flight, so every write carries every earlier change. It never writes from two places: only one Junction may write to one storage, which is documented, not detected.
 
-Every call has a bound, `timeout.storage`: a read past it blocks the storage, and a write past it counts as failed and stays the one write in flight.
+Every read and write has a bound, `timeout.storage`: a read past it blocks the storage, and a write past it counts as failed and stays the one write in flight.
 
 ## The snapshot
 

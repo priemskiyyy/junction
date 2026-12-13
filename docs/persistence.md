@@ -59,7 +59,7 @@ A failed read, a corrupt snapshot or one from a newer version **blocks** the sto
 
 ## The bound on every call
 
-Every storage call has a bound, `timeout.storage`, 10 seconds by default:
+Every read and write has a bound, `timeout.storage`, 10 seconds by default:
 
 - a **read** past it blocks the storage, as a failed read does, so a storage that never answers cannot hold every launch link back;
 - a **write** past it counts as failed, since it may still commit. Persistent intents wait with `storage` and memory intents run, and the late write stays the only one in flight, so a newer snapshot never lands before an older one.

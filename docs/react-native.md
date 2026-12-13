@@ -33,7 +33,7 @@ export const app = new Junction({
 app.start();
 ```
 
-`start()` attaches every source synchronously and resolves once each launch read settled or timed out; it never waits for a deferred link. Consume the intents in the screens that own them with [`useIntent`](/react), and make readiness honest: a screen that cannot navigate yet is `ready: false`, or reads your navigation's readiness.
+`start()` attaches every source synchronously and resolves once each launch read settled or timed out, so it waits for a deferred link only when a source resolves one in its launch read, never past `timeout.initial`. Consume the intents in the screens that own them with [`useIntent`](/react), and make readiness honest: a screen that cannot navigate yet is `ready: false`, or reads your navigation's readiness.
 
 ## Expo
 
