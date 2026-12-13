@@ -1,0 +1,572 @@
+{
+  "schemaVersion": 1,
+  "baseline": "f5c47f3c297d0e0c3d176dc46394977271432ca1",
+  "items": {
+    "skill:packages/adapters/adjust/skills/adjust-source/SKILL.md": {
+      "fingerprint": "c094e445d9bcb3ece81061221e344c37c91b94ede58fe057ad768a35a179e2d4",
+      "snapshot": {
+        "docs/sources/adjust.md": "3d914fb44673bf0390f2a06c2bf7e53969e4e3ae9680c79774410f36779dc0f8",
+        "packages/adapters/adjust/README.md": "cada64936a5f51ce5d026af7eee708108c5bbf853b7f31529b498069b58ca4de",
+        "packages/adapters/adjust/skills/adjust-source/SKILL.md": "a71e6aa592433f2677c90a69542665fcb639dcbb2c2e855ed8975d9c2a1e4a7d",
+        "packages/adapters/adjust/src/adjust.contracts.ts": "6f0dd2d14ddb9637c2e0986f887df805c50e4a571459433c6af28538424767dd",
+        "packages/adapters/adjust/src/adjust.test.ts": "16c76437bd5f644d8d24730add9ccea4763be768e70436a41304740799768a5a",
+        "packages/adapters/adjust/src/adjust.ts": "413da7b8961c3a556dc0f0f820bf7d0944341346b898b13ef97d327da4c45d97",
+        "packages/adapters/adjust/src/fakeAdjust.fixture.ts": "6078d3ed5df107b685a0f7d78c87b0ca7cf309908f759185a6c3a8763fa2f47a",
+        "packages/adapters/adjust/src/types/AdjustConfigLike.ts": "7d06d0418fa03ad99797b21c05e53086180d7c85381c6c50853ffc2238a12ba3",
+        "packages/adapters/adjust/src/types/AdjustDeferredDeeplinkLike.ts": "973fd43d977bb48a25405998fc445cfad10e946174be77c5adf685cb1359bd46",
+        "packages/adapters/adjust/src/types/AdjustInput.ts": "0553d8df8eedc8d027677bb6c3131f101f66d9eadacb605570cee2fc7ba3b1a8"
+      },
+      "head": "f5c47f3c297d0e0c3d176dc46394977271432ca1",
+      "outcome": "updated",
+      "reason": "First batch: 18 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/adapters/adjust/skills/adjust-source/SKILL.md at f5c47f3c297d0e0c3d176dc46394977271432ca1"
+      ]
+    },
+    "skill:packages/adapters/appsflyer-v6/skills/appsflyer-v6-source/SKILL.md": {
+      "fingerprint": "4f31a74a47b56b2b87dec38d4a55c2cf35bdc27c08c72522d8003dc73aa1b2c4",
+      "snapshot": {
+        "docs/sources/appsflyer-v6.md": "44318f97ef47f98a20322bddf5e685854fb23d9fd289d66d23014c2a4bd5c71c",
+        "packages/adapters/appsflyer-v6/README.md": "d3dc6a1952274d46fced86c3a14642a16cda3133996a87327765de918640b1ac",
+        "packages/adapters/appsflyer-v6/skills/appsflyer-v6-source/SKILL.md": "7732ee360f626423d84ca7e131f1e6519aa163a687b1d7138037572dbacba049",
+        "packages/adapters/appsflyer-v6/src/appsFlyer.test.ts": "9e4416e5fb8e05a994fd361c9e38ea1f05199236b831a99ef7e58a5468cd3d80",
+        "packages/adapters/appsflyer-v6/src/appsFlyer.ts": "9edcfb513c72603fb046d94650d72d50461c80e99778bd0e90d2adc05e1d4a67",
+        "packages/adapters/appsflyer-v6/src/fakeAppsFlyer.fixture.ts": "9739abc8e77bfb05c426826e7d1a4b0b31a16a381d6017cd74b98dd39ed487df",
+        "packages/adapters/appsflyer-v6/src/types/AppsFlyerDeepLinkLike.ts": "f00c243f0825a37f9485e5af88ac0e6a03d89166fae52549b848b66d791ac2fe",
+        "packages/adapters/appsflyer-v6/src/types/AppsFlyerInput.ts": "33fbccccde85a0d7a83c91f4f7f7b1f785d85b6633a571bbfc2d2dedbf91bd9d",
+        "packages/adapters/appsflyer-v6/src/types/AppsFlyerLike.ts": "6f931b87c8c3b0171b55292f2b0da76fd9e2167452a3c8d9dca6b00ff2e5dcc2",
+        "packages/adapters/appsflyer-v6/src/types/AppsFlyerSourceOptions.ts": "a961fb36222fc3ed2efc99c28b043a8f797609c43221491532ef9fe082bd9473",
+        "packages/adapters/appsflyer-v6/src/utils/constants/appsFlyer.ts": "63e04c6f7e1f1cec2372c61bbd105abe37e822068a38b320ab85b887e309a6e3"
+      },
+      "head": "f5c47f3c297d0e0c3d176dc46394977271432ca1",
+      "outcome": "updated",
+      "reason": "First batch: 18 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/adapters/appsflyer-v6/skills/appsflyer-v6-source/SKILL.md at f5c47f3c297d0e0c3d176dc46394977271432ca1"
+      ]
+    },
+    "skill:packages/adapters/appsflyer/skills/appsflyer-source/SKILL.md": {
+      "fingerprint": "d1b939e1dc5f8bc74e1797655d363767c3aa89db9685a0e5f201ad7dd9e720c0",
+      "snapshot": {
+        "docs/sources/appsflyer.md": "76a14ea35819a3a2575fdffdad44aff706f2f1d2ada15292971351b4db2675d8",
+        "packages/adapters/appsflyer/README.md": "4da8877c6189138b00e56479a5a630f5d342084cbfc7ae90cad692db68d21ede",
+        "packages/adapters/appsflyer/skills/appsflyer-source/SKILL.md": "16d999121d79445ebffab8d7669673972475f6feccd5e11f41b3659745fd3533",
+        "packages/adapters/appsflyer/src/appsFlyer.test.ts": "c3e8820aeca53a2289e8a8b8afa67c2a3107cd29ecd9c2e90f4e95bd8dfd299b",
+        "packages/adapters/appsflyer/src/appsFlyer.ts": "222747919abbdc2985441061e9dcfd63b737e30f66fb71879c8ac14eadf17047",
+        "packages/adapters/appsflyer/src/fakeAppsFlyer.fixture.ts": "369bb30d83b8902cf950b777a3fe06c414e741294cbf7cefd3769b74020f0cab",
+        "packages/adapters/appsflyer/src/types/AppsFlyerDeepLinkLike.ts": "4fe48f311ba0eaf3d7a2cddb6be9138c89c1dcdade49c3602fc0326722a2617c",
+        "packages/adapters/appsflyer/src/types/AppsFlyerInput.ts": "33fbccccde85a0d7a83c91f4f7f7b1f785d85b6633a571bbfc2d2dedbf91bd9d",
+        "packages/adapters/appsflyer/src/types/AppsFlyerLike.ts": "70361ff31cf763444256aba6e03d19d55c177d4e5cc61331637c97fc1559e412",
+        "packages/adapters/appsflyer/src/types/AppsFlyerSourceOptions.ts": "9bd42660e015c20083bbb68bf2b6b3e54f214efd0adf57e1ac85806057256fb2",
+        "packages/adapters/appsflyer/src/utils/constants/appsFlyer.ts": "61bdbe17ef5567f61e060d3dd3efbe18debd3fda0ae596876b2d9476cd5adbed"
+      },
+      "head": "f5c47f3c297d0e0c3d176dc46394977271432ca1",
+      "outcome": "updated",
+      "reason": "First batch: 18 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/adapters/appsflyer/skills/appsflyer-source/SKILL.md at f5c47f3c297d0e0c3d176dc46394977271432ca1"
+      ]
+    },
+    "skill:packages/adapters/branch/skills/branch-source/SKILL.md": {
+      "fingerprint": "aade4438ffbfe5abe0f5976fd41104dca1b931a5e0af39b1e02aa014136d8e2f",
+      "snapshot": {
+        "docs/sources/branch.md": "e8cc98adec7163f23ff975ec1bba6e0beef1bce28f3e7270af50c9fd5a2d02e5",
+        "packages/adapters/branch/README.md": "8bc1c6763a3127086e505fac1356463577c1a9d557856fb685e3c87b3262f987",
+        "packages/adapters/branch/skills/branch-source/SKILL.md": "82ed268d9326aa0e8b805247aa4927a9087e1489d547068dac50f4be39ad98bb",
+        "packages/adapters/branch/src/branch.test.ts": "f56fb9acddfbfdd7885139f188f3415fa1a8df5d28c8e9bc0728f8b23be5339a",
+        "packages/adapters/branch/src/branch.ts": "52ab6f20a78c629189b421ea3bc24c237643b1b79b55b6f3b28a78237109e06f",
+        "packages/adapters/branch/src/fakeBranch.fixture.ts": "9db8735529b772f1e5aaf479a716c386970a234b7c8669e0f66953b1cde63e3a",
+        "packages/adapters/branch/src/types/BranchInput.ts": "86d9a4e51cee94c50bdaa997186d3eeb40ffff3054fafc717542fce3cb79e09c",
+        "packages/adapters/branch/src/types/BranchLike.ts": "25487c60527a618fb22db9b4cc67692b48569fb5d79226ca485e4da69f8fe073",
+        "packages/adapters/branch/src/types/BranchOpenEventLike.ts": "37ff30cf5d58b071c6e8ffe06b36de3951504a55452b38e4500fbe98d7979162",
+        "packages/adapters/branch/src/types/BranchSourceOptions.ts": "6be7ad1130a11dc661e7081426c3b9da65537a83028a8f18e7ecf7713919d541",
+        "packages/adapters/branch/src/utils/constants/branch.ts": "f7a21a5177fd86b54f20464a1658a0c282c86f80ea2ac3f22681e2e361b54f06"
+      },
+      "head": "f5c47f3c297d0e0c3d176dc46394977271432ca1",
+      "outcome": "updated",
+      "reason": "First batch: 18 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/adapters/branch/skills/branch-source/SKILL.md at f5c47f3c297d0e0c3d176dc46394977271432ca1"
+      ]
+    },
+    "skill:packages/adapters/detour/skills/detour-source/SKILL.md": {
+      "fingerprint": "b6510f0f784ef86f28dae6de1e13f0cf698df36064199144b7a0b64dcc53f246",
+      "snapshot": {
+        "docs/sources/detour.md": "e1ebcfb2f2e41f9940e156768f50a59d577abee70290c26d94cbe5298a3044a9",
+        "packages/adapters/detour/README.md": "8e2402406e70c2aff02193a2ce531fe373efa21fec08e66f0664216d6d0ce3d2",
+        "packages/adapters/detour/skills/detour-source/SKILL.md": "d2fa7b6def2ff7ef20705841dfa624feea4cbc11daaf4b530338295de49a080c",
+        "packages/adapters/detour/src/detour.contracts.ts": "7b0b9a5f95bd360a9a51820bf70f7bc8fb68a903bd942568f68dd9b1b2d110c8",
+        "packages/adapters/detour/src/detour.test.ts": "8c14319d64e374ba97b1f160a84ee18cd217e7fb828a41977b425f073175a4c4",
+        "packages/adapters/detour/src/detour.ts": "e6c59d824359398d863494a1994486e53907b554fbfc589646208d76b21073ab",
+        "packages/adapters/detour/src/fakeDetour.fixture.ts": "a401099ff5328a4f1dca8395361ab5a6eb5139378fe8725222f7c6197d61987c",
+        "packages/adapters/detour/src/types/DetourInput.ts": "89d21627372a81b6dded630ed0c6b5ec5b5cdd505653568f0a9495860f72fab0",
+        "packages/adapters/detour/src/types/DetourLike.ts": "991445d328948e6f07f2779776ee5107115e973b9465185328de9d8ba5a43195",
+        "packages/adapters/detour/src/utils/constants/detour.ts": "2b6031a01bd9d7454350e51e135d3e6fc7437e878f725c7f4c370fd8372294df",
+        "packages/adapters/detour/src/utils/getDetourObservation.ts": "7fadfa0e9f1114f5ce5c0cc92651ee711ce3a308d45906c4469ff9d9e90379da"
+      },
+      "head": "f5c47f3c297d0e0c3d176dc46394977271432ca1",
+      "outcome": "updated",
+      "reason": "First batch: 18 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/adapters/detour/skills/detour-source/SKILL.md at f5c47f3c297d0e0c3d176dc46394977271432ca1"
+      ]
+    },
+    "skill:packages/adapters/expo-notifications/skills/expo-notifications-source/SKILL.md": {
+      "fingerprint": "00dcd077223577e6a81a94bdb3c60c39add1e77aeec8600eefc9c3733950c9fc",
+      "snapshot": {
+        "docs/sources/expo-notifications.md": "0822dfa9202985e094a5e17069690b9658c3d960e3ed01fd71562a9da14dc8dd",
+        "packages/adapters/expo-notifications/README.md": "b83fb1546ff71e247e1ce4a52bdac187718ead236bfa77840732e0cb34becb69",
+        "packages/adapters/expo-notifications/skills/expo-notifications-source/SKILL.md": "404726c9e46f2d08a60d25ee26ba543fa7573334caf407bf0b18b6cc4ec61323",
+        "packages/adapters/expo-notifications/src/fakeNotifications.fixture.ts": "281599bde25cf74c8fe2cc3158f1427d889985a59536f22621c17a1bab7b976d",
+        "packages/adapters/expo-notifications/src/notifications.contracts.ts": "91da8b66969559cda91165ae0782b9d53217ab24a0ab0179885de2906c397966",
+        "packages/adapters/expo-notifications/src/notifications.test.ts": "306afc435a87c0bc23895ade42191dd8a2866737d06a9617f34155aeaf933f71",
+        "packages/adapters/expo-notifications/src/notifications.ts": "d29fcd66fa004a71194aef676a8258370444c5215f74959ff3d58d986b06c1ad",
+        "packages/adapters/expo-notifications/src/types/NotificationPressInput.ts": "8aa1f232ab5bd119d0c7c93ae23620676784fcf124fd19b8371ff5a8e58d92a1",
+        "packages/adapters/expo-notifications/src/types/NotificationResponseLike.ts": "23ffa67b8e34662e0c252c5f7e6da56408606d2afdcfa31d5dc9bb2e6a242f08",
+        "packages/adapters/expo-notifications/src/types/NotificationsLike.ts": "3547ad12927941397b36bd1a289a471aab033926096c7b07eefc2c406790e435",
+        "packages/adapters/expo-notifications/src/types/NotificationsSourceOptions.ts": "67fa4fef51e2edb918ea7f1f5649cdff1866e59ffa3faabcd0758908571af814",
+        "packages/adapters/expo-notifications/src/utils/constants/notifications.ts": "e8610d787dc0dd18ac1ba26dbdd2459d503d8b3846bf5954d51e8db2d18488b8",
+        "packages/adapters/expo-notifications/src/utils/getPressObservation.ts": "4b87958f86692069ab3e5133890c485e0ed9ba4e8aad3a79b599cfd55744a35a"
+      },
+      "head": "f5c47f3c297d0e0c3d176dc46394977271432ca1",
+      "outcome": "updated",
+      "reason": "First batch: 18 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/adapters/expo-notifications/skills/expo-notifications-source/SKILL.md at f5c47f3c297d0e0c3d176dc46394977271432ca1"
+      ]
+    },
+    "skill:packages/adapters/expo-quick-actions/skills/expo-quick-actions-source/SKILL.md": {
+      "fingerprint": "9751c0b4af026f0b3532a3c6e5d0cb412c84f370c4a01d1d5ca94c80e67912ff",
+      "snapshot": {
+        "docs/sources/expo-quick-actions.md": "c3dabb4b12612678d772eeb4ca13eb7d4cf68c214183794c835cd09ba0b763aa",
+        "packages/adapters/expo-quick-actions/README.md": "eb0b3c15bfd557c8e3009eaa361ef571191a86c1b42940f2fa2aad07e3e6e643",
+        "packages/adapters/expo-quick-actions/skills/expo-quick-actions-source/SKILL.md": "44676dfc5b2454d3647260521afe9940e309467d9039fda7831ebf6991db79d4",
+        "packages/adapters/expo-quick-actions/src/fakeQuickActions.fixture.ts": "29224aeca21a2efcb5c518c5d5fbc7d891997e8468e9fda91322e33d4451a917",
+        "packages/adapters/expo-quick-actions/src/quickActions.contracts.ts": "ed01b00d5aaebe5593f744a14012aa5cc6bd025f9bb7eb4b377719e36f6baf18",
+        "packages/adapters/expo-quick-actions/src/quickActions.test.ts": "066532356ecf2d957860a9de6652cfe34c5daa8536ba203ec67f549b795de14b",
+        "packages/adapters/expo-quick-actions/src/quickActions.ts": "585510a6015d4e5443599fb4d3af19334fc3a283f18128f0c63acb5afa33b5c5",
+        "packages/adapters/expo-quick-actions/src/types/QuickActionInput.ts": "95abae2364202f93880abb5a859d17b9380e729a342422ad43e076c649591cee",
+        "packages/adapters/expo-quick-actions/src/types/QuickActionLike.ts": "3d2047675637db1b01e569dd88e7c98af2239b6e2494b9c06abbb51e0491548f",
+        "packages/adapters/expo-quick-actions/src/types/QuickActionsLike.ts": "38fa4f51cf71b81444937adff6596b8b748135aa444a16b953160563f31d5e8f",
+        "packages/adapters/expo-quick-actions/src/utils/getActionObservation.ts": "f6eabf0033db6ed6470b447cabeeb4765f2991979e3ddb9866482cac8520f209"
+      },
+      "head": "f5c47f3c297d0e0c3d176dc46394977271432ca1",
+      "outcome": "updated",
+      "reason": "First batch: 18 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/adapters/expo-quick-actions/skills/expo-quick-actions-source/SKILL.md at f5c47f3c297d0e0c3d176dc46394977271432ca1"
+      ]
+    },
+    "skill:packages/adapters/react-native/skills/linking-source/SKILL.md": {
+      "fingerprint": "789cc7b55f4910c71ab1b4e65f6545ced39864facd345a860a598ecd8c63fa83",
+      "snapshot": {
+        "docs/sources/linking.md": "058fbd21f6b432f05edcb256ac68f89ec8202d94e0081e631807e31eb25f614d",
+        "packages/adapters/react-native/README.md": "f29b593bc0ed3f2e3f1f719fd50dde0520c0efa5254ad4d2c662526b4126e4e8",
+        "packages/adapters/react-native/skills/linking-source/SKILL.md": "203886a90d9c1a74b26f204945babbf7c6d119157615fbd82e3bb85ed1b7750d",
+        "packages/adapters/react-native/src/fakeExpoLinking.fixture.ts": "c0429a4250dea561aea1faa4d341ce42382042a5b59d4304800063d22e0fee0e",
+        "packages/adapters/react-native/src/linking.test.ts": "57ed9738b119a44e3b88de73c1522201c4565e683d712128e279f93c97d2b066",
+        "packages/adapters/react-native/src/linking.ts": "493e860844e44c50ebf6be9520c47f21763e9d365a7268c2449391ebefd97154",
+        "packages/adapters/react-native/src/types/LinkingInput.ts": "5c93c6eabe96b8f74efcd7e2435810aa1a45349e842a1e299b7b2005bc6d5655",
+        "packages/adapters/react-native/src/types/LinkingLike.ts": "ff47f8f73975b1f9c9873234849ae96eb3ccb0f800eadc55496cb00037dea05b",
+        "packages/adapters/react-native/src/types/LinkingSourceOptions.ts": "c8b64f0ee7dafbabbb9579c1c3899f8c0f01399b6281b91a52715d8d29e512c1",
+        "packages/adapters/react-native/src/utils/constants/linking.ts": "8c0f97e3ff9980afbf8b622f29afb24e06ecd36e91a196b250484bfde14e0bdd"
+      },
+      "head": "f5c47f3c297d0e0c3d176dc46394977271432ca1",
+      "outcome": "updated",
+      "reason": "First batch: 18 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/adapters/react-native/skills/linking-source/SKILL.md at f5c47f3c297d0e0c3d176dc46394977271432ca1"
+      ]
+    },
+    "skill:packages/core/skills/bind-accounts/SKILL.md": {
+      "fingerprint": "a9f8c5318d2261183c5408c863110f9851cda8d2c0211a7cdeea5130f8492445",
+      "snapshot": {
+        "docs/identity.md": "0091efd8fdec4c4bfd3523f382e286834cc790caf8017811ce9d2bc1e667d874",
+        "docs/security.md": "7c7908a4d6279e6f0f334ff899e01c5bf120286fdd40678c4e64ab0617cf168c",
+        "packages/core/skills/bind-accounts/SKILL.md": "59973f2181d982369f8bea21946e650a9e4a7043303825be5da41979c883ef2d",
+        "packages/core/src/types/IntentOptions.ts": "02a7f124e012d2a577194977333677a6f9182dd11693c95b61e57c1420e32fdf",
+        "packages/core/src/types/JunctionIdentity.ts": "cae2713459fd9ef46b4677aee1d9f3ca16fbfafd7834887726c2c4021ebcd5aa",
+        "packages/core/src/utils/internal/identity/IdentityBinding.ts": "a287e45ef83faf860281522c8bed0f68e513b25f062af3ee52eb17387f03019c",
+        "packages/core/src/utils/internal/inbox/getBinding.ts": "a0d8f3bc64a8111c5f57acc32b968aa58e9eedac7725652013040404eab66028",
+        "packages/core/src/utils/internal/routes/prepareIntent.ts": "6194e6afbc9b16ebfaae942e85f10880458f412d553441e312519b33c09f21c0"
+      },
+      "head": "f5c47f3c297d0e0c3d176dc46394977271432ca1",
+      "outcome": "updated",
+      "reason": "First batch: 18 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/core/skills/bind-accounts/SKILL.md at f5c47f3c297d0e0c3d176dc46394977271432ca1"
+      ]
+    },
+    "skill:packages/core/skills/consume-intents/SKILL.md": {
+      "fingerprint": "a84cdce551ff65ac466d463c308b6f3149eb110d5ddca0cb05a5923b3098b36c",
+      "snapshot": {
+        "docs/consumers.md": "120c49159d2f33e796defcce4e8724cd5f7422c61d6c5a3f560a73d3634a742f",
+        "docs/execution.md": "29fa2414abd1261a43c7f33df1e42b8609af4aed1b972a4a93a683ceb47bfdb1",
+        "docs/ownership-and-readiness.md": "35fe1c25792512f5be23dccc44a5e470da9cbea2c80c0712b340902afa2d1a03",
+        "packages/core/skills/consume-intents/SKILL.md": "f4792020cb86c595391c31dd2e969fed18468a70da1ef9b1c34eb44bbdd1b423",
+        "packages/core/src/types/ConsumerOptions.ts": "9dea27876bd2a1250e3f24b7932c1f152dd150967b2d05d1987fd99e62df74e0",
+        "packages/core/src/types/IntentExecution.ts": "33271ee876dd2c54d0c47cf461ac09166777246ca981613af3ca03af139d07e3",
+        "packages/core/src/utils/Junction.ts": "57a59b62b52cc1d4b43e21e1cd7c5bdb659805ce3b6ac6ac3451e158dfb6bae3",
+        "packages/core/src/utils/internal/consumers/getReadiness.ts": "b8ccc99613b01a5d371d2951dc019f18425ef09ff2c4bfc28622c8525eec4d13",
+        "packages/core/src/utils/internal/consumers/selectOwner.ts": "5cbe2e0dd1d37834c702ab8d128020aef9bfbd4e171223b7d37b4437449db097",
+        "packages/core/src/utils/internal/execution/Attempt.ts": "5549f94693e88122e08f1284f17ba94a8b3d108e51d27d4fde40c9425c045f74",
+        "packages/core/src/utils/internal/execution/getSettlement.ts": "53116d5bbe792614cca5ce018f503ece704812f8c0af25d972afdc6e19155a02",
+        "packages/core/src/utils/internal/inbox/Inbox.ts": "3d91e7884b3f6c16c542c8e828d82902eac7fc379c44d116a8a49c0883cc3875"
+      },
+      "head": "f5c47f3c297d0e0c3d176dc46394977271432ca1",
+      "outcome": "updated",
+      "reason": "First batch: 18 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/core/skills/consume-intents/SKILL.md at f5c47f3c297d0e0c3d176dc46394977271432ca1"
+      ]
+    },
+    "skill:packages/core/skills/debug-intents/SKILL.md": {
+      "fingerprint": "dd8777f24120f75b0811fd3c7c786f88e98a677327e4c0ef53b86b85d675d6a1",
+      "snapshot": {
+        "docs/diagnostics.md": "05d61b0e61480a629c19a07fc918a9edb2de87a0fa6f24532aa5d7e77e141439",
+        "docs/native-configuration.md": "7ccf5adb4c7a0d2805a498cd9b6b15b7533dbc59729ed4f4d37fc6bc0648ed4f",
+        "packages/core/skills/debug-intents/SKILL.md": "b86c111d58cb193bb1306736045a15ef81e6992f23357b6c9253cc5c1ed2a062",
+        "packages/core/skills/debug-intents/references/events.md": "b285ebf62e26a7ddc4164789d39b6d8836d508af43dd3f0ac8cab547f4d0a67a",
+        "packages/core/src/types/JunctionDiagnosticEvent.ts": "49c541284a90a422bfb2cab8bd55d1e0d7da051fbb35d1324f1d11eae06dd6cf",
+        "packages/core/src/types/JunctionSnapshot.ts": "c4d64a248f824975ebe9010a99a171e9b7e1ba3139905dfd717189f94a903ab3",
+        "packages/core/src/types/SourceStatus.ts": "3ea2126280ec00df8568c9ae7c901f3bb65d824bf13910b027c053e6aff07459",
+        "packages/core/src/types/WaitingReason.ts": "b732a54bdc964010e0a4a21ffa9e647b8fa7c5ee3d1bde7b5397930045736d75",
+        "packages/core/src/utils/constants/diagnostics.ts": "3d4da6d3015a83137f65d005fe5be192a408484839cd58b0941125db07bb7d8a",
+        "packages/core/src/utils/internal/diagnostics/Diagnostics.ts": "7035e1b65d45b152e80bc662c5c406f26da35caf96e5283bf06b2e2b717a5af5"
+      },
+      "head": "f5c47f3c297d0e0c3d176dc46394977271432ca1",
+      "outcome": "updated",
+      "reason": "First batch: 18 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/core/skills/debug-intents/SKILL.md, packages/core/skills/debug-intents/references/events.md at f5c47f3c297d0e0c3d176dc46394977271432ca1"
+      ]
+    },
+    "skill:packages/core/skills/declare-intents/SKILL.md": {
+      "fingerprint": "33a41e37815b702295a7d166d8923807db5083105724e25e0662e47aba7471f3",
+      "snapshot": {
+        "docs/intents.md": "b9070ed80c78ec35d620f14bb9d6bf43ee2ae793b6ad6f979a4f91c24e0f339b",
+        "docs/sources-and-routes.md": "081b10f52852c025cad8feb35783612ed3b8e8f7853317515a02ef819cc9307a",
+        "docs/url-grammar.md": "1d4c0bc4412d11dbc763d9a6b9a0f3e3741514f66cb443fe428d0d5f1df12024",
+        "packages/core/skills/declare-intents/SKILL.md": "12a74c8e65f5f8219b7b1fab1d6ef3b252e3893dcbeaa6cd16ffa607cd00fbb1",
+        "packages/core/skills/declare-intents/references/url-grammar.md": "b41ec8a5defc2a353f6c03a37b53320cd74545cae47c9d700876a3629e44aa32",
+        "packages/core/src/types/Admission.ts": "9d8b6632ac61b42bd70c0c5872597a0377ffd285a7d52aa560e6ae87dd43f26e",
+        "packages/core/src/types/IntentOptions.ts": "02a7f124e012d2a577194977333677a6f9182dd11693c95b61e57c1420e32fdf",
+        "packages/core/src/types/QueryReader.ts": "9ab951a4462202233b7e2692ef3f34fd32ce63c91a64328e29c4bd0806c802e0",
+        "packages/core/src/types/UrlRouteOptions.ts": "fbf2257a1e525585e014e2e31f6f31416242e9eeec4c909621bdf330541dfc24",
+        "packages/core/src/utils/intent.ts": "4b7e1ece27d87d72ac1f29579e5b27bbff4749cd9031d8cb6bf37fc4b69d721e",
+        "packages/core/src/utils/internal/routes/RouteTable.ts": "289fd09cd53ada71ba6ad7f9bbd912fa3ab49d8deb5d6b9cd729b2f740c128eb",
+        "packages/core/src/utils/internal/routes/prepareIntent.ts": "6194e6afbc9b16ebfaae942e85f10880458f412d553441e312519b33c09f21c0"
+      },
+      "head": "f5c47f3c297d0e0c3d176dc46394977271432ca1",
+      "outcome": "updated",
+      "reason": "First batch: 18 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/core/skills/declare-intents/SKILL.md, packages/core/skills/declare-intents/references/url-grammar.md at f5c47f3c297d0e0c3d176dc46394977271432ca1"
+      ]
+    },
+    "skill:packages/core/skills/junction-runtime/SKILL.md": {
+      "fingerprint": "9016462527e9fe6c16b36d6247a88dc66062b2e2679f39106aa4cd85402fa845",
+      "snapshot": {
+        "docs/delivery-and-recovery.md": "4968317d3086d824be83542d0a18e8a52c4aee1581bb254d4f31d4e9c030f784",
+        "docs/mental-model.md": "f26045afc83329a1226386068e10a665f1788e36f46601703b4bf92aa6404016",
+        "docs/react-native.md": "15410ac19f7e1e457e5c6700d230d9ef21104d37fb304ac1464ff20f79fc936b",
+        "packages/core/skills/junction-runtime/SKILL.md": "98a4c06018359acbea084277bbc10b7f5f2c6885fe8e97086facfea70a165a65",
+        "packages/core/src/types/BootstrapReport.ts": "87f74df96acb8c7d99a7adc556004ccd8f04daf93fb43a5d8a30623d2ba68fb0",
+        "packages/core/src/types/JunctionOptions.ts": "70a19fd044ecac1ee226d0014228b722791e295a689eff62fc4f4e1ca8903d3d",
+        "packages/core/src/types/ObservableValue.ts": "278ba375aadbdf9c01e83d07550c84eda00621d9ed944f50be3488c206fb55ab",
+        "packages/core/src/types/RecoveryResult.ts": "6f21d952126450737d001ddce107244194cbfe67bee474be8f3b46e88343aea1",
+        "packages/core/src/utils/Junction.ts": "57a59b62b52cc1d4b43e21e1cd7c5bdb659805ce3b6ac6ac3451e158dfb6bae3",
+        "packages/core/src/utils/common/ValueStore.ts": "8861cdf64ff4db43a9ffc440be46769c2f88d91b2e50c1b0170a582a6b6b2e8a"
+      },
+      "head": "f5c47f3c297d0e0c3d176dc46394977271432ca1",
+      "outcome": "updated",
+      "reason": "First batch: 18 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/core/skills/junction-runtime/SKILL.md at f5c47f3c297d0e0c3d176dc46394977271432ca1"
+      ]
+    },
+    "skill:packages/core/skills/migrate-to-junction/SKILL.md": {
+      "fingerprint": "2179c382015485494c65982a79290cf7f298cc162154a2957bc25e5ff29eb09a",
+      "snapshot": {
+        "docs/getting-started.md": "fcabe241fae0f0e27ec127db04e904e85b80322aed2212f66e11bdcf55e6889b",
+        "docs/react-native.md": "15410ac19f7e1e457e5c6700d230d9ef21104d37fb304ac1464ff20f79fc936b",
+        "docs/routers.md": "a0d536ec3e50f32cb52c54eef626fe2c4759f0011b56ca6fc54bf55a9512a958",
+        "docs/sources.md": "c907923a0333fac496241ee520d43d3dca7fe30af84e5a6a9464c384c1bebd39",
+        "packages/core/skills/migrate-to-junction/SKILL.md": "83984438651037949f91a977d115a31ca8ed0c5e1022fe4c005c7c63eb3bfd57",
+        "packages/core/src/utils/Junction.ts": "57a59b62b52cc1d4b43e21e1cd7c5bdb659805ce3b6ac6ac3451e158dfb6bae3"
+      },
+      "head": "f5c47f3c297d0e0c3d176dc46394977271432ca1",
+      "outcome": "updated",
+      "reason": "First batch: 18 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/core/skills/migrate-to-junction/SKILL.md at f5c47f3c297d0e0c3d176dc46394977271432ca1"
+      ]
+    },
+    "skill:packages/core/skills/persist-intents/SKILL.md": {
+      "fingerprint": "1dcd47c66b504ac75180d795d68fe6f124210851df399bddbbb27680845c6d9c",
+      "snapshot": {
+        "docs/persistence.md": "39ac63b9c61d9d775fd7e91a43ca7b957f02b7ac67aa9720d474cbf822b583fc",
+        "docs/writing-a-storage.md": "d60e9ab92bf429556cbe0d407188d4e00c984418eec609a409828ab58c373504",
+        "packages/core/skills/persist-intents/SKILL.md": "b3cafc1c33cfc6655105eb731f2e58abe1289c516165efa4db0ca1abfde575a7",
+        "packages/core/src/testing/testInboxStorage.ts": "19b856a7ed5495a76318184b1e8b47b098ed6193cfcb969ddcd8dfceeabbf7dd",
+        "packages/core/src/types/InboxStorage.ts": "ab3f1a9f940cbca33ac4530870115495a41045d810f0af2cef613edf06be2414",
+        "packages/core/src/types/StorageStatus.ts": "cd0c4485a35fbd4b5606e26bf6dd7bcde2be39cf0f1c5a4cf659be054e2bcb85",
+        "packages/core/src/utils/Junction.ts": "57a59b62b52cc1d4b43e21e1cd7c5bdb659805ce3b6ac6ac3451e158dfb6bae3",
+        "packages/core/src/utils/internal/storage/StorageWriter.ts": "24bb9b6f6fb78662fb28d3b2dfb371c329ff6d9e5a37d269fb25e5b2235626f1"
+      },
+      "head": "f5c47f3c297d0e0c3d176dc46394977271432ca1",
+      "outcome": "updated",
+      "reason": "First batch: 18 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/core/skills/persist-intents/SKILL.md at f5c47f3c297d0e0c3d176dc46394977271432ca1"
+      ]
+    },
+    "skill:packages/core/skills/test-intents/SKILL.md": {
+      "fingerprint": "5f5d3bfeed21ccfbc44f596cb8d1e8216a2cf80efc2fb15498772ac911524688",
+      "snapshot": {
+        "docs/testing.md": "ae375934d4a30518acde789f705bfb6d7023ac4b19a4139421f94e8ee639c2ed",
+        "packages/core/skills/test-intents/SKILL.md": "f2816ef247e59b891950739e36ff018e6139436f15bc539437de6c28ae2e0f24",
+        "packages/core/src/mock/createMockSource.ts": "4f3703b7464475800621028666d4f7ed8f4e7b168a2a2a7243da0d2b4389956d",
+        "packages/core/src/mock/createMockStorage.ts": "bb81ec5149874d5e6c5f23db1f2c49a18e26602c359fb22417739f8b8d7c3bc8",
+        "packages/core/src/mock/types/MockSource.ts": "5ca7fc7c64f18a9667613dbd2262de0753e5bd206b699f723efa985c4870c057",
+        "packages/core/src/mock/types/MockSourceOptions.ts": "242831c2b32379544b1c85b5e37bf8fd418a893ae444f1e1a405c9e9388b1e70",
+        "packages/core/src/mock/types/MockStorage.ts": "8ae281cec0166ee367352faecf1f05bf498e7b6a68e481be613d1aaa743079b5",
+        "packages/core/src/mock/types/MockWrite.ts": "a237fe899a9c174049741afd6b6b5d1a97e359155f0c15967cf2d247189da628"
+      },
+      "head": "f5c47f3c297d0e0c3d176dc46394977271432ca1",
+      "outcome": "updated",
+      "reason": "First batch: 18 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/core/skills/test-intents/SKILL.md at f5c47f3c297d0e0c3d176dc46394977271432ca1"
+      ]
+    },
+    "skill:packages/core/skills/write-source/SKILL.md": {
+      "fingerprint": "f270cb1c1fa65db79faba2839ce1ee1fa03acc1f92eb98f5547d18cc8fc1a14d",
+      "snapshot": {
+        "docs/writing-a-source.md": "9721e5878adc272dde80a3d5053c6e39952157efbe2b465479b3761f73cd0e90",
+        "packages/core/skills/write-source/SKILL.md": "fd9c9c363ad0af25e510f9d3c4170bab0d2494fb4a446aa50d8e49d74df22be4",
+        "packages/core/src/testing/testIncomingSource.ts": "cc35ff566d4ed981bd4c1d4efa554921924a89b32bd6514c5b82cbc3bd318b7d",
+        "packages/core/src/testing/types/IncomingSourceFixture.ts": "a0ca9237261ef9281f116836b938b252f66a41d3b9833946f65722e3ce2e7bd7",
+        "packages/core/src/types/IncomingSource.ts": "99e549ee613e229c665e87a1dc32f2a9ff2f5f49b3963120785687d6a35e9981",
+        "packages/core/src/types/SourceAttachment.ts": "9a9a97f19657742684c31fa54e63db29e902e6babb1181cb99454ff617d2c3c8",
+        "packages/core/src/types/SourceObservation.ts": "e388f370efcf81b4951766501fa498f2e0a99c3e7ced0eb8ff90c7d553f5fddd",
+        "packages/core/src/types/SourceSink.ts": "3456f832f42f083f6fc397f7853522f02c1113fb0dfe4109c0983be8840801e7",
+        "packages/core/src/utils/internal/sources/SourceLifetime.ts": "9dddf6d08d2fcb3564b4f4c44be517e53215f4c6638799649aebde098c374a90"
+      },
+      "head": "f5c47f3c297d0e0c3d176dc46394977271432ca1",
+      "outcome": "updated",
+      "reason": "First batch: 18 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/core/skills/write-source/SKILL.md at f5c47f3c297d0e0c3d176dc46394977271432ca1"
+      ]
+    },
+    "skill:packages/react/skills/react-intents/SKILL.md": {
+      "fingerprint": "015abe297d1203a6b7f8415f48eae4fa4abbb205409889f33fa77dd5795f0309",
+      "snapshot": {
+        "packages/react/README.md": "ca275e5ea9955a8f90d54b8703f5c677cc93faf8c2f6f86efa13a9f4ffa9284a",
+        "packages/react/skills/react-intents/SKILL.md": "67e0424b56bb4c7358b1a7d6126e53726aec51095b3cc8f071272ae10f167c93",
+        "packages/react/src/context/JunctionProvider.tsx": "2abea9f6652306f2ecceabef855011e7067ecf1d4c76224a878826930fe69484",
+        "packages/react/src/hooks/internal/useObservableValue.ts": "6ce9bfc4f4bdf9e4395c3d1b14634272eda2cbf63aca8bc21534236fb0eceeac",
+        "packages/react/src/hooks/useInbox.ts": "557f0b5b170d030a7738aef218022d3e42b9d854417525d669b957e5dd7af43c",
+        "packages/react/src/hooks/useIntent.ts": "9bd5c751a6151ff4e4e33389c21b283cbfabdf235c50f5a95b367284d6583aca",
+        "packages/react/src/hooks/useJunction.ts": "2141a28e91f89fc9f5192b592e2801358a9e29f945e7999c0e3ced558ebb76af",
+        "packages/react/src/hooks/useSourceStatus.ts": "1c7892de8771df6a83f14b302a667a69cdc0ebe722a8d17a769a0883a6c65ec1",
+        "packages/react/src/types/Register.ts": "e4de0a23a71cfbe262bba0e2311e0bbb28d52d8e5913969a5b6a4cddf1824d15"
+      },
+      "head": "f5c47f3c297d0e0c3d176dc46394977271432ca1",
+      "outcome": "updated",
+      "reason": "First batch: 18 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/react/skills/react-intents/SKILL.md at f5c47f3c297d0e0c3d176dc46394977271432ca1"
+      ]
+    },
+    "planning:_artifacts": {
+      "fingerprint": "c54d2046c13c73714f5be1fa088e3573448572728f15d06aaef6a132a81c76a0",
+      "snapshot": {
+        "_artifacts/domain_map.yaml": "bb4cada7c4859ae98ff62a690211a2b925b0f7ebd14b84fd5c3731d8a7e54368",
+        "_artifacts/skill_spec.md": "45da4266bf02f9ce36f74f9fae295cdefba1cdd675685e2c46ca8ef324c44867",
+        "_artifacts/skill_tree.yaml": "779e4ef736632300765e12bd077ee0464d4db7b1b93ad9dd3fcaeb426f94b50b",
+        "docs/consumers.md": "120c49159d2f33e796defcce4e8724cd5f7422c61d6c5a3f560a73d3634a742f",
+        "docs/delivery-and-recovery.md": "4968317d3086d824be83542d0a18e8a52c4aee1581bb254d4f31d4e9c030f784",
+        "docs/diagnostics.md": "05d61b0e61480a629c19a07fc918a9edb2de87a0fa6f24532aa5d7e77e141439",
+        "docs/execution.md": "29fa2414abd1261a43c7f33df1e42b8609af4aed1b972a4a93a683ceb47bfdb1",
+        "docs/getting-started.md": "fcabe241fae0f0e27ec127db04e904e85b80322aed2212f66e11bdcf55e6889b",
+        "docs/identity.md": "0091efd8fdec4c4bfd3523f382e286834cc790caf8017811ce9d2bc1e667d874",
+        "docs/intents.md": "b9070ed80c78ec35d620f14bb9d6bf43ee2ae793b6ad6f979a4f91c24e0f339b",
+        "docs/mental-model.md": "f26045afc83329a1226386068e10a665f1788e36f46601703b4bf92aa6404016",
+        "docs/native-configuration.md": "7ccf5adb4c7a0d2805a498cd9b6b15b7533dbc59729ed4f4d37fc6bc0648ed4f",
+        "docs/ownership-and-readiness.md": "35fe1c25792512f5be23dccc44a5e470da9cbea2c80c0712b340902afa2d1a03",
+        "docs/persistence.md": "39ac63b9c61d9d775fd7e91a43ca7b957f02b7ac67aa9720d474cbf822b583fc",
+        "docs/react-native.md": "15410ac19f7e1e457e5c6700d230d9ef21104d37fb304ac1464ff20f79fc936b",
+        "docs/routers.md": "a0d536ec3e50f32cb52c54eef626fe2c4759f0011b56ca6fc54bf55a9512a958",
+        "docs/security.md": "7c7908a4d6279e6f0f334ff899e01c5bf120286fdd40678c4e64ab0617cf168c",
+        "docs/sources-and-routes.md": "081b10f52852c025cad8feb35783612ed3b8e8f7853317515a02ef819cc9307a",
+        "docs/sources.md": "c907923a0333fac496241ee520d43d3dca7fe30af84e5a6a9464c384c1bebd39",
+        "docs/sources/adjust.md": "3d914fb44673bf0390f2a06c2bf7e53969e4e3ae9680c79774410f36779dc0f8",
+        "docs/sources/appsflyer-v6.md": "44318f97ef47f98a20322bddf5e685854fb23d9fd289d66d23014c2a4bd5c71c",
+        "docs/sources/appsflyer.md": "76a14ea35819a3a2575fdffdad44aff706f2f1d2ada15292971351b4db2675d8",
+        "docs/sources/branch.md": "e8cc98adec7163f23ff975ec1bba6e0beef1bce28f3e7270af50c9fd5a2d02e5",
+        "docs/sources/detour.md": "e1ebcfb2f2e41f9940e156768f50a59d577abee70290c26d94cbe5298a3044a9",
+        "docs/sources/expo-notifications.md": "0822dfa9202985e094a5e17069690b9658c3d960e3ed01fd71562a9da14dc8dd",
+        "docs/sources/expo-quick-actions.md": "c3dabb4b12612678d772eeb4ca13eb7d4cf68c214183794c835cd09ba0b763aa",
+        "docs/sources/linking.md": "058fbd21f6b432f05edcb256ac68f89ec8202d94e0081e631807e31eb25f614d",
+        "docs/testing.md": "ae375934d4a30518acde789f705bfb6d7023ac4b19a4139421f94e8ee639c2ed",
+        "docs/url-grammar.md": "1d4c0bc4412d11dbc763d9a6b9a0f3e3741514f66cb443fe428d0d5f1df12024",
+        "docs/writing-a-source.md": "9721e5878adc272dde80a3d5053c6e39952157efbe2b465479b3761f73cd0e90",
+        "docs/writing-a-storage.md": "d60e9ab92bf429556cbe0d407188d4e00c984418eec609a409828ab58c373504",
+        "packages/adapters/adjust/README.md": "cada64936a5f51ce5d026af7eee708108c5bbf853b7f31529b498069b58ca4de",
+        "packages/adapters/adjust/skills/adjust-source/SKILL.md": "a71e6aa592433f2677c90a69542665fcb639dcbb2c2e855ed8975d9c2a1e4a7d",
+        "packages/adapters/adjust/src/adjust.contracts.ts": "6f0dd2d14ddb9637c2e0986f887df805c50e4a571459433c6af28538424767dd",
+        "packages/adapters/adjust/src/adjust.test.ts": "16c76437bd5f644d8d24730add9ccea4763be768e70436a41304740799768a5a",
+        "packages/adapters/adjust/src/adjust.ts": "413da7b8961c3a556dc0f0f820bf7d0944341346b898b13ef97d327da4c45d97",
+        "packages/adapters/adjust/src/fakeAdjust.fixture.ts": "6078d3ed5df107b685a0f7d78c87b0ca7cf309908f759185a6c3a8763fa2f47a",
+        "packages/adapters/adjust/src/types/AdjustConfigLike.ts": "7d06d0418fa03ad99797b21c05e53086180d7c85381c6c50853ffc2238a12ba3",
+        "packages/adapters/adjust/src/types/AdjustDeferredDeeplinkLike.ts": "973fd43d977bb48a25405998fc445cfad10e946174be77c5adf685cb1359bd46",
+        "packages/adapters/adjust/src/types/AdjustInput.ts": "0553d8df8eedc8d027677bb6c3131f101f66d9eadacb605570cee2fc7ba3b1a8",
+        "packages/adapters/appsflyer-v6/README.md": "d3dc6a1952274d46fced86c3a14642a16cda3133996a87327765de918640b1ac",
+        "packages/adapters/appsflyer-v6/skills/appsflyer-v6-source/SKILL.md": "7732ee360f626423d84ca7e131f1e6519aa163a687b1d7138037572dbacba049",
+        "packages/adapters/appsflyer-v6/src/appsFlyer.test.ts": "9e4416e5fb8e05a994fd361c9e38ea1f05199236b831a99ef7e58a5468cd3d80",
+        "packages/adapters/appsflyer-v6/src/appsFlyer.ts": "9edcfb513c72603fb046d94650d72d50461c80e99778bd0e90d2adc05e1d4a67",
+        "packages/adapters/appsflyer-v6/src/fakeAppsFlyer.fixture.ts": "9739abc8e77bfb05c426826e7d1a4b0b31a16a381d6017cd74b98dd39ed487df",
+        "packages/adapters/appsflyer-v6/src/types/AppsFlyerDeepLinkLike.ts": "f00c243f0825a37f9485e5af88ac0e6a03d89166fae52549b848b66d791ac2fe",
+        "packages/adapters/appsflyer-v6/src/types/AppsFlyerInput.ts": "33fbccccde85a0d7a83c91f4f7f7b1f785d85b6633a571bbfc2d2dedbf91bd9d",
+        "packages/adapters/appsflyer-v6/src/types/AppsFlyerLike.ts": "6f931b87c8c3b0171b55292f2b0da76fd9e2167452a3c8d9dca6b00ff2e5dcc2",
+        "packages/adapters/appsflyer-v6/src/types/AppsFlyerSourceOptions.ts": "a961fb36222fc3ed2efc99c28b043a8f797609c43221491532ef9fe082bd9473",
+        "packages/adapters/appsflyer-v6/src/utils/constants/appsFlyer.ts": "63e04c6f7e1f1cec2372c61bbd105abe37e822068a38b320ab85b887e309a6e3",
+        "packages/adapters/appsflyer/README.md": "4da8877c6189138b00e56479a5a630f5d342084cbfc7ae90cad692db68d21ede",
+        "packages/adapters/appsflyer/skills/appsflyer-source/SKILL.md": "16d999121d79445ebffab8d7669673972475f6feccd5e11f41b3659745fd3533",
+        "packages/adapters/appsflyer/src/appsFlyer.test.ts": "c3e8820aeca53a2289e8a8b8afa67c2a3107cd29ecd9c2e90f4e95bd8dfd299b",
+        "packages/adapters/appsflyer/src/appsFlyer.ts": "222747919abbdc2985441061e9dcfd63b737e30f66fb71879c8ac14eadf17047",
+        "packages/adapters/appsflyer/src/fakeAppsFlyer.fixture.ts": "369bb30d83b8902cf950b777a3fe06c414e741294cbf7cefd3769b74020f0cab",
+        "packages/adapters/appsflyer/src/types/AppsFlyerDeepLinkLike.ts": "4fe48f311ba0eaf3d7a2cddb6be9138c89c1dcdade49c3602fc0326722a2617c",
+        "packages/adapters/appsflyer/src/types/AppsFlyerInput.ts": "33fbccccde85a0d7a83c91f4f7f7b1f785d85b6633a571bbfc2d2dedbf91bd9d",
+        "packages/adapters/appsflyer/src/types/AppsFlyerLike.ts": "70361ff31cf763444256aba6e03d19d55c177d4e5cc61331637c97fc1559e412",
+        "packages/adapters/appsflyer/src/types/AppsFlyerSourceOptions.ts": "9bd42660e015c20083bbb68bf2b6b3e54f214efd0adf57e1ac85806057256fb2",
+        "packages/adapters/appsflyer/src/utils/constants/appsFlyer.ts": "61bdbe17ef5567f61e060d3dd3efbe18debd3fda0ae596876b2d9476cd5adbed",
+        "packages/adapters/branch/README.md": "8bc1c6763a3127086e505fac1356463577c1a9d557856fb685e3c87b3262f987",
+        "packages/adapters/branch/skills/branch-source/SKILL.md": "82ed268d9326aa0e8b805247aa4927a9087e1489d547068dac50f4be39ad98bb",
+        "packages/adapters/branch/src/branch.test.ts": "f56fb9acddfbfdd7885139f188f3415fa1a8df5d28c8e9bc0728f8b23be5339a",
+        "packages/adapters/branch/src/branch.ts": "52ab6f20a78c629189b421ea3bc24c237643b1b79b55b6f3b28a78237109e06f",
+        "packages/adapters/branch/src/fakeBranch.fixture.ts": "9db8735529b772f1e5aaf479a716c386970a234b7c8669e0f66953b1cde63e3a",
+        "packages/adapters/branch/src/types/BranchInput.ts": "86d9a4e51cee94c50bdaa997186d3eeb40ffff3054fafc717542fce3cb79e09c",
+        "packages/adapters/branch/src/types/BranchLike.ts": "25487c60527a618fb22db9b4cc67692b48569fb5d79226ca485e4da69f8fe073",
+        "packages/adapters/branch/src/types/BranchOpenEventLike.ts": "37ff30cf5d58b071c6e8ffe06b36de3951504a55452b38e4500fbe98d7979162",
+        "packages/adapters/branch/src/types/BranchSourceOptions.ts": "6be7ad1130a11dc661e7081426c3b9da65537a83028a8f18e7ecf7713919d541",
+        "packages/adapters/branch/src/utils/constants/branch.ts": "f7a21a5177fd86b54f20464a1658a0c282c86f80ea2ac3f22681e2e361b54f06",
+        "packages/adapters/detour/README.md": "8e2402406e70c2aff02193a2ce531fe373efa21fec08e66f0664216d6d0ce3d2",
+        "packages/adapters/detour/skills/detour-source/SKILL.md": "d2fa7b6def2ff7ef20705841dfa624feea4cbc11daaf4b530338295de49a080c",
+        "packages/adapters/detour/src/detour.contracts.ts": "7b0b9a5f95bd360a9a51820bf70f7bc8fb68a903bd942568f68dd9b1b2d110c8",
+        "packages/adapters/detour/src/detour.test.ts": "8c14319d64e374ba97b1f160a84ee18cd217e7fb828a41977b425f073175a4c4",
+        "packages/adapters/detour/src/detour.ts": "e6c59d824359398d863494a1994486e53907b554fbfc589646208d76b21073ab",
+        "packages/adapters/detour/src/fakeDetour.fixture.ts": "a401099ff5328a4f1dca8395361ab5a6eb5139378fe8725222f7c6197d61987c",
+        "packages/adapters/detour/src/types/DetourInput.ts": "89d21627372a81b6dded630ed0c6b5ec5b5cdd505653568f0a9495860f72fab0",
+        "packages/adapters/detour/src/types/DetourLike.ts": "991445d328948e6f07f2779776ee5107115e973b9465185328de9d8ba5a43195",
+        "packages/adapters/detour/src/utils/constants/detour.ts": "2b6031a01bd9d7454350e51e135d3e6fc7437e878f725c7f4c370fd8372294df",
+        "packages/adapters/detour/src/utils/getDetourObservation.ts": "7fadfa0e9f1114f5ce5c0cc92651ee711ce3a308d45906c4469ff9d9e90379da",
+        "packages/adapters/expo-notifications/README.md": "b83fb1546ff71e247e1ce4a52bdac187718ead236bfa77840732e0cb34becb69",
+        "packages/adapters/expo-notifications/skills/expo-notifications-source/SKILL.md": "404726c9e46f2d08a60d25ee26ba543fa7573334caf407bf0b18b6cc4ec61323",
+        "packages/adapters/expo-notifications/src/fakeNotifications.fixture.ts": "281599bde25cf74c8fe2cc3158f1427d889985a59536f22621c17a1bab7b976d",
+        "packages/adapters/expo-notifications/src/notifications.contracts.ts": "91da8b66969559cda91165ae0782b9d53217ab24a0ab0179885de2906c397966",
+        "packages/adapters/expo-notifications/src/notifications.test.ts": "306afc435a87c0bc23895ade42191dd8a2866737d06a9617f34155aeaf933f71",
+        "packages/adapters/expo-notifications/src/notifications.ts": "d29fcd66fa004a71194aef676a8258370444c5215f74959ff3d58d986b06c1ad",
+        "packages/adapters/expo-notifications/src/types/NotificationPressInput.ts": "8aa1f232ab5bd119d0c7c93ae23620676784fcf124fd19b8371ff5a8e58d92a1",
+        "packages/adapters/expo-notifications/src/types/NotificationResponseLike.ts": "23ffa67b8e34662e0c252c5f7e6da56408606d2afdcfa31d5dc9bb2e6a242f08",
+        "packages/adapters/expo-notifications/src/types/NotificationsLike.ts": "3547ad12927941397b36bd1a289a471aab033926096c7b07eefc2c406790e435",
+        "packages/adapters/expo-notifications/src/types/NotificationsSourceOptions.ts": "67fa4fef51e2edb918ea7f1f5649cdff1866e59ffa3faabcd0758908571af814",
+        "packages/adapters/expo-notifications/src/utils/constants/notifications.ts": "e8610d787dc0dd18ac1ba26dbdd2459d503d8b3846bf5954d51e8db2d18488b8",
+        "packages/adapters/expo-notifications/src/utils/getPressObservation.ts": "4b87958f86692069ab3e5133890c485e0ed9ba4e8aad3a79b599cfd55744a35a",
+        "packages/adapters/expo-quick-actions/README.md": "eb0b3c15bfd557c8e3009eaa361ef571191a86c1b42940f2fa2aad07e3e6e643",
+        "packages/adapters/expo-quick-actions/skills/expo-quick-actions-source/SKILL.md": "44676dfc5b2454d3647260521afe9940e309467d9039fda7831ebf6991db79d4",
+        "packages/adapters/expo-quick-actions/src/fakeQuickActions.fixture.ts": "29224aeca21a2efcb5c518c5d5fbc7d891997e8468e9fda91322e33d4451a917",
+        "packages/adapters/expo-quick-actions/src/quickActions.contracts.ts": "ed01b00d5aaebe5593f744a14012aa5cc6bd025f9bb7eb4b377719e36f6baf18",
+        "packages/adapters/expo-quick-actions/src/quickActions.test.ts": "066532356ecf2d957860a9de6652cfe34c5daa8536ba203ec67f549b795de14b",
+        "packages/adapters/expo-quick-actions/src/quickActions.ts": "585510a6015d4e5443599fb4d3af19334fc3a283f18128f0c63acb5afa33b5c5",
+        "packages/adapters/expo-quick-actions/src/types/QuickActionInput.ts": "95abae2364202f93880abb5a859d17b9380e729a342422ad43e076c649591cee",
+        "packages/adapters/expo-quick-actions/src/types/QuickActionLike.ts": "3d2047675637db1b01e569dd88e7c98af2239b6e2494b9c06abbb51e0491548f",
+        "packages/adapters/expo-quick-actions/src/types/QuickActionsLike.ts": "38fa4f51cf71b81444937adff6596b8b748135aa444a16b953160563f31d5e8f",
+        "packages/adapters/expo-quick-actions/src/utils/getActionObservation.ts": "f6eabf0033db6ed6470b447cabeeb4765f2991979e3ddb9866482cac8520f209",
+        "packages/adapters/react-native/README.md": "f29b593bc0ed3f2e3f1f719fd50dde0520c0efa5254ad4d2c662526b4126e4e8",
+        "packages/adapters/react-native/skills/linking-source/SKILL.md": "203886a90d9c1a74b26f204945babbf7c6d119157615fbd82e3bb85ed1b7750d",
+        "packages/adapters/react-native/src/fakeExpoLinking.fixture.ts": "c0429a4250dea561aea1faa4d341ce42382042a5b59d4304800063d22e0fee0e",
+        "packages/adapters/react-native/src/linking.test.ts": "57ed9738b119a44e3b88de73c1522201c4565e683d712128e279f93c97d2b066",
+        "packages/adapters/react-native/src/linking.ts": "493e860844e44c50ebf6be9520c47f21763e9d365a7268c2449391ebefd97154",
+        "packages/adapters/react-native/src/types/LinkingInput.ts": "5c93c6eabe96b8f74efcd7e2435810aa1a45349e842a1e299b7b2005bc6d5655",
+        "packages/adapters/react-native/src/types/LinkingLike.ts": "ff47f8f73975b1f9c9873234849ae96eb3ccb0f800eadc55496cb00037dea05b",
+        "packages/adapters/react-native/src/types/LinkingSourceOptions.ts": "c8b64f0ee7dafbabbb9579c1c3899f8c0f01399b6281b91a52715d8d29e512c1",
+        "packages/adapters/react-native/src/utils/constants/linking.ts": "8c0f97e3ff9980afbf8b622f29afb24e06ecd36e91a196b250484bfde14e0bdd",
+        "packages/core/skills/bind-accounts/SKILL.md": "59973f2181d982369f8bea21946e650a9e4a7043303825be5da41979c883ef2d",
+        "packages/core/skills/consume-intents/SKILL.md": "f4792020cb86c595391c31dd2e969fed18468a70da1ef9b1c34eb44bbdd1b423",
+        "packages/core/skills/debug-intents/SKILL.md": "b86c111d58cb193bb1306736045a15ef81e6992f23357b6c9253cc5c1ed2a062",
+        "packages/core/skills/debug-intents/references/events.md": "b285ebf62e26a7ddc4164789d39b6d8836d508af43dd3f0ac8cab547f4d0a67a",
+        "packages/core/skills/declare-intents/SKILL.md": "12a74c8e65f5f8219b7b1fab1d6ef3b252e3893dcbeaa6cd16ffa607cd00fbb1",
+        "packages/core/skills/declare-intents/references/url-grammar.md": "b41ec8a5defc2a353f6c03a37b53320cd74545cae47c9d700876a3629e44aa32",
+        "packages/core/skills/junction-runtime/SKILL.md": "98a4c06018359acbea084277bbc10b7f5f2c6885fe8e97086facfea70a165a65",
+        "packages/core/skills/migrate-to-junction/SKILL.md": "83984438651037949f91a977d115a31ca8ed0c5e1022fe4c005c7c63eb3bfd57",
+        "packages/core/skills/persist-intents/SKILL.md": "b3cafc1c33cfc6655105eb731f2e58abe1289c516165efa4db0ca1abfde575a7",
+        "packages/core/skills/test-intents/SKILL.md": "f2816ef247e59b891950739e36ff018e6139436f15bc539437de6c28ae2e0f24",
+        "packages/core/skills/write-source/SKILL.md": "fd9c9c363ad0af25e510f9d3c4170bab0d2494fb4a446aa50d8e49d74df22be4",
+        "packages/core/src/mock/createMockSource.ts": "4f3703b7464475800621028666d4f7ed8f4e7b168a2a2a7243da0d2b4389956d",
+        "packages/core/src/mock/createMockStorage.ts": "bb81ec5149874d5e6c5f23db1f2c49a18e26602c359fb22417739f8b8d7c3bc8",
+        "packages/core/src/mock/types/MockSource.ts": "5ca7fc7c64f18a9667613dbd2262de0753e5bd206b699f723efa985c4870c057",
+        "packages/core/src/mock/types/MockSourceOptions.ts": "242831c2b32379544b1c85b5e37bf8fd418a893ae444f1e1a405c9e9388b1e70",
+        "packages/core/src/mock/types/MockStorage.ts": "8ae281cec0166ee367352faecf1f05bf498e7b6a68e481be613d1aaa743079b5",
+        "packages/core/src/mock/types/MockWrite.ts": "a237fe899a9c174049741afd6b6b5d1a97e359155f0c15967cf2d247189da628",
+        "packages/core/src/testing/testInboxStorage.ts": "19b856a7ed5495a76318184b1e8b47b098ed6193cfcb969ddcd8dfceeabbf7dd",
+        "packages/core/src/testing/testIncomingSource.ts": "cc35ff566d4ed981bd4c1d4efa554921924a89b32bd6514c5b82cbc3bd318b7d",
+        "packages/core/src/testing/types/IncomingSourceFixture.ts": "a0ca9237261ef9281f116836b938b252f66a41d3b9833946f65722e3ce2e7bd7",
+        "packages/core/src/types/Admission.ts": "9d8b6632ac61b42bd70c0c5872597a0377ffd285a7d52aa560e6ae87dd43f26e",
+        "packages/core/src/types/BootstrapReport.ts": "87f74df96acb8c7d99a7adc556004ccd8f04daf93fb43a5d8a30623d2ba68fb0",
+        "packages/core/src/types/ConsumerOptions.ts": "9dea27876bd2a1250e3f24b7932c1f152dd150967b2d05d1987fd99e62df74e0",
+        "packages/core/src/types/InboxStorage.ts": "ab3f1a9f940cbca33ac4530870115495a41045d810f0af2cef613edf06be2414",
+        "packages/core/src/types/IncomingSource.ts": "99e549ee613e229c665e87a1dc32f2a9ff2f5f49b3963120785687d6a35e9981",
+        "packages/core/src/types/IntentExecution.ts": "33271ee876dd2c54d0c47cf461ac09166777246ca981613af3ca03af139d07e3",
+        "packages/core/src/types/IntentOptions.ts": "02a7f124e012d2a577194977333677a6f9182dd11693c95b61e57c1420e32fdf",
+        "packages/core/src/types/JunctionDiagnosticEvent.ts": "49c541284a90a422bfb2cab8bd55d1e0d7da051fbb35d1324f1d11eae06dd6cf",
+        "packages/core/src/types/JunctionIdentity.ts": "cae2713459fd9ef46b4677aee1d9f3ca16fbfafd7834887726c2c4021ebcd5aa",
+        "packages/core/src/types/JunctionOptions.ts": "70a19fd044ecac1ee226d0014228b722791e295a689eff62fc4f4e1ca8903d3d",
+        "packages/core/src/types/JunctionSnapshot.ts": "c4d64a248f824975ebe9010a99a171e9b7e1ba3139905dfd717189f94a903ab3",
+        "packages/core/src/types/ObservableValue.ts": "278ba375aadbdf9c01e83d07550c84eda00621d9ed944f50be3488c206fb55ab",
+        "packages/core/src/types/QueryReader.ts": "9ab951a4462202233b7e2692ef3f34fd32ce63c91a64328e29c4bd0806c802e0",
+        "packages/core/src/types/RecoveryResult.ts": "6f21d952126450737d001ddce107244194cbfe67bee474be8f3b46e88343aea1",
+        "packages/core/src/types/SourceAttachment.ts": "9a9a97f19657742684c31fa54e63db29e902e6babb1181cb99454ff617d2c3c8",
+        "packages/core/src/types/SourceObservation.ts": "e388f370efcf81b4951766501fa498f2e0a99c3e7ced0eb8ff90c7d553f5fddd",
+        "packages/core/src/types/SourceSink.ts": "3456f832f42f083f6fc397f7853522f02c1113fb0dfe4109c0983be8840801e7",
+        "packages/core/src/types/SourceStatus.ts": "3ea2126280ec00df8568c9ae7c901f3bb65d824bf13910b027c053e6aff07459",
+        "packages/core/src/types/StorageStatus.ts": "cd0c4485a35fbd4b5606e26bf6dd7bcde2be39cf0f1c5a4cf659be054e2bcb85",
+        "packages/core/src/types/UrlRouteOptions.ts": "fbf2257a1e525585e014e2e31f6f31416242e9eeec4c909621bdf330541dfc24",
+        "packages/core/src/types/WaitingReason.ts": "b732a54bdc964010e0a4a21ffa9e647b8fa7c5ee3d1bde7b5397930045736d75",
+        "packages/core/src/utils/Junction.ts": "57a59b62b52cc1d4b43e21e1cd7c5bdb659805ce3b6ac6ac3451e158dfb6bae3",
+        "packages/core/src/utils/common/ValueStore.ts": "8861cdf64ff4db43a9ffc440be46769c2f88d91b2e50c1b0170a582a6b6b2e8a",
+        "packages/core/src/utils/constants/diagnostics.ts": "3d4da6d3015a83137f65d005fe5be192a408484839cd58b0941125db07bb7d8a",
+        "packages/core/src/utils/intent.ts": "4b7e1ece27d87d72ac1f29579e5b27bbff4749cd9031d8cb6bf37fc4b69d721e",
+        "packages/core/src/utils/internal/consumers/getReadiness.ts": "b8ccc99613b01a5d371d2951dc019f18425ef09ff2c4bfc28622c8525eec4d13",
+        "packages/core/src/utils/internal/consumers/selectOwner.ts": "5cbe2e0dd1d37834c702ab8d128020aef9bfbd4e171223b7d37b4437449db097",
+        "packages/core/src/utils/internal/diagnostics/Diagnostics.ts": "7035e1b65d45b152e80bc662c5c406f26da35caf96e5283bf06b2e2b717a5af5",
+        "packages/core/src/utils/internal/execution/Attempt.ts": "5549f94693e88122e08f1284f17ba94a8b3d108e51d27d4fde40c9425c045f74",
+        "packages/core/src/utils/internal/execution/getSettlement.ts": "53116d5bbe792614cca5ce018f503ece704812f8c0af25d972afdc6e19155a02",
+        "packages/core/src/utils/internal/identity/IdentityBinding.ts": "a287e45ef83faf860281522c8bed0f68e513b25f062af3ee52eb17387f03019c",
+        "packages/core/src/utils/internal/inbox/Inbox.ts": "3d91e7884b3f6c16c542c8e828d82902eac7fc379c44d116a8a49c0883cc3875",
+        "packages/core/src/utils/internal/inbox/getBinding.ts": "a0d8f3bc64a8111c5f57acc32b968aa58e9eedac7725652013040404eab66028",
+        "packages/core/src/utils/internal/routes/RouteTable.ts": "289fd09cd53ada71ba6ad7f9bbd912fa3ab49d8deb5d6b9cd729b2f740c128eb",
+        "packages/core/src/utils/internal/routes/prepareIntent.ts": "6194e6afbc9b16ebfaae942e85f10880458f412d553441e312519b33c09f21c0",
+        "packages/core/src/utils/internal/sources/SourceLifetime.ts": "9dddf6d08d2fcb3564b4f4c44be517e53215f4c6638799649aebde098c374a90",
+        "packages/core/src/utils/internal/storage/StorageWriter.ts": "24bb9b6f6fb78662fb28d3b2dfb371c329ff6d9e5a37d269fb25e5b2235626f1",
+        "packages/react/README.md": "ca275e5ea9955a8f90d54b8703f5c677cc93faf8c2f6f86efa13a9f4ffa9284a",
+        "packages/react/skills/react-intents/SKILL.md": "67e0424b56bb4c7358b1a7d6126e53726aec51095b3cc8f071272ae10f167c93",
+        "packages/react/src/context/JunctionProvider.tsx": "2abea9f6652306f2ecceabef855011e7067ecf1d4c76224a878826930fe69484",
+        "packages/react/src/hooks/internal/useObservableValue.ts": "6ce9bfc4f4bdf9e4395c3d1b14634272eda2cbf63aca8bc21534236fb0eceeac",
+        "packages/react/src/hooks/useInbox.ts": "557f0b5b170d030a7738aef218022d3e42b9d854417525d669b957e5dd7af43c",
+        "packages/react/src/hooks/useIntent.ts": "9bd5c751a6151ff4e4e33389c21b283cbfabdf235c50f5a95b367284d6583aca",
+        "packages/react/src/hooks/useJunction.ts": "2141a28e91f89fc9f5192b592e2801358a9e29f945e7999c0e3ced558ebb76af",
+        "packages/react/src/hooks/useSourceStatus.ts": "1c7892de8771df6a83f14b302a667a69cdc0ebe722a8d17a769a0883a6c65ec1",
+        "packages/react/src/types/Register.ts": "e4de0a23a71cfbe262bba0e2311e0bbb28d52d8e5913969a5b6a4cddf1824d15"
+      },
+      "head": "f5c47f3c297d0e0c3d176dc46394977271432ca1",
+      "outcome": "updated",
+      "reason": "First batch: 18 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: _artifacts/domain_map.yaml, _artifacts/skill_spec.md, _artifacts/skill_tree.yaml, packages/adapters/adjust/skills/adjust-source/SKILL.md, packages/adapters/appsflyer-v6/skills/appsflyer-v6-source/SKILL.md, packages/adapters/appsflyer/skills/appsflyer-source/SKILL.md, packages/adapters/branch/skills/branch-source/SKILL.md, packages/adapters/detour/skills/detour-source/SKILL.md, packages/adapters/expo-notifications/skills/expo-notifications-source/SKILL.md, packages/adapters/expo-quick-actions/skills/expo-quick-actions-source/SKILL.md, packages/adapters/react-native/skills/linking-source/SKILL.md, packages/core/skills/bind-accounts/SKILL.md, packages/core/skills/consume-intents/SKILL.md, packages/core/skills/debug-intents/SKILL.md, packages/core/skills/debug-intents/references/events.md, packages/core/skills/declare-intents/SKILL.md, packages/core/skills/declare-intents/references/url-grammar.md, packages/core/skills/junction-runtime/SKILL.md, packages/core/skills/migrate-to-junction/SKILL.md, packages/core/skills/persist-intents/SKILL.md, packages/core/skills/test-intents/SKILL.md, packages/core/skills/write-source/SKILL.md, packages/react/skills/react-intents/SKILL.md at f5c47f3c297d0e0c3d176dc46394977271432ca1"
+      ]
+    }
+  }
+}
