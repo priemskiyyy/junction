@@ -18,7 +18,7 @@ import { z } from "zod";
 
 const config = new AdjustConfig(appToken, AdjustConfig.EnvironmentProduction);
 
-// Adjust would open the link through the system too, and the Linking source would make it a second intent.
+// Adjust would open the link through the system too, and a router that handles links would act on it a second time.
 config.disableDeferredDeeplinkOpening();
 
 export const junction = new Junction({
@@ -74,7 +74,7 @@ Junction configures nothing. A deferred deep link needs an Adjust link with a de
 ## What Junction does not normalize
 
 - **Start Junction before `Adjust.initSdk(config)`.** Native wires the deferred deep link callback only when the config has it at initialization; a callback set later is never called.
-- **Adjust opens the deferred link too, unless told not to.** By default Adjust also opens the link through the operating system, so it reaches the Linking source and becomes a second intent. Call `config.disableDeferredDeeplinkOpening()`, or leave the deferred link to the Linking source and use no Adjust source.
+- **Adjust opens the deferred link too, unless told not to.** By default Adjust also opens the link through the operating system. The Linking source ignores it as `owned-by-other-source` when the Adjust source owns its origin, but a router that handles links navigates a second time. Call `config.disableDeferredDeeplinkOpening()`, or leave the deferred link to the Linking source and use no Adjust source.
 - **Adjust keeps one deferred deep link callback, the first.** react-native-adjust keeps the first callback set on any config for the life of the JavaScript runtime. A callback your app sets before Junction's leaves Junction deaf, one set after is ignored, and a second Junction started in the same runtime, after a Fast Refresh for example, hears nothing. Route the deferred link through Junction instead of a callback of your own.
 - It never initializes Adjust, calls `processDeeplink()`, reads attribution or changes consent, and never calls `Adjust.componentWillUnmount()`, which removes every callback your app set.
 
