@@ -158,11 +158,11 @@
       ]
     },
     "skill:packages/adapters/react-native/skills/linking-source/SKILL.md": {
-      "fingerprint": "9d407050c304c1a8201fe22412c7f784666c2f601f9ddf24b4c42da93ac00a66",
+      "fingerprint": "5143de92ee0ea0b7816a89203dfa41cc715aa6feeea1f5dd27c5e50adf354398",
       "snapshot": {
         "docs/sources/linking.md": "058fbd21f6b432f05edcb256ac68f89ec8202d94e0081e631807e31eb25f614d",
         "packages/adapters/react-native/README.md": "4c022618a02669f89f2470bf1253b7ca72c6e6613a728ca8b621cab85aee1433",
-        "packages/adapters/react-native/skills/linking-source/SKILL.md": "0190a68b2d6678aa36b1b99e3d50fee1458de1563bdae60e507365905b185037",
+        "packages/adapters/react-native/skills/linking-source/SKILL.md": "c4a1be16fcc9e59a69957e19ad10b5073a026c9f630c034e29782596171f707a",
         "packages/adapters/react-native/src/fakeExpoLinking.fixture.ts": "c0429a4250dea561aea1faa4d341ce42382042a5b59d4304800063d22e0fee0e",
         "packages/adapters/react-native/src/linking.test.ts": "57ed9738b119a44e3b88de73c1522201c4565e683d712128e279f93c97d2b066",
         "packages/adapters/react-native/src/linking.ts": "493e860844e44c50ebf6be9520c47f21763e9d365a7268c2449391ebefd97154",
@@ -171,39 +171,39 @@
         "packages/adapters/react-native/src/types/LinkingSourceOptions.ts": "c8b64f0ee7dafbabbb9579c1c3899f8c0f01399b6281b91a52715d8d29e512c1",
         "packages/adapters/react-native/src/utils/constants/linking.ts": "8c0f97e3ff9980afbf8b622f29afb24e06ecd36e91a196b250484bfde14e0bdd"
       },
-      "head": "dad64beb9c639d38371d65cac733b457c749eb6f",
+      "head": "ab6dff5b232d9052bf079bb5871c1e54c05dc53a",
       "outcome": "no-change",
-      "reason": "Install wording only: the packages install from the default dist-tag",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: packages/adapters/react-native/README.md at dad64beb9c639d38371d65cac733b457c749eb6f"
+        "Changed: packages/adapters/react-native/skills/linking-source/SKILL.md at ab6dff5b232d9052bf079bb5871c1e54c05dc53a"
       ]
     },
     "skill:packages/core/skills/bind-accounts/SKILL.md": {
-      "fingerprint": "f30a9af96e0ff583c5295d6626d76842bdb56c2edb528643244039835dcdad3d",
+      "fingerprint": "ea538b2d18f6fd210f4eb9cd9e4e13d67193c5145c6be1abece3b7b8c7ad44dc",
       "snapshot": {
         "docs/identity.md": "0091efd8fdec4c4bfd3523f382e286834cc790caf8017811ce9d2bc1e667d874",
         "docs/security.md": "7c7908a4d6279e6f0f334ff899e01c5bf120286fdd40678c4e64ab0617cf168c",
-        "packages/core/skills/bind-accounts/SKILL.md": "d2b3f507ffc26fd4570acd1c6c8ee144beae30e820c9cc2aa85ea02021bb439c",
+        "packages/core/skills/bind-accounts/SKILL.md": "ae0650215c31968ea38ef810eadd6ed3af217c9883d706ea98fd4a4f0159319f",
         "packages/core/src/types/IntentOptions.ts": "02a7f124e012d2a577194977333677a6f9182dd11693c95b61e57c1420e32fdf",
         "packages/core/src/types/JunctionIdentity.ts": "cae2713459fd9ef46b4677aee1d9f3ca16fbfafd7834887726c2c4021ebcd5aa",
         "packages/core/src/utils/internal/identity/IdentityBinding.ts": "a287e45ef83faf860281522c8bed0f68e513b25f062af3ee52eb17387f03019c",
         "packages/core/src/utils/internal/inbox/getBinding.ts": "a0d8f3bc64a8111c5f57acc32b968aa58e9eedac7725652013040404eab66028",
         "packages/core/src/utils/internal/routes/prepareIntent.ts": "6194e6afbc9b16ebfaae942e85f10880458f412d553441e312519b33c09f21c0"
       },
-      "head": "caa49aeb16f0334325da6c659ebf051244afe99a",
-      "outcome": "updated",
-      "reason": "Handle every admission and lookup status with assertNever, read statuses before subscribing, and check the appsflyer-v6 examples Intent can resolve",
+      "head": "ab6dff5b232d9052bf079bb5871c1e54c05dc53a",
+      "outcome": "no-change",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: packages/core/skills/bind-accounts/SKILL.md at caa49aeb16f0334325da6c659ebf051244afe99a"
+        "Changed: packages/core/skills/bind-accounts/SKILL.md at ab6dff5b232d9052bf079bb5871c1e54c05dc53a"
       ]
     },
     "skill:packages/core/skills/consume-intents/SKILL.md": {
-      "fingerprint": "575b6425a2540cc7a07b808df1aa6607d1e253083b6ca607a2ea6f9eee44c965",
+      "fingerprint": "eeb42d2622eb132d83b9999edb0f4f4e4c5f18c030f612529ec42b753b1a4e7f",
       "snapshot": {
         "docs/consumers.md": "120c49159d2f33e796defcce4e8724cd5f7422c61d6c5a3f560a73d3634a742f",
         "docs/execution.md": "29fa2414abd1261a43c7f33df1e42b8609af4aed1b972a4a93a683ceb47bfdb1",
         "docs/ownership-and-readiness.md": "35fe1c25792512f5be23dccc44a5e470da9cbea2c80c0712b340902afa2d1a03",
-        "packages/core/skills/consume-intents/SKILL.md": "563448b4e808b58d046a40e0d5ff20049a99064286687121eaa6d8f2f0f11c1b",
+        "packages/core/skills/consume-intents/SKILL.md": "7d0ea68dfb39b7e085f41d8edca5f93c8e643f830d623c80b20c6d87858c3a60",
         "packages/core/src/types/ConsumerOptions.ts": "9dea27876bd2a1250e3f24b7932c1f152dd150967b2d05d1987fd99e62df74e0",
         "packages/core/src/types/IntentExecution.ts": "33271ee876dd2c54d0c47cf461ac09166777246ca981613af3ca03af139d07e3",
         "packages/core/src/utils/Junction.ts": "57a59b62b52cc1d4b43e21e1cd7c5bdb659805ce3b6ac6ac3451e158dfb6bae3",
@@ -213,19 +213,19 @@
         "packages/core/src/utils/internal/execution/getSettlement.ts": "53116d5bbe792614cca5ce018f503ece704812f8c0af25d972afdc6e19155a02",
         "packages/core/src/utils/internal/inbox/Inbox.ts": "3d91e7884b3f6c16c542c8e828d82902eac7fc379c44d116a8a49c0883cc3875"
       },
-      "head": "caa49aeb16f0334325da6c659ebf051244afe99a",
-      "outcome": "updated",
-      "reason": "Handle every admission and lookup status with assertNever, read statuses before subscribing, and check the appsflyer-v6 examples Intent can resolve",
+      "head": "ab6dff5b232d9052bf079bb5871c1e54c05dc53a",
+      "outcome": "no-change",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: packages/core/skills/consume-intents/SKILL.md at caa49aeb16f0334325da6c659ebf051244afe99a"
+        "Changed: packages/core/skills/consume-intents/SKILL.md at ab6dff5b232d9052bf079bb5871c1e54c05dc53a"
       ]
     },
     "skill:packages/core/skills/debug-intents/SKILL.md": {
-      "fingerprint": "89f2eae0ab43a2e416c481c0dc6686f5c65cb1c8e517092c0d5bc786da133a96",
+      "fingerprint": "cda7d59d854c8b7518593babaad6df96420f035836a414df019fa1838dea0854",
       "snapshot": {
         "docs/diagnostics.md": "05d61b0e61480a629c19a07fc918a9edb2de87a0fa6f24532aa5d7e77e141439",
         "docs/native-configuration.md": "7ccf5adb4c7a0d2805a498cd9b6b15b7533dbc59729ed4f4d37fc6bc0648ed4f",
-        "packages/core/skills/debug-intents/SKILL.md": "692daed2168be0f4903e11ed44f55a893a24bcb8a21a696f8171399be8a325e1",
+        "packages/core/skills/debug-intents/SKILL.md": "52c835b310b45de63aef083c15017a41da6064e1e09370a18fbebec8c30dafae",
         "packages/core/skills/debug-intents/references/events.md": "689bebb568dd766ac09b181ac5972d15f514c27bebfe96cf015554e495e8c244",
         "packages/core/src/types/JunctionDiagnosticEvent.ts": "49c541284a90a422bfb2cab8bd55d1e0d7da051fbb35d1324f1d11eae06dd6cf",
         "packages/core/src/types/JunctionSnapshot.ts": "c4d64a248f824975ebe9010a99a171e9b7e1ba3139905dfd717189f94a903ab3",
@@ -234,20 +234,20 @@
         "packages/core/src/utils/constants/diagnostics.ts": "3d4da6d3015a83137f65d005fe5be192a408484839cd58b0941125db07bb7d8a",
         "packages/core/src/utils/internal/diagnostics/Diagnostics.ts": "7035e1b65d45b152e80bc662c5c406f26da35caf96e5283bf06b2e2b717a5af5"
       },
-      "head": "e16758b340d23af30701e106a927dd0654e80ff3",
-      "outcome": "updated",
-      "reason": "Restructured every skill around its defaults: rules first, one pattern per job, fenced Wrong and Correct examples for critical and high mistakes, checkable completion items; react-intents now reacts through useIntent handlers and module-scope subscriptions; planning records carry the new descriptions",
+      "head": "ab6dff5b232d9052bf079bb5871c1e54c05dc53a",
+      "outcome": "no-change",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: packages/core/skills/debug-intents/SKILL.md, packages/core/skills/debug-intents/references/events.md at e16758b340d23af30701e106a927dd0654e80ff3"
+        "Changed: packages/core/skills/debug-intents/SKILL.md at ab6dff5b232d9052bf079bb5871c1e54c05dc53a"
       ]
     },
     "skill:packages/core/skills/declare-intents/SKILL.md": {
-      "fingerprint": "38a3195c9e6632c44dad3d562eab7669e627c6cee31798027e3845ac15ef48c3",
+      "fingerprint": "de128df1646e4479211b59f1cf40dbc2d881a6ca9f1d6d80ef48737429890977",
       "snapshot": {
         "docs/intents.md": "b9070ed80c78ec35d620f14bb9d6bf43ee2ae793b6ad6f979a4f91c24e0f339b",
         "docs/sources-and-routes.md": "081b10f52852c025cad8feb35783612ed3b8e8f7853317515a02ef819cc9307a",
         "docs/url-grammar.md": "1d4c0bc4412d11dbc763d9a6b9a0f3e3741514f66cb443fe428d0d5f1df12024",
-        "packages/core/skills/declare-intents/SKILL.md": "7cd658a6cd0f0a15c613309fbde4613f8c4c8e82b56410c592efc7fd14cb1d93",
+        "packages/core/skills/declare-intents/SKILL.md": "a01914ef450155bfd069e840d68b57b96830f990403f07254c3ce14738ae5a91",
         "packages/core/skills/declare-intents/references/url-grammar.md": "6c032ab44c2455f13991d3f58ae8be131807ffc4e875a396904a3d8a6edf9fb1",
         "packages/core/src/types/Admission.ts": "9d8b6632ac61b42bd70c0c5872597a0377ffd285a7d52aa560e6ae87dd43f26e",
         "packages/core/src/types/IntentOptions.ts": "02a7f124e012d2a577194977333677a6f9182dd11693c95b61e57c1420e32fdf",
@@ -257,20 +257,20 @@
         "packages/core/src/utils/internal/routes/RouteTable.ts": "289fd09cd53ada71ba6ad7f9bbd912fa3ab49d8deb5d6b9cd729b2f740c128eb",
         "packages/core/src/utils/internal/routes/prepareIntent.ts": "6194e6afbc9b16ebfaae942e85f10880458f412d553441e312519b33c09f21c0"
       },
-      "head": "e16758b340d23af30701e106a927dd0654e80ff3",
-      "outcome": "updated",
-      "reason": "Restructured every skill around its defaults: rules first, one pattern per job, fenced Wrong and Correct examples for critical and high mistakes, checkable completion items; react-intents now reacts through useIntent handlers and module-scope subscriptions; planning records carry the new descriptions",
+      "head": "ab6dff5b232d9052bf079bb5871c1e54c05dc53a",
+      "outcome": "no-change",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: packages/core/skills/declare-intents/SKILL.md, packages/core/skills/declare-intents/references/url-grammar.md at e16758b340d23af30701e106a927dd0654e80ff3"
+        "Changed: packages/core/skills/declare-intents/SKILL.md at ab6dff5b232d9052bf079bb5871c1e54c05dc53a"
       ]
     },
     "skill:packages/core/skills/junction-runtime/SKILL.md": {
-      "fingerprint": "f4fe9e00cc6b92540588a27f7a611021cfb609d998a3f94a3600e0ef4fc88d36",
+      "fingerprint": "8e02464b62069ef19f242c8bca405d7b0318d91d05be9aa40cf7e2905f472c57",
       "snapshot": {
         "docs/delivery-and-recovery.md": "4968317d3086d824be83542d0a18e8a52c4aee1581bb254d4f31d4e9c030f784",
         "docs/mental-model.md": "f26045afc83329a1226386068e10a665f1788e36f46601703b4bf92aa6404016",
         "docs/react-native.md": "15410ac19f7e1e457e5c6700d230d9ef21104d37fb304ac1464ff20f79fc936b",
-        "packages/core/skills/junction-runtime/SKILL.md": "fbff55057578345943fcc42eb75ebfb52cdc63ac57d7299d20d7c1ba59ed2958",
+        "packages/core/skills/junction-runtime/SKILL.md": "6ce53363fd2451b535c6e92ced031328f8c498a7dd310b4f0ae1e24a65447123",
         "packages/core/src/types/BootstrapReport.ts": "87f74df96acb8c7d99a7adc556004ccd8f04daf93fb43a5d8a30623d2ba68fb0",
         "packages/core/src/types/JunctionOptions.ts": "70a19fd044ecac1ee226d0014228b722791e295a689eff62fc4f4e1ca8903d3d",
         "packages/core/src/types/ObservableValue.ts": "278ba375aadbdf9c01e83d07550c84eda00621d9ed944f50be3488c206fb55ab",
@@ -278,54 +278,54 @@
         "packages/core/src/utils/Junction.ts": "57a59b62b52cc1d4b43e21e1cd7c5bdb659805ce3b6ac6ac3451e158dfb6bae3",
         "packages/core/src/utils/common/ValueStore.ts": "8861cdf64ff4db43a9ffc440be46769c2f88d91b2e50c1b0170a582a6b6b2e8a"
       },
-      "head": "caa49aeb16f0334325da6c659ebf051244afe99a",
-      "outcome": "updated",
-      "reason": "Handle every admission and lookup status with assertNever, read statuses before subscribing, and check the appsflyer-v6 examples Intent can resolve",
+      "head": "ab6dff5b232d9052bf079bb5871c1e54c05dc53a",
+      "outcome": "no-change",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: packages/core/skills/junction-runtime/SKILL.md at caa49aeb16f0334325da6c659ebf051244afe99a"
+        "Changed: packages/core/skills/junction-runtime/SKILL.md at ab6dff5b232d9052bf079bb5871c1e54c05dc53a"
       ]
     },
     "skill:packages/core/skills/migrate-to-junction/SKILL.md": {
-      "fingerprint": "42a3eb1fbe722c1fa8a478b3d01213ba9586674ceb940c3365c5a2726ad624e2",
+      "fingerprint": "65cd36ea5f67db5f39ad4f46b0788f7a4610db1523f976fad114ac81947b8e9e",
       "snapshot": {
         "docs/getting-started.md": "3c6c4e04d8ff053a4ab3951d8f8f474b02e455d071800b0ed2b0fc2ae1eee5a8",
         "docs/react-native.md": "15410ac19f7e1e457e5c6700d230d9ef21104d37fb304ac1464ff20f79fc936b",
         "docs/routers.md": "a0d536ec3e50f32cb52c54eef626fe2c4759f0011b56ca6fc54bf55a9512a958",
         "docs/sources.md": "c907923a0333fac496241ee520d43d3dca7fe30af84e5a6a9464c384c1bebd39",
-        "packages/core/skills/migrate-to-junction/SKILL.md": "d40cb6e9853dce276dbb25ab6f016520eaef842027a142a3377e595e1a40a7a0",
+        "packages/core/skills/migrate-to-junction/SKILL.md": "10b8642903410c37a477add7f29151cc4b3bf5c3e9b8ff30e1f502c0cc89f09d",
         "packages/core/src/utils/Junction.ts": "57a59b62b52cc1d4b43e21e1cd7c5bdb659805ce3b6ac6ac3451e158dfb6bae3"
       },
-      "head": "dad64beb9c639d38371d65cac733b457c749eb6f",
+      "head": "ab6dff5b232d9052bf079bb5871c1e54c05dc53a",
       "outcome": "no-change",
-      "reason": "Install wording only: the packages install from the default dist-tag",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: docs/getting-started.md at dad64beb9c639d38371d65cac733b457c749eb6f"
+        "Changed: packages/core/skills/migrate-to-junction/SKILL.md at ab6dff5b232d9052bf079bb5871c1e54c05dc53a"
       ]
     },
     "skill:packages/core/skills/persist-intents/SKILL.md": {
-      "fingerprint": "baaaf98639c0781f50b47508d9f798694729178bf75a37f51b48fe0c4836343b",
+      "fingerprint": "066c44bd3eed839342d3566e1d472a9e15a2c91df0212090690820d23df804f7",
       "snapshot": {
         "docs/persistence.md": "39ac63b9c61d9d775fd7e91a43ca7b957f02b7ac67aa9720d474cbf822b583fc",
         "docs/writing-a-storage.md": "d60e9ab92bf429556cbe0d407188d4e00c984418eec609a409828ab58c373504",
-        "packages/core/skills/persist-intents/SKILL.md": "c3c9e5869c40b8cb507226b70f592396ba4f84f3c485fd74f5eefa942ab3eb6a",
+        "packages/core/skills/persist-intents/SKILL.md": "27e8a9c4661e0631e7dd5de723d12db37c7cd32a79418b4d43796bcaf67d050e",
         "packages/core/src/testing/testInboxStorage.ts": "19b856a7ed5495a76318184b1e8b47b098ed6193cfcb969ddcd8dfceeabbf7dd",
         "packages/core/src/types/InboxStorage.ts": "ab3f1a9f940cbca33ac4530870115495a41045d810f0af2cef613edf06be2414",
         "packages/core/src/types/StorageStatus.ts": "cd0c4485a35fbd4b5606e26bf6dd7bcde2be39cf0f1c5a4cf659be054e2bcb85",
         "packages/core/src/utils/Junction.ts": "57a59b62b52cc1d4b43e21e1cd7c5bdb659805ce3b6ac6ac3451e158dfb6bae3",
         "packages/core/src/utils/internal/storage/StorageWriter.ts": "24bb9b6f6fb78662fb28d3b2dfb371c329ff6d9e5a37d269fb25e5b2235626f1"
       },
-      "head": "caa49aeb16f0334325da6c659ebf051244afe99a",
-      "outcome": "updated",
-      "reason": "Handle every admission and lookup status with assertNever, read statuses before subscribing, and check the appsflyer-v6 examples Intent can resolve",
+      "head": "ab6dff5b232d9052bf079bb5871c1e54c05dc53a",
+      "outcome": "no-change",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: packages/core/skills/persist-intents/SKILL.md at caa49aeb16f0334325da6c659ebf051244afe99a"
+        "Changed: packages/core/skills/persist-intents/SKILL.md at ab6dff5b232d9052bf079bb5871c1e54c05dc53a"
       ]
     },
     "skill:packages/core/skills/test-intents/SKILL.md": {
-      "fingerprint": "47e083793b5b8367de1a63372694831f19409a6a8550ea16cf9dc556e5060423",
+      "fingerprint": "2d1be483626d5f4852b77645a6b5352cd4091d8e206eb213f8cbdb3bea48bc60",
       "snapshot": {
         "docs/testing.md": "ae375934d4a30518acde789f705bfb6d7023ac4b19a4139421f94e8ee639c2ed",
-        "packages/core/skills/test-intents/SKILL.md": "21e0d85fda5973e4e03020057ef2cc9ec4836c22c2368c43d8af0415688e8e11",
+        "packages/core/skills/test-intents/SKILL.md": "f6c598bb0963a8b09567bc69215e7c13fd2a428af5f35f70dff04b1a33ef7f6f",
         "packages/core/src/mock/createMockSource.ts": "4f3703b7464475800621028666d4f7ed8f4e7b168a2a2a7243da0d2b4389956d",
         "packages/core/src/mock/createMockStorage.ts": "bb81ec5149874d5e6c5f23db1f2c49a18e26602c359fb22417739f8b8d7c3bc8",
         "packages/core/src/mock/types/MockSource.ts": "5ca7fc7c64f18a9667613dbd2262de0753e5bd206b699f723efa985c4870c057",
@@ -333,18 +333,18 @@
         "packages/core/src/mock/types/MockStorage.ts": "8ae281cec0166ee367352faecf1f05bf498e7b6a68e481be613d1aaa743079b5",
         "packages/core/src/mock/types/MockWrite.ts": "a237fe899a9c174049741afd6b6b5d1a97e359155f0c15967cf2d247189da628"
       },
-      "head": "e16758b340d23af30701e106a927dd0654e80ff3",
-      "outcome": "updated",
-      "reason": "Restructured every skill around its defaults: rules first, one pattern per job, fenced Wrong and Correct examples for critical and high mistakes, checkable completion items; react-intents now reacts through useIntent handlers and module-scope subscriptions; planning records carry the new descriptions",
+      "head": "ab6dff5b232d9052bf079bb5871c1e54c05dc53a",
+      "outcome": "no-change",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: packages/core/skills/test-intents/SKILL.md at e16758b340d23af30701e106a927dd0654e80ff3"
+        "Changed: packages/core/skills/test-intents/SKILL.md at ab6dff5b232d9052bf079bb5871c1e54c05dc53a"
       ]
     },
     "skill:packages/core/skills/write-source/SKILL.md": {
-      "fingerprint": "f11d1125862e3199aadb8aeb88634e8fe281fd230429301aa473290629293f12",
+      "fingerprint": "87e51bb9d198d111c6d0d161e5a85e7046419117250cbbc7535d5f830e8195db",
       "snapshot": {
         "docs/writing-a-source.md": "9721e5878adc272dde80a3d5053c6e39952157efbe2b465479b3761f73cd0e90",
-        "packages/core/skills/write-source/SKILL.md": "6242da3a71186f50f8d1eae6ba8cb51fde8d732d78e3997f78066dac89e7c9ef",
+        "packages/core/skills/write-source/SKILL.md": "13a3e5f7a30493042f8dedddc364b060b40bfe125295008042f29b98d1fdec06",
         "packages/core/src/testing/testIncomingSource.ts": "cc35ff566d4ed981bd4c1d4efa554921924a89b32bd6514c5b82cbc3bd318b7d",
         "packages/core/src/testing/types/IncomingSourceFixture.ts": "a0ca9237261ef9281f116836b938b252f66a41d3b9833946f65722e3ce2e7bd7",
         "packages/core/src/types/IncomingSource.ts": "99e549ee613e229c665e87a1dc32f2a9ff2f5f49b3963120785687d6a35e9981",
@@ -353,18 +353,18 @@
         "packages/core/src/types/SourceSink.ts": "3456f832f42f083f6fc397f7853522f02c1113fb0dfe4109c0983be8840801e7",
         "packages/core/src/utils/internal/sources/SourceLifetime.ts": "9dddf6d08d2fcb3564b4f4c44be517e53215f4c6638799649aebde098c374a90"
       },
-      "head": "caa49aeb16f0334325da6c659ebf051244afe99a",
-      "outcome": "updated",
-      "reason": "Handle every admission and lookup status with assertNever, read statuses before subscribing, and check the appsflyer-v6 examples Intent can resolve",
+      "head": "ab6dff5b232d9052bf079bb5871c1e54c05dc53a",
+      "outcome": "no-change",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: packages/core/skills/write-source/SKILL.md at caa49aeb16f0334325da6c659ebf051244afe99a"
+        "Changed: packages/core/skills/write-source/SKILL.md at ab6dff5b232d9052bf079bb5871c1e54c05dc53a"
       ]
     },
     "skill:packages/react/skills/react-intents/SKILL.md": {
-      "fingerprint": "af56d32db4f851e6fc4ad10371f9dd2ec6c5a249d8636fb0dfb2d3921b6a6c3d",
+      "fingerprint": "44bd13696546a13d41a6dd86427759d1571cbfb38523129fecf0c51cb01c8d31",
       "snapshot": {
         "packages/react/README.md": "36323ecf3045899ea24a25809feee20fd22f151cf6a8dd95c69b73cbd5e3a7d0",
-        "packages/react/skills/react-intents/SKILL.md": "dcf4cd8aad7d8895df204902f6145e57c5651806bd95bdfce9db585a1b7b51e6",
+        "packages/react/skills/react-intents/SKILL.md": "40a43b561b09272612cc4afa949de19308df127fc69105d961bf114fe9ab3de7",
         "packages/react/src/context/JunctionProvider.tsx": "2abea9f6652306f2ecceabef855011e7067ecf1d4c76224a878826930fe69484",
         "packages/react/src/hooks/internal/useObservableValue.ts": "6ce9bfc4f4bdf9e4395c3d1b14634272eda2cbf63aca8bc21534236fb0eceeac",
         "packages/react/src/hooks/useInbox.ts": "557f0b5b170d030a7738aef218022d3e42b9d854417525d669b957e5dd7af43c",
@@ -373,15 +373,15 @@
         "packages/react/src/hooks/useSourceStatus.ts": "1c7892de8771df6a83f14b302a667a69cdc0ebe722a8d17a769a0883a6c65ec1",
         "packages/react/src/types/Register.ts": "e4de0a23a71cfbe262bba0e2311e0bbb28d52d8e5913969a5b6a4cddf1824d15"
       },
-      "head": "dad64beb9c639d38371d65cac733b457c749eb6f",
+      "head": "ab6dff5b232d9052bf079bb5871c1e54c05dc53a",
       "outcome": "no-change",
-      "reason": "Install wording only: the packages install from the default dist-tag",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: packages/react/README.md at dad64beb9c639d38371d65cac733b457c749eb6f"
+        "Changed: packages/react/skills/react-intents/SKILL.md at ab6dff5b232d9052bf079bb5871c1e54c05dc53a"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "9550e6b7453772a1bbac3e5f0addebaf0dfaa7867460e9b2a01e09053f2a46ad",
+      "fingerprint": "1bb82beed2e5f46fd08853045c02d5b57dc7961611a0f475e852dd2f08dffd69",
       "snapshot": {
         "_artifacts/domain_map.yaml": "061086daed9f23dd40ea5585fe4b10c67c17587f0be1ab2a035895b24f7241e4",
         "_artifacts/skill_spec.md": "45da4266bf02f9ce36f74f9fae295cdefba1cdd675685e2c46ca8ef324c44867",
@@ -486,7 +486,7 @@
         "packages/adapters/expo-quick-actions/src/types/QuickActionsLike.ts": "38fa4f51cf71b81444937adff6596b8b748135aa444a16b953160563f31d5e8f",
         "packages/adapters/expo-quick-actions/src/utils/getActionObservation.ts": "f6eabf0033db6ed6470b447cabeeb4765f2991979e3ddb9866482cac8520f209",
         "packages/adapters/react-native/README.md": "4c022618a02669f89f2470bf1253b7ca72c6e6613a728ca8b621cab85aee1433",
-        "packages/adapters/react-native/skills/linking-source/SKILL.md": "0190a68b2d6678aa36b1b99e3d50fee1458de1563bdae60e507365905b185037",
+        "packages/adapters/react-native/skills/linking-source/SKILL.md": "c4a1be16fcc9e59a69957e19ad10b5073a026c9f630c034e29782596171f707a",
         "packages/adapters/react-native/src/fakeExpoLinking.fixture.ts": "c0429a4250dea561aea1faa4d341ce42382042a5b59d4304800063d22e0fee0e",
         "packages/adapters/react-native/src/linking.test.ts": "57ed9738b119a44e3b88de73c1522201c4565e683d712128e279f93c97d2b066",
         "packages/adapters/react-native/src/linking.ts": "493e860844e44c50ebf6be9520c47f21763e9d365a7268c2449391ebefd97154",
@@ -494,17 +494,17 @@
         "packages/adapters/react-native/src/types/LinkingLike.ts": "ff47f8f73975b1f9c9873234849ae96eb3ccb0f800eadc55496cb00037dea05b",
         "packages/adapters/react-native/src/types/LinkingSourceOptions.ts": "c8b64f0ee7dafbabbb9579c1c3899f8c0f01399b6281b91a52715d8d29e512c1",
         "packages/adapters/react-native/src/utils/constants/linking.ts": "8c0f97e3ff9980afbf8b622f29afb24e06ecd36e91a196b250484bfde14e0bdd",
-        "packages/core/skills/bind-accounts/SKILL.md": "d2b3f507ffc26fd4570acd1c6c8ee144beae30e820c9cc2aa85ea02021bb439c",
-        "packages/core/skills/consume-intents/SKILL.md": "563448b4e808b58d046a40e0d5ff20049a99064286687121eaa6d8f2f0f11c1b",
-        "packages/core/skills/debug-intents/SKILL.md": "692daed2168be0f4903e11ed44f55a893a24bcb8a21a696f8171399be8a325e1",
+        "packages/core/skills/bind-accounts/SKILL.md": "ae0650215c31968ea38ef810eadd6ed3af217c9883d706ea98fd4a4f0159319f",
+        "packages/core/skills/consume-intents/SKILL.md": "7d0ea68dfb39b7e085f41d8edca5f93c8e643f830d623c80b20c6d87858c3a60",
+        "packages/core/skills/debug-intents/SKILL.md": "52c835b310b45de63aef083c15017a41da6064e1e09370a18fbebec8c30dafae",
         "packages/core/skills/debug-intents/references/events.md": "689bebb568dd766ac09b181ac5972d15f514c27bebfe96cf015554e495e8c244",
-        "packages/core/skills/declare-intents/SKILL.md": "7cd658a6cd0f0a15c613309fbde4613f8c4c8e82b56410c592efc7fd14cb1d93",
+        "packages/core/skills/declare-intents/SKILL.md": "a01914ef450155bfd069e840d68b57b96830f990403f07254c3ce14738ae5a91",
         "packages/core/skills/declare-intents/references/url-grammar.md": "6c032ab44c2455f13991d3f58ae8be131807ffc4e875a396904a3d8a6edf9fb1",
-        "packages/core/skills/junction-runtime/SKILL.md": "fbff55057578345943fcc42eb75ebfb52cdc63ac57d7299d20d7c1ba59ed2958",
-        "packages/core/skills/migrate-to-junction/SKILL.md": "d40cb6e9853dce276dbb25ab6f016520eaef842027a142a3377e595e1a40a7a0",
-        "packages/core/skills/persist-intents/SKILL.md": "c3c9e5869c40b8cb507226b70f592396ba4f84f3c485fd74f5eefa942ab3eb6a",
-        "packages/core/skills/test-intents/SKILL.md": "21e0d85fda5973e4e03020057ef2cc9ec4836c22c2368c43d8af0415688e8e11",
-        "packages/core/skills/write-source/SKILL.md": "6242da3a71186f50f8d1eae6ba8cb51fde8d732d78e3997f78066dac89e7c9ef",
+        "packages/core/skills/junction-runtime/SKILL.md": "6ce53363fd2451b535c6e92ced031328f8c498a7dd310b4f0ae1e24a65447123",
+        "packages/core/skills/migrate-to-junction/SKILL.md": "10b8642903410c37a477add7f29151cc4b3bf5c3e9b8ff30e1f502c0cc89f09d",
+        "packages/core/skills/persist-intents/SKILL.md": "27e8a9c4661e0631e7dd5de723d12db37c7cd32a79418b4d43796bcaf67d050e",
+        "packages/core/skills/test-intents/SKILL.md": "f6c598bb0963a8b09567bc69215e7c13fd2a428af5f35f70dff04b1a33ef7f6f",
+        "packages/core/skills/write-source/SKILL.md": "13a3e5f7a30493042f8dedddc364b060b40bfe125295008042f29b98d1fdec06",
         "packages/core/src/mock/createMockSource.ts": "4f3703b7464475800621028666d4f7ed8f4e7b168a2a2a7243da0d2b4389956d",
         "packages/core/src/mock/createMockStorage.ts": "bb81ec5149874d5e6c5f23db1f2c49a18e26602c359fb22417739f8b8d7c3bc8",
         "packages/core/src/mock/types/MockSource.ts": "5ca7fc7c64f18a9667613dbd2262de0753e5bd206b699f723efa985c4870c057",
@@ -552,7 +552,7 @@
         "packages/core/src/utils/internal/sources/SourceLifetime.ts": "9dddf6d08d2fcb3564b4f4c44be517e53215f4c6638799649aebde098c374a90",
         "packages/core/src/utils/internal/storage/StorageWriter.ts": "24bb9b6f6fb78662fb28d3b2dfb371c329ff6d9e5a37d269fb25e5b2235626f1",
         "packages/react/README.md": "36323ecf3045899ea24a25809feee20fd22f151cf6a8dd95c69b73cbd5e3a7d0",
-        "packages/react/skills/react-intents/SKILL.md": "dcf4cd8aad7d8895df204902f6145e57c5651806bd95bdfce9db585a1b7b51e6",
+        "packages/react/skills/react-intents/SKILL.md": "40a43b561b09272612cc4afa949de19308df127fc69105d961bf114fe9ab3de7",
         "packages/react/src/context/JunctionProvider.tsx": "2abea9f6652306f2ecceabef855011e7067ecf1d4c76224a878826930fe69484",
         "packages/react/src/hooks/internal/useObservableValue.ts": "6ce9bfc4f4bdf9e4395c3d1b14634272eda2cbf63aca8bc21534236fb0eceeac",
         "packages/react/src/hooks/useInbox.ts": "557f0b5b170d030a7738aef218022d3e42b9d854417525d669b957e5dd7af43c",
@@ -561,11 +561,11 @@
         "packages/react/src/hooks/useSourceStatus.ts": "1c7892de8771df6a83f14b302a667a69cdc0ebe722a8d17a769a0883a6c65ec1",
         "packages/react/src/types/Register.ts": "e4de0a23a71cfbe262bba0e2311e0bbb28d52d8e5913969a5b6a4cddf1824d15"
       },
-      "head": "dad64beb9c639d38371d65cac733b457c749eb6f",
+      "head": "ab6dff5b232d9052bf079bb5871c1e54c05dc53a",
       "outcome": "no-change",
-      "reason": "Install wording only: the packages install from the default dist-tag",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: docs/getting-started.md, packages/adapters/react-native/README.md, packages/react/README.md at dad64beb9c639d38371d65cac733b457c749eb6f"
+        "Changed: packages/adapters/react-native/skills/linking-source/SKILL.md, packages/core/skills/bind-accounts/SKILL.md, packages/core/skills/consume-intents/SKILL.md, packages/core/skills/debug-intents/SKILL.md, packages/core/skills/declare-intents/SKILL.md, packages/core/skills/junction-runtime/SKILL.md, packages/core/skills/migrate-to-junction/SKILL.md, packages/core/skills/persist-intents/SKILL.md, packages/core/skills/test-intents/SKILL.md, packages/core/skills/write-source/SKILL.md, packages/react/skills/react-intents/SKILL.md at ab6dff5b232d9052bf079bb5871c1e54c05dc53a"
       ]
     },
     "source:CONTRIBUTING.md": {

@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to test intent handling through a real Junction with mock sources and storage, asserting outcomes through the inbox and admissions rather than internals or sleeps, with time and restarts under the test's control."
   type: core
   library: "@priemskiyyy/junction"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/mock/createMockSource.ts
   - src/mock/createMockStorage.ts

@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach a migration order that never leaves two owners for one entry point: inventory, declare and inspect, start at bootstrap, consume in screens, divide URLs with the router, then delete the old listeners and pending-link state."
   type: core
   library: "@priemskiyyy/junction"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - priemskiyyy/junction:docs/routers.md
   - priemskiyyy/junction:docs/sources.md

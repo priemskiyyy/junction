@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to translate one provider's callbacks onto Junction's source contract without initializing the SDK, inventing successes or claiming occurrences the provider never documented, and how to hold the result to the conformance suite."
   type: core
   library: "@priemskiyyy/junction"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/types/IncomingSource.ts
   - src/types/SourceSink.ts

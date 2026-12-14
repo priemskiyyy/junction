@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the lifecycle of one Junction: created once at module scope, started at bootstrap before anything can miss a launch link, observed through subscriptions, recovered through results rather than exceptions, and disposed only by its owner."
   type: core
   library: "@priemskiyyy/junction"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/utils/Junction.ts
   - src/types/ObservableValue.ts

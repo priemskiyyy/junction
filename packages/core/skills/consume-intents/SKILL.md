@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how a consumer owns an intent and how its handler runs on a lease: ownership before readiness, getters that are re-evaluated only on refresh, the final effect guarded by commit so a stale await never navigates, and answers that settle the intent honestly."
   type: core
   library: "@priemskiyyy/junction"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/utils/Junction.ts
   - src/utils/internal/inbox/Inbox.ts

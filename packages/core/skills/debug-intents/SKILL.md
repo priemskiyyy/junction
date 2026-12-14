@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach a triage order for an entry point that did nothing: native delivery, source status, routing with inspect, the admission, the waiting reason, the outcome; and how to watch Junction through diagnostics without leaking payloads into logs."
   type: core
   library: "@priemskiyyy/junction"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/utils/internal/diagnostics/Diagnostics.ts
   - src/utils/constants/diagnostics.ts

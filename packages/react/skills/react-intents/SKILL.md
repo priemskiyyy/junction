@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how a mounted component owns an intent through useIntent, with match and ready taken from its latest render, why the provider never starts or disposes the Junction, and how to observe the inbox and sources through selectors that render only on real changes."
   type: framework
   library: "@priemskiyyy/junction-react"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
   framework: react
 sources:
   - src/hooks/useIntent.ts

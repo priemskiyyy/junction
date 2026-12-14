@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to hand the app's own Linking module to Junction so every Universal Link, App Link and custom-scheme URL, the launch one included, becomes one routed intent, and which duplicates, replays and platform limits the operating system leaves to the app."
   type: core
   library: "@priemskiyyy/junction-react-native"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/linking.ts
   - src/types/LinkingInput.ts

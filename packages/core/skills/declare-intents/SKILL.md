@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to declare every intent once, with the schema that is its trust boundary, and how routes turn what a source observed into exactly one intent's payload, so links are validated, typed and never claimed by two routes."
   type: core
   library: "@priemskiyyy/junction"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/utils/intent.ts
   - src/types/IntentOptions.ts

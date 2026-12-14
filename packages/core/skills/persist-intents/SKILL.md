@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach which intents to persist and how a storage must behave, so a restart restores waiting intents, never replays an effect that may have happened, and never starts empty over a snapshot it could not read."
   type: core
   library: "@priemskiyyy/junction"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/utils/internal/storage/StorageWriter.ts
   - src/types/InboxStorage.ts

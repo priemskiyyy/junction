@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach account-bound intents: the app supplies a read-only identity store, the account in a link is a target and never authority, an intent runs only while its account is signed in, and every identity change invalidates the running attempt."
   type: core
   library: "@priemskiyyy/junction"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/utils/internal/identity/IdentityBinding.ts
   - src/utils/internal/inbox/getBinding.ts
