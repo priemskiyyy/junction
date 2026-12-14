@@ -759,6 +759,18 @@
       "evidence": [
         "Changed: packages/integrations/silo/README.md at dad64beb9c639d38371d65cac733b457c749eb6f"
       ]
+    },
+    "source:scripts/verify-release.mjs": {
+      "fingerprint": "e176b3f4425544a0772dad34ddaecf20990c61309eecbd8a7101e32f4d6559c0",
+      "snapshot": {
+        "scripts/verify-release.mjs": "cb60566ec62b7290e57ee8612e5de19ddd46ec3c8ce5bf1a57deeec0a9e4f218"
+      },
+      "head": "72d9bb338c2192354a40b69b2342502082e385e1",
+      "outcome": "no-change",
+      "reason": "Release tooling: the tag parser strips only a whole version. No skill covers releasing.",
+      "evidence": [
+        "Changed: scripts/verify-release.mjs at 72d9bb338c2192354a40b69b2342502082e385e1"
+      ]
     }
   }
 }
