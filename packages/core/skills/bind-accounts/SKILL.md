@@ -188,6 +188,7 @@ export const cancelIntentsOf = async (accountId: string) => {
 - Bound intents stay bound until they expire, waiting as `account-mismatch` while someone else is signed in.
 - On a shared device, cancel the ones bound to the account that left.
 - A running one answers `requested` and ends cancelled once its handler settles. An effect it already committed is acknowledged instead.
+- A `refused` answer means the intent already ended or the Junction is not running, so nothing is left to cancel and the loop goes on.
 
 ## Common Mistakes
 

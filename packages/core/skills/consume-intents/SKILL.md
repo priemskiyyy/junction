@@ -141,12 +141,17 @@ Use this when a handler does asynchronous work before its effect, such as fetchi
 ```ts
 import { junction } from "src/junction";
 import { api } from "src/api";
+import { assertNever } from "src/assertNever";
 import { navigation } from "src/navigation";
 
 export const documents = junction.subscribe(
   "openDocument",
   async ({ documentId }, { signal, reject, retry, commit }) => {
     const document = await api.fetchDocument({ documentId, signal });
+
+    if (document.status === "found") {
+      return commit(() => navigation.openDocument(documentId));
+    }
 
     if (document.status === "missing") {
       return reject("document-missing");
@@ -156,7 +161,7 @@ export const documents = junction.subscribe(
       return retry({ after: 5_000 });
     }
 
-    return commit(() => navigation.openDocument(documentId));
+    return assertNever(document.status);
   },
 );
 ```
@@ -165,6 +170,8 @@ export const documents = junction.subscribe(
 - The latch wins over anything after it, including the unmount the navigation itself causes, so the intent is handled and never replays.
 - The effect must be synchronous, and the types refuse one that returns a promise. Work before it belongs in the handler, where `signal` and `assertCurrent()` apply.
 - A second `commit` throws `ALREADY_SETTLED` and a stale one throws `STALE_EXECUTION`, both without running the effect.
+
+End the answers with `assertNever`, the helper from junction-runtime's setup: a status the API adds later fails the build until it gets its own answer, and one that slips through at runtime fails the intent with `HANDLER_FAILED` instead of navigating.
 
 The execution belongs to one attempt:
 

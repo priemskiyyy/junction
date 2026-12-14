@@ -125,19 +125,38 @@ Use this when the caller of `dispatch()` needs to know whether a persistent inte
 
 ```ts
 import { app } from "src/app";
+import { assertNever } from "src/assertNever";
 
-const admission = await app.dispatch("openMention", { mentionId: "m-1" });
+export const openMention = async (mentionId: string) => {
+  const admission = await app.dispatch("openMention", { mentionId });
 
-if (admission.status === "accepted" && admission.durability === "committed") {
-  console.log("Survives a restart", admission.intent.id);
-}
+  if (admission.status === "accepted" || admission.status === "duplicate") {
+    console.log("Stored with durability", admission.durability);
 
-if (admission.status === "unconfirmed") {
-  console.warn("The write failed and may still have committed");
-}
+    return;
+  }
+
+  if (admission.status === "unconfirmed") {
+    console.warn("The write failed and may still have committed");
+
+    return;
+  }
+
+  if (admission.status === "rejected") {
+    console.warn("Refused", admission.reason, admission.issues);
+
+    return;
+  }
+
+  if (admission.status === "ignored") {
+    return;
+  }
+
+  return assertNever(admission);
+};
 ```
 
-- A persistent admission answers `accepted` with `durability: "committed"` once the write holding it landed, and `unconfirmed` when that write failed.
+- A persistent admission answers `accepted` with `durability: "committed"` once the write holding it landed, and `unconfirmed` when that write failed. A `duplicate` waits for the storage the same way. `dispatch()` skips routing, so it never answers `ignored`. `assertNever` comes from junction-runtime's setup.
 - A persistent handler runs only after its lease write committed. A settlement is final in memory at once, and its write follows.
 - While the last write is unconfirmed, persistent intents wait as `storage` instead of leasing; memory intents run.
 - `junction.storage.flush()` writes every change so far and retries a failed write, never a handler, and resolves the storage status.
@@ -149,15 +168,22 @@ Use this when the UI or logging must know that the stored inbox could not be rea
 ```ts
 import { app } from "src/app";
 
-export const watchStorage = (onBlocked: (code: string) => void) =>
-  app.storage.status.subscribe(() => {
+export const watchStorage = (onBlocked: (code: string) => void) => {
+  const reportBlocked = () => {
     const status = app.storage.status.get();
 
     if (status.state === "blocked") {
       onBlocked(status.error.code);
     }
-  });
+  };
+
+  reportBlocked();
+
+  return app.storage.status.subscribe(reportBlocked);
+};
 ```
+
+`subscribe` never calls its listener at once, so `watchStorage` reads the status first and again on every change.
 
 `junction.storage.status` is an observable value:
 

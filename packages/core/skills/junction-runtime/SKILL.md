@@ -32,6 +32,7 @@ Read declare-intents first: the runtime takes the intents, sources and routes it
 - Treat a `dispatch()` admission as admission, not handling (see Dispatch an intent from your own code).
 - Recover failed and interrupted intents with `retry()` and `cancel()`, and branch on the result's `status` (see Recover failed and interrupted intents with results).
 - Dispose only in tests and at app teardown, never on sign-out (see Dispose only when the owner ends).
+- When code reacts per variant of a status, an admission or an outcome, cover every variant with early returns and end with `assertNever` (see Setup).
 
 One `Junction` captures every entry point centrally and hands each intent to the consumer that owns it. The application creates it once, starts it at bootstrap and observes it. Components and services consume from it, and nothing but its owner disposes it.
 
@@ -62,6 +63,15 @@ Create the Junction in a module of its own, at module scope. Call `start()` from
 | `timeout.execution` | 30 000 ms  | How long one handler attempt may run before it is invalidated                            |
 | `timeout.storage`   | 10 000 ms  | How long one storage read or write may take                                              |
 | `now`               | `Date.now` | The one clock Junction reads                                                             |
+
+Code that reacts per variant of a status, an admission or an outcome covers every variant and ends with `assertNever`, so a variant added later fails the build:
+
+```ts
+// src/assertNever.ts
+export const assertNever = (value: never): never => {
+  throw new Error(`Unhandled: ${JSON.stringify(value)}`);
+};
+```
 
 ## Core Patterns
 
@@ -384,6 +394,7 @@ export const openShared = async (workspaceId: string, documentId: string) => {
 Correct:
 
 ```ts
+import { assertNever } from "src/assertNever";
 import { junction } from "src/junction";
 
 export const openShared = async (workspaceId: string, documentId: string) => {
@@ -392,19 +403,35 @@ export const openShared = async (workspaceId: string, documentId: string) => {
     documentId,
   });
 
+  if (admission.status === "accepted" || admission.status === "duplicate") {
+    return;
+  }
+
+  if (admission.status === "ignored") {
+    return;
+  }
+
   if (admission.status === "rejected") {
-    console.warn("The document link is invalid", admission.issues);
+    console.warn(
+      "The document was refused",
+      admission.reason,
+      admission.issues,
+    );
 
     return;
   }
 
   if (admission.status === "unconfirmed") {
-    console.warn("The request may not survive a restart");
+    console.warn("The request may not survive a restart", admission.intent.id);
+
+    return;
   }
+
+  return assertNever(admission);
 };
 ```
 
-`accepted` means the intent waits in the inbox, not that a screen opened: its owner's handler navigates when it runs. Watch the inbox entry or the handler's effect for the outcome, and branch on `rejected` and `unconfirmed`. Source: src/types/Admission.ts.
+`accepted` means the intent waits in the inbox, not that a screen opened: its owner's handler navigates when it runs. Watch the inbox entry or the handler's effect for the outcome. Give every admission status a branch: `dispatch()` skips routing, so `ignored` never comes back from it and its branch only completes the union. Source: src/types/Admission.ts.
 
 ### MEDIUM: Holding the first render on `start()`
 

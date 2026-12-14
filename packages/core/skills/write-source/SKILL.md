@@ -309,7 +309,7 @@ export const links = (sdk: Sdk): IncomingSource<{ url: string }, Sdk> => ({
 });
 ```
 
-Pushing on an error callback, a "no match" result or every callback of a deep link listener invents entry points: Junction routes them and the user lands somewhere nobody linked. Push only on the provider's positive result, and call `sink.fail(error)` on its error. Source: docs/writing-a-source.md#the-rules.
+Pushing on an error callback, a "no match" result or every callback of a deep link listener invents entry points: Junction routes them and the user lands somewhere nobody linked. Push only on the provider's positive result, and call `sink.fail(error)` on its error. Every other status, `not-found` here and any status a later SDK adds, falls through on purpose: a source ignores a no-match and an unknown result rather than guess. Source: docs/writing-a-source.md#the-rules.
 
 ### HIGH: Inventing an interaction key
 
