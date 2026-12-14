@@ -63,7 +63,9 @@ export const junction = new Junction({
 
 junction.start();
 
-export const Root = ({ children }: { children: ReactNode }) => (
+type RootProps = { children: ReactNode };
+
+export const Root = ({ children }: RootProps) => (
   <DetourProvider
     config={{
       appID: "your-detour-app-id",
