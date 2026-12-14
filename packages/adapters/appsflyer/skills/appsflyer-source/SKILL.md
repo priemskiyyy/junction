@@ -165,16 +165,22 @@ import { junction } from "src/app";
 
 const campaigns = junction.source("campaigns");
 
-export const stopWatchingAppsFlyer = campaigns.status.subscribe(() => {
+const reportAppsFlyerError = () => {
   const status = campaigns.status.get();
 
   if (status.state === "attached" && status.error?.code === "SOURCE_ERROR") {
     console.warn("AppsFlyer could not resolve a deep link", status.error.cause);
   }
-});
+};
+
+reportAppsFlyerError();
+
+export const stopWatchingAppsFlyer =
+  campaigns.status.subscribe(reportAppsFlyerError);
 ```
 
 - Errors leave the source attached; no route ever sees them.
+- `subscribe` never calls its listener at once, so the module reads the status first and again on every change.
 - The callback is set synchronously, and the native registration settles later. A rejected registration is reported on the source's status as `SOURCE_ERROR` too.
 
 ### Reach the rest of the SDK through `native`
