@@ -1,6 +1,6 @@
 ---
 name: expo-notifications-source
-description: "Use when routing notification presses through Junction with @priemskiyyy/junction-expo-notifications and expo-notifications 57: notifications({ sdk: Notifications, interaction?: 'per-notification-action' }), event routes over { notification: { id, category }, action: { id, text }, data } matched on action.id and Notifications.DEFAULT_ACTION_IDENTIFIER, the launch read through getLastNotificationResponse() after the listener exists, a launch press that reaches both the listener and the launch read, the opt-in interaction key JSON.stringify([notificationId, actionId]) kept for the installation and dropped past 160 characters, reused identifiers that turn a press into a duplicate or an interaction-conflict, calling clearLastNotificationResponse() once a press is handled, one owner per press, and web, where the launch read fails. Not for notifications that arrive without a press, scheduling or permissions, or declaring intents and starting the Junction (declare-intents, junction-runtime)."
+description: "Use when routing notification presses through Junction with @priemskiyyy/junction-expo-notifications and expo-notifications 57: turning a tap on a notification or one of its action buttons, the press that launched the app included, into an intent routed by the action, reading a reply's typed text, handling a launch press that arrives twice, deduplicating presses by notification, and clearing the press Expo keeps. Not for notifications that arrive without a press, scheduling or permissions, declaring intents (declare-intents) or starting the Junction (junction-runtime)."
 metadata:
   purpose: "Teach how to turn every press on a notification or one of its actions into one routed, validated intent, how the press that launched the app is read and why it can arrive twice, and when the per-notification-action occurrence policy deduplicates correctly and when it drops a real press."
   type: core
@@ -28,7 +28,18 @@ requires:
 
 This skill builds on `@priemskiyyy/junction#declare-intents` and `@priemskiyyy/junction#junction-runtime`; read them first.
 
-The source listens to expo-notifications' response listener: every press on a notification or on one of its actions while the app runs, and, as the launch read, the press Expo kept, which after a cold start is the one that launched the app. It pushes the notification's identifiers, the action with any text the user typed, and the notification's data. It never schedules, presents, dismisses or badges a notification, never observes notifications that arrive without a press, and never clears the response Expo keeps.
+## Rules
+
+- Give every route a `match` on `action.id` (see Route each press by its action).
+- Handle presses only through Junction, with no response listener or `useLastNotificationResponse()` of your own (see Handling presses in a listener of your own too).
+- Write handlers that land on the same screen when the launch press arrives twice (see Read the launch press, and expect it twice).
+- Call `Notifications.clearLastNotificationResponse()` inside `commit` once a press is handled (see Clear the kept press once it is handled).
+- Turn on `per-notification-action` only when every notification has its own identifier (see Opt into `per-notification-action` only with identifiers that are never reused).
+- Register the categories whose actions you route before showing notifications that use them (see Register categories through `native`).
+
+The source listens to expo-notifications' response listener: every press on a notification or on one of its actions while the app runs. Its launch read is the press Expo kept, which after a cold start is the one that launched the app. It pushes the notification's identifiers, the action with any text the user typed, and the notification's data.
+
+It never schedules, presents, dismisses or badges a notification. It never observes notifications that arrive without a press, and never clears the response Expo keeps.
 
 ## Setup
 
@@ -73,7 +84,8 @@ export const junction = new Junction({
 junction.start();
 ```
 
-Start the Junction at module scope, from the bootstrap module, so the launch press is read before any screen exists. `start()` adds the response listener synchronously, then reads the kept response, so no press falls between the two.
+- Start the Junction at module scope, from the bootstrap module, so the launch press is read before any screen exists.
+- `start()` adds the response listener synchronously, then reads the kept response, so no press falls between the two.
 
 | Option        | Meaning                                                                                                                                                                                   |
 | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -94,29 +106,69 @@ Routes read `NotificationPressInput`:
 
 ### Route each press by its action
 
-A press carries no `url`, so `from.presses.url(...)` does not exist: every route is an event route, and routes are exclusive. Match on `action.id`, and on `notification.category` when two categories share an action identifier, so that no press matches two routes. A route without `match` matches every press, the action presses included, so every press another route also matches is `rejected` as `ambiguous-route`.
+Use this when a notification has a tap target and action buttons, as in the setup.
 
-A value the notification did not carry is missing from `data`, and a required schema field refuses the intent as `invalid-payload`. In the setup, a `reply` press whose `action.text` is `null` is refused by `z.string()`, and an empty one by `.min(1)`, rather than sending an empty reply.
+```ts
+import { junction } from "src/presses";
+
+const inspection = junction.inspect("presses", {
+  notification: { id: "n-1", category: "message" },
+  action: { id: "reply", text: "On my way" },
+  data: { threadId: "t-7" },
+});
+
+if (inspection.status !== "matched") {
+  console.warn("The reply button opens nothing", inspection);
+}
+```
+
+- A press carries no `url`, so `from.presses.url(...)` does not exist. Every route is an event route, and routes are exclusive.
+- Match on `action.id`, and on `notification.category` when two categories share an action identifier, so that no press matches two routes.
+- A route without `match` matches every press, the action presses included, so every press another route also matches is `rejected` as `ambiguous-route`.
+- A value the notification did not carry is missing from `data`, and a required schema field refuses the intent as `invalid-payload`. In the setup, `z.string()` refuses a reply press with no typed text, and `.min(1)` refuses an empty one, rather than sending an empty reply.
 
 ### Read the launch press, and expect it twice
 
-The launch read is `getLastNotificationResponse()`, called once the listener exists; its intent has `provenance.initial: true`. Live presses, in the foreground or bringing the app back from the background, arrive through the listener with `provenance.initial: false`.
+Use this when a handler must stay correct for the press that launched the app.
 
-Native keeps the last response and also emits it to the listeners JavaScript has, so a press handled just as `start()` adds the listener reaches both the listener and the launch read. By default those are two intents. With `interaction: "per-notification-action"` the second is a `duplicate` of the first. Expo's own `useLastNotificationResponse()` compares notification identifiers for the same reason.
+| The press                                                      | Arrives through                                  | `provenance.initial`                          |
+| -------------------------------------------------------------- | ------------------------------------------------ | --------------------------------------------- |
+| The press Expo kept, which launched the app after a cold start | the launch read, `getLastNotificationResponse()` | `true`                                        |
+| A press in the foreground, or one that brings the app back     | the listener                                     | `false`                                       |
+| A press native handles just as `start()` adds the listener     | both                                             | two intents, or a `duplicate` with the option |
+
+- The launch read runs once the listener exists.
+- Native keeps the last response and also emits it to the listeners JavaScript has, which is why one press can reach both the listener and the launch read.
+- By default those are two intents. With `interaction: "per-notification-action"` the second is a `duplicate` of the first.
+- Expo's own `useLastNotificationResponse()` compares notification identifiers for the same reason.
 
 ### Opt into `per-notification-action` only with identifiers that are never reused
 
-With the option, every press is claimed with the key `JSON.stringify([notification.id, action.id])` and scope `"installation"`. A pair whose key is longer than 160 characters is pushed without a key, so it is never deduplicated. What the claim does:
+Use this when every notification your app shows has an identifier of its own and a second press on one notification should do nothing.
 
-- The same key with the same intent and payload is a `duplicate` while the first intent is open and for a day after it ended (the ledger keeps at most 1 024 settled keys). A notification that stays (Android's `autoDismiss: false`) and is pressed again opens nothing.
-- The same key with another intent or payload is `rejected` as `interaction-conflict`: a later notification scheduled with your own reused `identifier` whose data routes to another payload, or a second reply with other text on a notification that stays. Data the route does not read changes nothing.
-- The key survives a restart only for a persistent intent, whose ledger is stored; otherwise it lasts as long as the JavaScript runtime.
+```ts
+import { notifications } from "@priemskiyyy/junction-expo-notifications";
+import * as Notifications from "expo-notifications";
 
-A notification identifier names a notification, not a press, which is why the policy is opt-in. Turn it on when every notification has an identifier of its own and a second press on one notification should do nothing.
+export const presses = notifications({
+  sdk: Notifications,
+  interaction: "per-notification-action",
+});
+```
+
+| A later press with the same key       | Answer                                                                                                                             |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| routes to the same intent and payload | `duplicate`, while the first intent is open and for a day after it ended                                                           |
+| routes to another intent or payload   | `rejected` as `interaction-conflict`, such as a reused `identifier` or a second reply with other text on a notification that stays |
+
+- Every press is claimed with the key `JSON.stringify([notification.id, action.id])` and scope `"installation"`. A pair whose key is longer than 160 characters is pushed without a key, so it is never deduplicated.
+- The ledger keeps at most 1 024 settled keys. A notification that stays (Android's `autoDismiss: false`) and is pressed again opens nothing; data the route does not read changes nothing.
+- The key survives a restart only for a persistent intent, whose ledger is stored. Otherwise it lasts as long as the JavaScript runtime.
+- A notification identifier names a notification, not a press, which is why the policy is opt-in.
 
 ### Clear the kept press once it is handled
 
-Expo keeps the last response in the native module until the app clears it, and every later `getLastNotificationResponse()` answers it again, a second Junction's launch read in the same runtime included. On iOS a reload replaces the native module, and the new one starts without it. The source never clears it. Clear it in the handler, inside `commit`, once the press did what it should:
+Use this in every handler of a press intent.
 
 ```ts
 import * as Notifications from "expo-notifications";
@@ -134,11 +186,13 @@ export const threadPresses = junction.subscribe(
 );
 ```
 
-`clearLastNotificationResponse()` is synchronous, so it belongs in the committed effect: an attempt that went stale clears nothing, and the press stays readable until an attempt handles it.
+- Expo keeps the last response in the native module until the app clears it. Every later `getLastNotificationResponse()` answers it again, a second Junction's launch read in the same runtime included.
+- On iOS a reload replaces the native module, and the new one starts without it. The source never clears it.
+- `clearLastNotificationResponse()` is synchronous, so it belongs in the committed effect: an attempt that went stale clears nothing, and the press stays readable until an attempt handles it.
 
-### Use `native` for what the source does not wrap
+### Register categories through `native`
 
-`junction.source("presses").native` is the module you passed, typed as yours. Categories, channels, permissions and the notification handler stay with your app; register the categories whose actions you route before the notifications that use them are shown:
+Use this when you route action buttons, which need their category registered before a notification that uses it is shown.
 
 ```ts
 import { junction } from "src/presses";
@@ -153,7 +207,10 @@ export const registerCategories = () =>
   ]);
 ```
 
-On web, expo-notifications delivers no press and `getLastNotificationResponse()` throws, so the launch read ends `failed` and the source's status carries `INITIAL_READ_FAILED` while it stays attached. `dispose()` removes the listener.
+- `junction.source("presses").native` is the module you passed, typed as yours.
+- Categories, channels, permissions and the notification handler stay with your app.
+- On web, expo-notifications delivers no press and `getLastNotificationResponse()` throws. The launch read ends `failed`, and the source's status carries `INITIAL_READ_FAILED` while it stays attached.
+- `dispose()` removes the listener.
 
 ## Common Mistakes
 
@@ -175,9 +232,25 @@ export const subscription =
   });
 ```
 
-Correct: route the press through the source and handle the intent in one consumer (`junction.subscribe("openThread", ...)`, or `useIntent` in a screen).
+Correct:
 
-A press your app also handles with its own response listener or `useLastNotificationResponse()` runs twice: once there, once as Junction's intent. Source: README.md#what-junction-does-not-normalize.
+```ts
+import * as Notifications from "expo-notifications";
+import { navigation } from "src/navigation";
+import { junction } from "src/presses";
+
+export const threadPresses = junction.subscribe(
+  "openThread",
+  ({ threadId }, { commit }) =>
+    commit(() => {
+      navigation.navigate("Thread", { threadId });
+      Notifications.clearLastNotificationResponse();
+    }),
+  { ready: () => navigation.isReady() },
+);
+```
+
+A press your app also handles with its own response listener or `useLastNotificationResponse()` runs twice: once there, once as Junction's intent. Route the press through the source and handle the intent in one consumer, or with `useIntent` in a screen. Source: README.md#what-junction-does-not-normalize.
 
 ### HIGH: A route without `match` beside another route
 
@@ -209,25 +282,91 @@ export const junction = new Junction({
 });
 ```
 
-Correct: give `open` `match: ({ action }) => action.id === Notifications.DEFAULT_ACTION_IDENTIFIER`.
+Correct:
+
+```ts
+import { intent, Junction } from "@priemskiyyy/junction";
+import { notifications } from "@priemskiyyy/junction-expo-notifications";
+import * as Notifications from "expo-notifications";
+import { z } from "zod";
+
+export const junction = new Junction({
+  intents: {
+    openThread: intent(z.object({ threadId: z.string() })),
+    archiveThread: intent(z.object({ threadId: z.string() })),
+  },
+  sources: { presses: notifications({ sdk: Notifications }) },
+  routes: ({ from }) => ({
+    open: from.presses.event({
+      intent: "openThread",
+      match: ({ action }) =>
+        action.id === Notifications.DEFAULT_ACTION_IDENTIFIER,
+      payload: ({ data }) => ({ threadId: data.threadId }),
+    }),
+    archive: from.presses.event({
+      intent: "archiveThread",
+      match: ({ action }) => action.id === "archive",
+      payload: ({ data }) => ({ threadId: data.threadId }),
+    }),
+  }),
+});
+```
 
 `match` defaults to always, so an archive press matches both routes and is `rejected` as `ambiguous-route`: the button does nothing. Source: docs/sources-and-routes.md#one-input-one-route.
 
 ### HIGH: Turning on `per-notification-action` with reused identifiers
 
-`notifications({ sdk: Notifications, interaction: "per-notification-action" })` beside `scheduleNotificationAsync({ identifier: "reminder", ... })` makes the next reminder, pressed while the first one's key is kept, a `duplicate` when it routes to the same intent and payload and an `interaction-conflict` when it routes to another: either way the press opens nothing. The key is kept while the first intent is open and for a day after it ended. Give every notification its own identifier, or leave the option off. Source: README.md#what-junction-does-not-normalize.
+Wrong:
+
+```ts
+import { notifications } from "@priemskiyyy/junction-expo-notifications";
+import * as Notifications from "expo-notifications";
+
+export const presses = notifications({
+  sdk: Notifications,
+  interaction: "per-notification-action",
+});
+
+export const scheduleReminder = (threadId: string) =>
+  Notifications.scheduleNotificationAsync({
+    identifier: "reminder",
+    content: { title: "Reply to the thread", data: { threadId } },
+    trigger: null,
+  });
+```
+
+Correct:
+
+```ts
+import { notifications } from "@priemskiyyy/junction-expo-notifications";
+import * as Notifications from "expo-notifications";
+
+export const presses = notifications({
+  sdk: Notifications,
+  interaction: "per-notification-action",
+});
+
+export const scheduleReminder = (threadId: string) =>
+  Notifications.scheduleNotificationAsync({
+    content: { title: "Reply to the thread", data: { threadId } },
+    trigger: null,
+  });
+```
+
+The next reminder, pressed while the first one's key is kept, is a `duplicate` when it routes to the same intent and payload and an `interaction-conflict` when it routes to another: either way the press opens nothing. The key is kept while the first intent is open and for a day after it ended; leave `identifier` out so Expo generates a new one, or leave the option off. Source: README.md#what-junction-does-not-normalize.
 
 ### MEDIUM: Expecting exactly one intent for the launch press
 
-Without the option, a press native handles just as `start()` adds the listener is admitted twice, once from the listener and once from the launch read, and a handler that pushes a screen pushes it twice. Turn on `per-notification-action` when your identifiers allow it, or make the handler land on the same screen when it runs twice. Source: src/notifications.test.ts.
+Without the option, a press native handles just as `start()` adds the listener is admitted twice, once from the listener and once from the launch read. A handler that pushes a screen pushes it twice. Turn on `per-notification-action` when your identifiers allow it, or make the handler land on the same screen when it runs twice. Source: src/notifications.test.ts.
 
 ### MEDIUM: Never clearing the kept press
 
-Without `Notifications.clearLastNotificationResponse()`, the kept press stays readable until the native module is replaced, and any later launch read, such as another Junction started in the same runtime, admits it again. Clear it inside `commit` once the press is handled. Source: README.md#what-junction-does-not-normalize.
+Without `Notifications.clearLastNotificationResponse()`, the kept press stays readable until the native module is replaced. Any later launch read, such as another Junction started in the same runtime, admits it again. Clear it inside `commit` once the press is handled. Source: README.md#what-junction-does-not-normalize.
 
 ## Completion
 
-- One Junction holds the notifications source, started at module scope, and no other response listener or `useLastNotificationResponse()` routes presses.
-- Every route has a `match` on `action.id`, and `junction.inspect("presses", input)` answers `matched` with the intended route for a tap and for each registered action.
-- `per-notification-action` is on only where every notification has its own identifier, and the duplicate launch press is either deduplicated by it or harmless in the handler.
-- Handlers of press intents call `Notifications.clearLastNotificationResponse()` inside `commit`.
+- Grep finds no `addNotificationResponseReceivedListener` or `useLastNotificationResponse` outside the source. If one remains, delete it and move its handling into a consumer.
+- `junction.inspect("presses", input)` answers `matched` with the intended route for a tap and for each registered action. If it answers `rejected` as `ambiguous-route`, give every route a match on `action.id`.
+- `per-notification-action` is on only where grep finds no fixed `identifier` in `scheduleNotificationAsync` calls. If one exists, remove the identifier or turn the option off.
+- Pressing a notification on a cold start lands on one screen, even when the press arrives twice. If it pushes the screen twice, turn on the option or make the handler idempotent.
+- Every handler of a press intent calls `Notifications.clearLastNotificationResponse()` inside `commit`. If one does not, add it to the committed effect.
