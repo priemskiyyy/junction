@@ -1,6 +1,12 @@
 # Diagnostic events
 
-Every event is `{ type, source, intent, timestamp, context }`. `source` is `{ name }` (the source's key in the Junction) or `null`, `intent` is `{ id }` or `null`, and `context` is typed by `type`; `JunctionDiagnosticEvent<"retry scheduled">` names one member of the union. An event with nothing to add has `context: null`.
+Every event is `{ type, source, intent, timestamp, context }`:
+
+- `source` is `{ name }`, the source's key in the Junction, or `null`.
+- `intent` is `{ id }` or `null`.
+- `context` is typed by `type`. An event with nothing to add has `context: null`.
+
+`JunctionDiagnosticEvent<"retry scheduled">` names one member of the union.
 
 ## Lifecycle and identity
 
@@ -32,17 +38,26 @@ Every event is `{ type, source, intent, timestamp, context }`. `source` is `{ na
 
 ## Delivery and execution
 
-| Type                  | Context                                                                                                            |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `intent waiting`      | `{ reason, consumers }`: the `WaitingReason` and how many consumers it is about                                    |
-| `attempt started`     | `{ attempt: { id, number }, consumer: { id } }`: the lease                                                         |
-| `attempt invalidated` | `{ reason: "interrupted", code }` with an interruption code, or `{ reason: "expired" \| "cancelled", code: null }` |
-| `effect committed`    | `null`: `commit` latched the attempt                                                                               |
-| `execution blocked`   | `null`: an invalidated or timed-out handler still holds the slot                                                   |
+| Type                  | Context                                                                                                                |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `intent waiting`      | `{ reason, consumers }`: the `WaitingReason` and how many consumers it is about                                        |
+| `attempt started`     | `{ attempt: { id, number }, consumer: { id } }`: the lease                                                             |
+| `attempt invalidated` | `{ reason, code }`: `reason` is `interrupted` with an interruption code, or `expired` or `cancelled` with `code: null` |
+| `effect committed`    | `null`: `commit` latched the attempt                                                                                   |
+| `execution blocked`   | `null`: an invalidated or timed-out handler still holds the slot                                                       |
 
-Interruption codes: `EFFECT_UNCERTAIN`, `OWNER_DISPOSED`, `OWNER_UNMATCHED`, `OWNER_NOT_READY`, `SCOPE_CHANGED`, `IDENTITY_CHANGED`, `TIMED_OUT`, `PROCESS_RESTARTED`.
+The interruption codes:
 
-A lease undone before its handler runs (a failed lease write, an identity change, a consumer that appeared meanwhile) is followed by `intent waiting`, or directly by the next `attempt started`, which reuses its attempt number.
+- `EFFECT_UNCERTAIN`
+- `OWNER_DISPOSED`
+- `OWNER_UNMATCHED`
+- `OWNER_NOT_READY`
+- `SCOPE_CHANGED`
+- `IDENTITY_CHANGED`
+- `TIMED_OUT`
+- `PROCESS_RESTARTED`
+
+A lease can be undone before its handler runs: by a failed lease write, an identity change or a consumer that appeared meanwhile. It is then followed by `intent waiting`, or directly by the next `attempt started`, which reuses its attempt number.
 
 ## Outcomes
 
