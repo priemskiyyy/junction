@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "baseline": "f5c47f3c297d0e0c3d176dc46394977271432ca1",
+  "baseline": "ba421dc3392e991bd7f3f74b413e6af0c7c75e81",
   "items": {
     "skill:packages/adapters/adjust/skills/adjust-source/SKILL.md": {
       "fingerprint": "b7c2018e745f71237f09f9cc700d99f56774a9023c9d73666385ef1048ab4455",
@@ -16,7 +16,7 @@
         "packages/adapters/adjust/src/types/AdjustDeferredDeeplinkLike.ts": "973fd43d977bb48a25405998fc445cfad10e946174be77c5adf685cb1359bd46",
         "packages/adapters/adjust/src/types/AdjustInput.ts": "0553d8df8eedc8d027677bb6c3131f101f66d9eadacb605570cee2fc7ba3b1a8"
       },
-      "head": "e16758b340d23af30701e106a927dd0654e80ff3",
+      "head": "0437353fa9e427c264f377ff9257bbefd99d1fc1",
       "outcome": "updated",
       "reason": "Restructured every skill around its defaults: rules first, one pattern per job, fenced Wrong and Correct examples for critical and high mistakes, checkable completion items; react-intents now reacts through useIntent handlers and module-scope subscriptions; planning records carry the new descriptions",
       "evidence": [
@@ -38,7 +38,7 @@
         "packages/adapters/appsflyer-v6/src/types/AppsFlyerSourceOptions.ts": "a961fb36222fc3ed2efc99c28b043a8f797609c43221491532ef9fe082bd9473",
         "packages/adapters/appsflyer-v6/src/utils/constants/appsFlyer.ts": "63e04c6f7e1f1cec2372c61bbd105abe37e822068a38b320ab85b887e309a6e3"
       },
-      "head": "a0f6ebc11b74770abf8d218b45ccbf61e7c87a82",
+      "head": "18366740d112c3c05d6243e1be858066884705ea",
       "outcome": "updated",
       "reason": "Marked the appsflyer-v6 examples Intent resolves against version 7 with snippet: check, so verify-snippets compiles them against version 6",
       "evidence": [
@@ -60,7 +60,7 @@
         "packages/adapters/appsflyer/src/types/AppsFlyerSourceOptions.ts": "9bd42660e015c20083bbb68bf2b6b3e54f214efd0adf57e1ac85806057256fb2",
         "packages/adapters/appsflyer/src/utils/constants/appsFlyer.ts": "61bdbe17ef5567f61e060d3dd3efbe18debd3fda0ae596876b2d9476cd5adbed"
       },
-      "head": "caa49aeb16f0334325da6c659ebf051244afe99a",
+      "head": "b5032d51e63ed70a26a149374b63dc1294aada1c",
       "outcome": "updated",
       "reason": "Handle every admission and lookup status with assertNever, read statuses before subscribing, and check the appsflyer-v6 examples Intent can resolve",
       "evidence": [
@@ -82,7 +82,7 @@
         "packages/adapters/branch/src/types/BranchSourceOptions.ts": "6be7ad1130a11dc661e7081426c3b9da65537a83028a8f18e7ecf7713919d541",
         "packages/adapters/branch/src/utils/constants/branch.ts": "f7a21a5177fd86b54f20464a1658a0c282c86f80ea2ac3f22681e2e361b54f06"
       },
-      "head": "caa49aeb16f0334325da6c659ebf051244afe99a",
+      "head": "b5032d51e63ed70a26a149374b63dc1294aada1c",
       "outcome": "updated",
       "reason": "Handle every admission and lookup status with assertNever, read statuses before subscribing, and check the appsflyer-v6 examples Intent can resolve",
       "evidence": [
@@ -104,7 +104,7 @@
         "packages/adapters/detour/src/utils/constants/detour.ts": "2b6031a01bd9d7454350e51e135d3e6fc7437e878f725c7f4c370fd8372294df",
         "packages/adapters/detour/src/utils/getDetourObservation.ts": "7fadfa0e9f1114f5ce5c0cc92651ee711ce3a308d45906c4469ff9d9e90379da"
       },
-      "head": "e16758b340d23af30701e106a927dd0654e80ff3",
+      "head": "0437353fa9e427c264f377ff9257bbefd99d1fc1",
       "outcome": "updated",
       "reason": "Restructured every skill around its defaults: rules first, one pattern per job, fenced Wrong and Correct examples for critical and high mistakes, checkable completion items; react-intents now reacts through useIntent handlers and module-scope subscriptions; planning records carry the new descriptions",
       "evidence": [
@@ -128,7 +128,7 @@
         "packages/adapters/expo-notifications/src/utils/constants/notifications.ts": "e8610d787dc0dd18ac1ba26dbdd2459d503d8b3846bf5954d51e8db2d18488b8",
         "packages/adapters/expo-notifications/src/utils/getPressObservation.ts": "4b87958f86692069ab3e5133890c485e0ed9ba4e8aad3a79b599cfd55744a35a"
       },
-      "head": "e16758b340d23af30701e106a927dd0654e80ff3",
+      "head": "0437353fa9e427c264f377ff9257bbefd99d1fc1",
       "outcome": "updated",
       "reason": "Restructured every skill around its defaults: rules first, one pattern per job, fenced Wrong and Correct examples for critical and high mistakes, checkable completion items; react-intents now reacts through useIntent handlers and module-scope subscriptions; planning records carry the new descriptions",
       "evidence": [
@@ -150,7 +150,7 @@
         "packages/adapters/expo-quick-actions/src/types/QuickActionsLike.ts": "38fa4f51cf71b81444937adff6596b8b748135aa444a16b953160563f31d5e8f",
         "packages/adapters/expo-quick-actions/src/utils/getActionObservation.ts": "f6eabf0033db6ed6470b447cabeeb4765f2991979e3ddb9866482cac8520f209"
       },
-      "head": "e16758b340d23af30701e106a927dd0654e80ff3",
+      "head": "0437353fa9e427c264f377ff9257bbefd99d1fc1",
       "outcome": "updated",
       "reason": "Restructured every skill around its defaults: rules first, one pattern per job, fenced Wrong and Correct examples for critical and high mistakes, checkable completion items; react-intents now reacts through useIntent handlers and module-scope subscriptions; planning records carry the new descriptions",
       "evidence": [
@@ -171,7 +171,7 @@
         "packages/adapters/react-native/src/types/LinkingSourceOptions.ts": "c8b64f0ee7dafbabbb9579c1c3899f8c0f01399b6281b91a52715d8d29e512c1",
         "packages/adapters/react-native/src/utils/constants/linking.ts": "8c0f97e3ff9980afbf8b622f29afb24e06ecd36e91a196b250484bfde14e0bdd"
       },
-      "head": "ab6dff5b232d9052bf079bb5871c1e54c05dc53a",
+      "head": "3d1a99583934d77ba46143007f7cf252b721aaac",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -190,7 +190,7 @@
         "packages/core/src/utils/internal/inbox/getBinding.ts": "a0d8f3bc64a8111c5f57acc32b968aa58e9eedac7725652013040404eab66028",
         "packages/core/src/utils/internal/routes/prepareIntent.ts": "6194e6afbc9b16ebfaae942e85f10880458f412d553441e312519b33c09f21c0"
       },
-      "head": "ab6dff5b232d9052bf079bb5871c1e54c05dc53a",
+      "head": "3d1a99583934d77ba46143007f7cf252b721aaac",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -213,7 +213,7 @@
         "packages/core/src/utils/internal/execution/getSettlement.ts": "53116d5bbe792614cca5ce018f503ece704812f8c0af25d972afdc6e19155a02",
         "packages/core/src/utils/internal/inbox/Inbox.ts": "3d91e7884b3f6c16c542c8e828d82902eac7fc379c44d116a8a49c0883cc3875"
       },
-      "head": "ab6dff5b232d9052bf079bb5871c1e54c05dc53a",
+      "head": "3d1a99583934d77ba46143007f7cf252b721aaac",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -234,7 +234,7 @@
         "packages/core/src/utils/constants/diagnostics.ts": "3d4da6d3015a83137f65d005fe5be192a408484839cd58b0941125db07bb7d8a",
         "packages/core/src/utils/internal/diagnostics/Diagnostics.ts": "7035e1b65d45b152e80bc662c5c406f26da35caf96e5283bf06b2e2b717a5af5"
       },
-      "head": "ab6dff5b232d9052bf079bb5871c1e54c05dc53a",
+      "head": "3d1a99583934d77ba46143007f7cf252b721aaac",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -257,7 +257,7 @@
         "packages/core/src/utils/internal/routes/RouteTable.ts": "289fd09cd53ada71ba6ad7f9bbd912fa3ab49d8deb5d6b9cd729b2f740c128eb",
         "packages/core/src/utils/internal/routes/prepareIntent.ts": "6194e6afbc9b16ebfaae942e85f10880458f412d553441e312519b33c09f21c0"
       },
-      "head": "ab6dff5b232d9052bf079bb5871c1e54c05dc53a",
+      "head": "3d1a99583934d77ba46143007f7cf252b721aaac",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -278,7 +278,7 @@
         "packages/core/src/utils/Junction.ts": "57a59b62b52cc1d4b43e21e1cd7c5bdb659805ce3b6ac6ac3451e158dfb6bae3",
         "packages/core/src/utils/common/ValueStore.ts": "8861cdf64ff4db43a9ffc440be46769c2f88d91b2e50c1b0170a582a6b6b2e8a"
       },
-      "head": "ab6dff5b232d9052bf079bb5871c1e54c05dc53a",
+      "head": "3d1a99583934d77ba46143007f7cf252b721aaac",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -295,7 +295,7 @@
         "packages/core/skills/migrate-to-junction/SKILL.md": "10b8642903410c37a477add7f29151cc4b3bf5c3e9b8ff30e1f502c0cc89f09d",
         "packages/core/src/utils/Junction.ts": "57a59b62b52cc1d4b43e21e1cd7c5bdb659805ce3b6ac6ac3451e158dfb6bae3"
       },
-      "head": "ab6dff5b232d9052bf079bb5871c1e54c05dc53a",
+      "head": "3d1a99583934d77ba46143007f7cf252b721aaac",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -314,7 +314,7 @@
         "packages/core/src/utils/Junction.ts": "57a59b62b52cc1d4b43e21e1cd7c5bdb659805ce3b6ac6ac3451e158dfb6bae3",
         "packages/core/src/utils/internal/storage/StorageWriter.ts": "24bb9b6f6fb78662fb28d3b2dfb371c329ff6d9e5a37d269fb25e5b2235626f1"
       },
-      "head": "ab6dff5b232d9052bf079bb5871c1e54c05dc53a",
+      "head": "3d1a99583934d77ba46143007f7cf252b721aaac",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -333,7 +333,7 @@
         "packages/core/src/mock/types/MockStorage.ts": "8ae281cec0166ee367352faecf1f05bf498e7b6a68e481be613d1aaa743079b5",
         "packages/core/src/mock/types/MockWrite.ts": "a237fe899a9c174049741afd6b6b5d1a97e359155f0c15967cf2d247189da628"
       },
-      "head": "ab6dff5b232d9052bf079bb5871c1e54c05dc53a",
+      "head": "3d1a99583934d77ba46143007f7cf252b721aaac",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -353,7 +353,7 @@
         "packages/core/src/types/SourceSink.ts": "3456f832f42f083f6fc397f7853522f02c1113fb0dfe4109c0983be8840801e7",
         "packages/core/src/utils/internal/sources/SourceLifetime.ts": "9dddf6d08d2fcb3564b4f4c44be517e53215f4c6638799649aebde098c374a90"
       },
-      "head": "ab6dff5b232d9052bf079bb5871c1e54c05dc53a",
+      "head": "3d1a99583934d77ba46143007f7cf252b721aaac",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -373,7 +373,7 @@
         "packages/react/src/hooks/useSourceStatus.ts": "1c7892de8771df6a83f14b302a667a69cdc0ebe722a8d17a769a0883a6c65ec1",
         "packages/react/src/types/Register.ts": "e4de0a23a71cfbe262bba0e2311e0bbb28d52d8e5913969a5b6a4cddf1824d15"
       },
-      "head": "ab6dff5b232d9052bf079bb5871c1e54c05dc53a",
+      "head": "3d1a99583934d77ba46143007f7cf252b721aaac",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -561,7 +561,7 @@
         "packages/react/src/hooks/useSourceStatus.ts": "1c7892de8771df6a83f14b302a667a69cdc0ebe722a8d17a769a0883a6c65ec1",
         "packages/react/src/types/Register.ts": "e4de0a23a71cfbe262bba0e2311e0bbb28d52d8e5913969a5b6a4cddf1824d15"
       },
-      "head": "ab6dff5b232d9052bf079bb5871c1e54c05dc53a",
+      "head": "3d1a99583934d77ba46143007f7cf252b721aaac",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -573,7 +573,7 @@
       "snapshot": {
         "CONTRIBUTING.md": "14b43d385f07c905894385df0d7d57caf34b0101cfa25eaf6323711bbfd3361f"
       },
-      "head": "9cf79442e89849883d45f3c33df8518c1562fe18",
+      "head": "6b562ec917f7e8a131bb4886e9553fa47bffb1d7",
       "outcome": "no-change",
       "reason": "Contributor guide and check script only; no skill teaches them",
       "evidence": [
@@ -585,7 +585,7 @@
       "snapshot": {
         ".github/workflows/docs.test.yml": "fb1cc49e19f9b0fec12dc77fd5394d3ca2beb6b191823689cef79d411fed79f2"
       },
-      "head": "a0f6ebc11b74770abf8d218b45ccbf61e7c87a82",
+      "head": "18366740d112c3c05d6243e1be858066884705ea",
       "outcome": "no-change",
       "reason": "Snippet verifier tooling and its CI trigger; no skill guidance depends on them",
       "evidence": ["intent maintainer validate passes; verify-snippets passes"]
@@ -595,7 +595,7 @@
       "snapshot": {
         "scripts/snippets.app/api.d.ts": "630aee108a3e6157bee401e362f67cd5270717ce03513ef51f968baeaad8f03c"
       },
-      "head": "a0f6ebc11b74770abf8d218b45ccbf61e7c87a82",
+      "head": "18366740d112c3c05d6243e1be858066884705ea",
       "outcome": "no-change",
       "reason": "Snippet verifier tooling and its CI trigger; no skill guidance depends on them",
       "evidence": ["intent maintainer validate passes; verify-snippets passes"]
@@ -605,7 +605,7 @@
       "snapshot": {
         "scripts/snippets.app/assertNever.d.ts": "a301b90fff44d478b385593cce06e287e00cb4a53d10b0a433534fb49315af21"
       },
-      "head": "a0f6ebc11b74770abf8d218b45ccbf61e7c87a82",
+      "head": "18366740d112c3c05d6243e1be858066884705ea",
       "outcome": "no-change",
       "reason": "Snippet verifier tooling and its CI trigger; no skill guidance depends on them",
       "evidence": ["intent maintainer validate passes; verify-snippets passes"]
@@ -615,7 +615,7 @@
       "snapshot": {
         "scripts/snippets.app/auth.d.ts": "84d34b5a91ad7ac48e73de07ce523804e7d1a3b3621108b5ee08be0a567b4d99"
       },
-      "head": "a0f6ebc11b74770abf8d218b45ccbf61e7c87a82",
+      "head": "18366740d112c3c05d6243e1be858066884705ea",
       "outcome": "no-change",
       "reason": "Snippet verifier tooling and its CI trigger; no skill guidance depends on them",
       "evidence": ["intent maintainer validate passes; verify-snippets passes"]
@@ -625,7 +625,7 @@
       "snapshot": {
         "scripts/snippets.app/badge.d.ts": "c6b83231846148cc0dda164391fe046ea2b2bca669a10f0eb20f64c1c4faf85e"
       },
-      "head": "a0f6ebc11b74770abf8d218b45ccbf61e7c87a82",
+      "head": "18366740d112c3c05d6243e1be858066884705ea",
       "outcome": "no-change",
       "reason": "Snippet verifier tooling and its CI trigger; no skill guidance depends on them",
       "evidence": ["intent maintainer validate passes; verify-snippets passes"]
@@ -635,7 +635,7 @@
       "snapshot": {
         "scripts/snippets.app/dialogs.d.ts": "6a864523a86092df939d7b89ceca9144314dd9b66c641f6191579cd4ce7eabf9"
       },
-      "head": "a0f6ebc11b74770abf8d218b45ccbf61e7c87a82",
+      "head": "18366740d112c3c05d6243e1be858066884705ea",
       "outcome": "no-change",
       "reason": "Snippet verifier tooling and its CI trigger; no skill guidance depends on them",
       "evidence": ["intent maintainer validate passes; verify-snippets passes"]
@@ -645,7 +645,7 @@
       "snapshot": {
         "scripts/snippets.app/identity.d.ts": "085b2a31bfd73b93f07863502b751b22eb4933776695a619da238db0500df3e3"
       },
-      "head": "a0f6ebc11b74770abf8d218b45ccbf61e7c87a82",
+      "head": "18366740d112c3c05d6243e1be858066884705ea",
       "outcome": "no-change",
       "reason": "Snippet verifier tooling and its CI trigger; no skill guidance depends on them",
       "evidence": ["intent maintainer validate passes; verify-snippets passes"]
@@ -655,7 +655,7 @@
       "snapshot": {
         "scripts/snippets.app/junction.d.ts": "4fa79f361b974866d2cb14976bad55abddee67ff91f06816b106887be268c6d7"
       },
-      "head": "a0f6ebc11b74770abf8d218b45ccbf61e7c87a82",
+      "head": "18366740d112c3c05d6243e1be858066884705ea",
       "outcome": "no-change",
       "reason": "Snippet verifier tooling and its CI trigger; no skill guidance depends on them",
       "evidence": ["intent maintainer validate passes; verify-snippets passes"]
@@ -665,7 +665,7 @@
       "snapshot": {
         "scripts/snippets.app/keyValue.d.ts": "43672a33f952f8cc7fabef7b75dddfc19c87b38c3872d683ce2c8172baed726b"
       },
-      "head": "a0f6ebc11b74770abf8d218b45ccbf61e7c87a82",
+      "head": "18366740d112c3c05d6243e1be858066884705ea",
       "outcome": "no-change",
       "reason": "Snippet verifier tooling and its CI trigger; no skill guidance depends on them",
       "evidence": ["intent maintainer validate passes; verify-snippets passes"]
@@ -675,7 +675,7 @@
       "snapshot": {
         "scripts/snippets.app/navigation.d.ts": "84eb9735fde6dbe8b7d861050895aa73d1d71d4c91b82ee39f773a705755c81d"
       },
-      "head": "a0f6ebc11b74770abf8d218b45ccbf61e7c87a82",
+      "head": "18366740d112c3c05d6243e1be858066884705ea",
       "outcome": "no-change",
       "reason": "Snippet verifier tooling and its CI trigger; no skill guidance depends on them",
       "evidence": ["intent maintainer validate passes; verify-snippets passes"]
@@ -685,7 +685,7 @@
       "snapshot": {
         "scripts/snippets.app/testJunction.d.ts": "d4721b9de5554e7e73cb626fffbed9c8bee309b23df8dcbfa2e4579f673999f9"
       },
-      "head": "a0f6ebc11b74770abf8d218b45ccbf61e7c87a82",
+      "head": "18366740d112c3c05d6243e1be858066884705ea",
       "outcome": "no-change",
       "reason": "Snippet verifier tooling and its CI trigger; no skill guidance depends on them",
       "evidence": ["intent maintainer validate passes; verify-snippets passes"]
@@ -695,7 +695,7 @@
       "snapshot": {
         "scripts/snippets.app/workspace.d.ts": "68ead3797173c9c6492b4736c8abf46574d44a844d5b3b4c6d3615289d1417d3"
       },
-      "head": "a0f6ebc11b74770abf8d218b45ccbf61e7c87a82",
+      "head": "18366740d112c3c05d6243e1be858066884705ea",
       "outcome": "no-change",
       "reason": "Snippet verifier tooling and its CI trigger; no skill guidance depends on them",
       "evidence": ["intent maintainer validate passes; verify-snippets passes"]
@@ -717,7 +717,7 @@
       "snapshot": {
         "CHANGELOG.md": "016c299eb970f4af37a48ebf4a3d2a58ff25ff5c6237d77cd23e3fe41ee9a075"
       },
-      "head": "dad64beb9c639d38371d65cac733b457c749eb6f",
+      "head": "dff7da28f58cda1202e9c8995fcb1313bfbf4638",
       "outcome": "no-change",
       "reason": "Install wording only: the packages install from the default dist-tag",
       "evidence": [
@@ -729,7 +729,7 @@
       "snapshot": {
         "README.md": "972428f7cb0c73ddc5334d4889219062edab1194c7a72b46214326009036f720"
       },
-      "head": "dad64beb9c639d38371d65cac733b457c749eb6f",
+      "head": "dff7da28f58cda1202e9c8995fcb1313bfbf4638",
       "outcome": "no-change",
       "reason": "Install wording only: the packages install from the default dist-tag",
       "evidence": [
@@ -741,7 +741,7 @@
       "snapshot": {
         "packages/core/README.md": "ba90966d12fdb794e1d9504d65d015019605b9a4c4b5d879a307c2ebc7eb05c4"
       },
-      "head": "dad64beb9c639d38371d65cac733b457c749eb6f",
+      "head": "dff7da28f58cda1202e9c8995fcb1313bfbf4638",
       "outcome": "no-change",
       "reason": "Install wording only: the packages install from the default dist-tag",
       "evidence": [
@@ -753,7 +753,7 @@
       "snapshot": {
         "packages/integrations/silo/README.md": "5efc616084dc5979031b1676758b275571125ae0ebef9f06c42f5f813e875ff1"
       },
-      "head": "dad64beb9c639d38371d65cac733b457c749eb6f",
+      "head": "dff7da28f58cda1202e9c8995fcb1313bfbf4638",
       "outcome": "no-change",
       "reason": "Install wording only: the packages install from the default dist-tag",
       "evidence": [
