@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/junction",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Typed application intents for React Native and TypeScript: entry points captured once, validated at the boundary, and consumed by the feature that owns them, once it is ready.",
   "type": "module",
   "license": "MIT",

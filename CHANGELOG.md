@@ -1,5 +1,10 @@
 # Changelog
 
+## @priemskiyyy/junction 0.1.1 - 2026-12-14
+
+- Ships the `declare-intents`, `junction-runtime`, `consume-intents`, `bind-accounts`, `persist-intents`, `write-source`, `test-intents`, `debug-intents` and `migrate-to-junction` agent skills. `npx @tanstack/intent@latest install` adds guidance to load them to an agent config file.
+- The `BootstrapReport` documentation no longer says that `start()` never waits for a deferred link. It waits for one only when a source resolves it in its launch read, and never past `timeout.initial`.
+
 ## @priemskiyyy/junction 0.1.0 - 2026-10-30
 
 - First release. `Junction` captures what its sources observe, validates each observation into a typed intent, holds it in a bounded inbox and delivers it to the one consumer that owns it, once that consumer is ready and the right account is signed in.
@@ -13,6 +18,10 @@
 - Passive diagnostics that carry no payload, each event's context typed by its type, `createMockSource` and `createMockStorage` under `./mock`, and the `testIncomingSource` and `testInboxStorage` conformance suites under `./testing`.
 - Only misconfiguration throws, as a `JunctionError` with a `code`. Every operation answers with a result.
 
+## @priemskiyyy/junction-react 0.1.1 - 2026-12-14
+
+- Ships the `react-intents` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+
 ## @priemskiyyy/junction-react 0.1.0 - 2026-10-30
 
 - First release. `JunctionProvider`, `useIntent`, `useInbox`, `useSourceStatus` and `useJunction`, typed from one `Register` augmentation.
@@ -20,38 +29,49 @@
 - The provider owns no lifetime: it never starts or disposes the Junction. The observing hooks read an empty inbox and idle sources on the server.
 - Requires `@priemskiyyy/junction` 0.1 and React 19.2.
 
+## @priemskiyyy/junction-react-native 0.1.1 - 2026-12-14
+
+- Ships the `linking-source` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+
 ## @priemskiyyy/junction-react-native 0.1.0 - 2026-10-30
 
 - First release. `linking({ sdk })` over React Native's `Linking` or the `expo-linking` module: the launch URL as the launch read, and every link opened while the app runs.
 
-## @priemskiyyy/junction-branch 0.1.0 - Unreleased
+## @priemskiyyy/junction-branch 0.1.0 - 2026-12-14
 
 - First release. `branch({ sdk })` over react-native-branch 7: every session a clicked Branch link opens, the launch and deferred ones included, and Branch's errors on the source's status.
+- Ships the `branch-source` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
 
-## @priemskiyyy/junction-appsflyer 0.1.0 - Unreleased
+## @priemskiyyy/junction-appsflyer 0.1.0 - 2026-12-14
 
 - First release. `appsFlyer({ sdk })` over react-native-appsflyer 7: every deep link Unified Deep Linking finds, with AppsFlyer's own claim about deferral.
+- Ships the `appsflyer-source` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
 
-## @priemskiyyy/junction-appsflyer-v6 0.1.0 - Unreleased
+## @priemskiyyy/junction-appsflyer-v6 0.1.0 - 2026-12-14
 
 - First release. `appsFlyer({ sdk })` over react-native-appsflyer 6, with the same factory and types as the 7.x package.
+- Ships the `appsflyer-v6-source` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
 
-## @priemskiyyy/junction-expo-notifications 0.1.0 - Unreleased
+## @priemskiyyy/junction-expo-notifications 0.1.0 - 2026-12-14
 
 - First release. `notifications({ sdk, interaction })` over expo-notifications 57: every press on a notification or one of its actions, the press that launched the app included, and an opt-in `per-notification-action` occurrence policy.
+- Ships the `expo-notifications-source` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
 
-## @priemskiyyy/junction-expo-quick-actions 0.1.0 - Unreleased
+## @priemskiyyy/junction-expo-quick-actions 0.1.0 - 2026-12-14
 
 - First release. `quickActions({ sdk })` over expo-quick-actions 6: the home screen action that launched the app and every later one.
+- Ships the `expo-quick-actions-source` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
 
-## @priemskiyyy/junction-adjust 0.1.0 - Unreleased
+## @priemskiyyy/junction-adjust 0.1.0 - 2026-12-14
 
 - First release. `adjust({ sdk })` over react-native-adjust 5's `AdjustConfig`: the deferred deep link a new install came through, claimed as deferred.
+- Ships the `adjust-source` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
 
-## @priemskiyyy/junction-detour 0.1.0 - Unreleased
+## @priemskiyyy/junction-detour 0.1.0 - 2026-12-14
 
 - First release. `detour({ sdk })` over `@swmansion/react-native-detour` 2: every link Detour resolves, with its claim about deferral and without the parameters it appends.
+- Ships the `detour-source` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
 
-## @priemskiyyy/junction-silo 0.1.0 - Unreleased
+## @priemskiyyy/junction-silo 0.1.0 - 2026-12-14
 
 - First release. `silo({ value })`, an `InboxStorage` over one Silo value handle, which fails a read of a store that did not hydrate rather than answer an empty inbox.

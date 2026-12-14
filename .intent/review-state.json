@@ -711,6 +711,30 @@
       "evidence": [
         "Changed: scripts/verify-snippets.mjs at 0ed54beb4175a306cd989e7ba059749c2853158f"
       ]
+    },
+    "source:CHANGELOG.md": {
+      "fingerprint": "cabc39cb3f415556edb7beeaf73b10166cb9e28a027cbe5f9e488f15861c31ad",
+      "snapshot": {
+        "CHANGELOG.md": "e873ae967f6249c0b87dc58707cb054e834a14292c98f0f04859bbfe67ac5726"
+      },
+      "head": "39c50894dc3bf5766f1b8dfab09fa770594d54e1",
+      "outcome": "no-change",
+      "reason": "Release preparation: versions and changelog only",
+      "evidence": [
+        "Changed: CHANGELOG.md at 39c50894dc3bf5766f1b8dfab09fa770594d54e1"
+      ]
+    },
+    "source:README.md": {
+      "fingerprint": "cf4a16d3068df5fa1ebf3246a3e0fd18e9e5872f434eb9fb54b3549fd65235d0",
+      "snapshot": {
+        "README.md": "eb9717407d647a14ca0c447563b5239366f09456cd9a894de85ffa51ec2c6bef"
+      },
+      "head": "39c50894dc3bf5766f1b8dfab09fa770594d54e1",
+      "outcome": "no-change",
+      "reason": "Release preparation: versions and changelog only",
+      "evidence": [
+        "Changed: README.md at 39c50894dc3bf5766f1b8dfab09fa770594d54e1"
+      ]
     }
   }
 }

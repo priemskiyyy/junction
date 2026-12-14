@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/junction-react",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "React and React Native bindings for Junction: a provider, a hook that makes a component the consumer of an intent, and hooks that observe the inbox and the sources without starting or claiming anything.",
   "type": "module",
   "license": "MIT",

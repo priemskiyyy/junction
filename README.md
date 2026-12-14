@@ -12,9 +12,8 @@ The initial npm preview uses the `next` dist-tag:
 pnpm add @priemskiyyy/junction@next @priemskiyyy/junction-react@next @priemskiyyy/junction-react-native@next zod
 ```
 
-The preview includes the core, React binding and React Native Linking source.
-Additional sources are available as source code while device verification
-continues. Native delivery has not been certified on physical devices; see
+The preview includes the core, the React binding, every source and the Silo
+storage. Native delivery has not been certified on physical devices; see
 [verification](docs/verification.md). The API may change during the preview.
 
 ```ts
@@ -82,7 +81,7 @@ Junction does not navigate, create or host links, attribute installs, initialize
 
 ## Status
 
-Version 0.1.0 is the initial npm preview for the packages listed above. The catalog also includes sources and integrations still in development:
+The npm preview includes every package in the catalog:
 
 | Package                                    | What it is                                                                                                                              |
 | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
