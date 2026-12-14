@@ -141,16 +141,21 @@ import { junction } from "src/app";
 
 const referrals = junction.source("referrals");
 
-export const stopWatchingBranch = referrals.status.subscribe(() => {
+const reportBranchError = () => {
   const status = referrals.status.get();
 
   if (status.state === "attached" && status.error?.code === "SOURCE_ERROR") {
     console.warn("Branch could not open a session", status.error.cause);
   }
-});
+};
+
+reportBranchError();
+
+export const stopWatchingBranch = referrals.status.subscribe(reportBranchError);
 ```
 
 - Branch errors leave the source attached; they never reach a route.
+- `subscribe` never calls its listener at once, so the module reads the status first and again on every change.
 
 ### Subscribe to Branch first
 
