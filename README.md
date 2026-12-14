@@ -6,10 +6,8 @@ Junction turns Universal Links, App Links, custom schemes, deferred links, notif
 
 ## npm preview
 
-The initial npm preview uses the `next` dist-tag:
-
 ```sh
-pnpm add @priemskiyyy/junction@next @priemskiyyy/junction-react@next @priemskiyyy/junction-react-native@next zod
+pnpm add @priemskiyyy/junction @priemskiyyy/junction-react @priemskiyyy/junction-react-native zod
 ```
 
 The preview includes the core, the React binding, every source and the Silo

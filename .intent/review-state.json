@@ -158,10 +158,10 @@
       ]
     },
     "skill:packages/adapters/react-native/skills/linking-source/SKILL.md": {
-      "fingerprint": "3afe3b720becda6537a4d80f90616d4bb627f8bc1acd91440e42ba2ebf92f0ac",
+      "fingerprint": "9d407050c304c1a8201fe22412c7f784666c2f601f9ddf24b4c42da93ac00a66",
       "snapshot": {
         "docs/sources/linking.md": "058fbd21f6b432f05edcb256ac68f89ec8202d94e0081e631807e31eb25f614d",
-        "packages/adapters/react-native/README.md": "f29b593bc0ed3f2e3f1f719fd50dde0520c0efa5254ad4d2c662526b4126e4e8",
+        "packages/adapters/react-native/README.md": "4c022618a02669f89f2470bf1253b7ca72c6e6613a728ca8b621cab85aee1433",
         "packages/adapters/react-native/skills/linking-source/SKILL.md": "0190a68b2d6678aa36b1b99e3d50fee1458de1563bdae60e507365905b185037",
         "packages/adapters/react-native/src/fakeExpoLinking.fixture.ts": "c0429a4250dea561aea1faa4d341ce42382042a5b59d4304800063d22e0fee0e",
         "packages/adapters/react-native/src/linking.test.ts": "57ed9738b119a44e3b88de73c1522201c4565e683d712128e279f93c97d2b066",
@@ -171,11 +171,11 @@
         "packages/adapters/react-native/src/types/LinkingSourceOptions.ts": "c8b64f0ee7dafbabbb9579c1c3899f8c0f01399b6281b91a52715d8d29e512c1",
         "packages/adapters/react-native/src/utils/constants/linking.ts": "8c0f97e3ff9980afbf8b622f29afb24e06ecd36e91a196b250484bfde14e0bdd"
       },
-      "head": "caa49aeb16f0334325da6c659ebf051244afe99a",
-      "outcome": "updated",
-      "reason": "Handle every admission and lookup status with assertNever, read statuses before subscribing, and check the appsflyer-v6 examples Intent can resolve",
+      "head": "dad64beb9c639d38371d65cac733b457c749eb6f",
+      "outcome": "no-change",
+      "reason": "Install wording only: the packages install from the default dist-tag",
       "evidence": [
-        "Changed: packages/adapters/react-native/skills/linking-source/SKILL.md at caa49aeb16f0334325da6c659ebf051244afe99a"
+        "Changed: packages/adapters/react-native/README.md at dad64beb9c639d38371d65cac733b457c749eb6f"
       ]
     },
     "skill:packages/core/skills/bind-accounts/SKILL.md": {
@@ -286,20 +286,20 @@
       ]
     },
     "skill:packages/core/skills/migrate-to-junction/SKILL.md": {
-      "fingerprint": "79d9c09fb032836c3fb918db9d297a0e1e56226fdd970e9cd3bb6701b1bb5207",
+      "fingerprint": "42a3eb1fbe722c1fa8a478b3d01213ba9586674ceb940c3365c5a2726ad624e2",
       "snapshot": {
-        "docs/getting-started.md": "fcabe241fae0f0e27ec127db04e904e85b80322aed2212f66e11bdcf55e6889b",
+        "docs/getting-started.md": "3c6c4e04d8ff053a4ab3951d8f8f474b02e455d071800b0ed2b0fc2ae1eee5a8",
         "docs/react-native.md": "15410ac19f7e1e457e5c6700d230d9ef21104d37fb304ac1464ff20f79fc936b",
         "docs/routers.md": "a0d536ec3e50f32cb52c54eef626fe2c4759f0011b56ca6fc54bf55a9512a958",
         "docs/sources.md": "c907923a0333fac496241ee520d43d3dca7fe30af84e5a6a9464c384c1bebd39",
         "packages/core/skills/migrate-to-junction/SKILL.md": "d40cb6e9853dce276dbb25ab6f016520eaef842027a142a3377e595e1a40a7a0",
         "packages/core/src/utils/Junction.ts": "57a59b62b52cc1d4b43e21e1cd7c5bdb659805ce3b6ac6ac3451e158dfb6bae3"
       },
-      "head": "e16758b340d23af30701e106a927dd0654e80ff3",
-      "outcome": "updated",
-      "reason": "Restructured every skill around its defaults: rules first, one pattern per job, fenced Wrong and Correct examples for critical and high mistakes, checkable completion items; react-intents now reacts through useIntent handlers and module-scope subscriptions; planning records carry the new descriptions",
+      "head": "dad64beb9c639d38371d65cac733b457c749eb6f",
+      "outcome": "no-change",
+      "reason": "Install wording only: the packages install from the default dist-tag",
       "evidence": [
-        "Changed: packages/core/skills/migrate-to-junction/SKILL.md at e16758b340d23af30701e106a927dd0654e80ff3"
+        "Changed: docs/getting-started.md at dad64beb9c639d38371d65cac733b457c749eb6f"
       ]
     },
     "skill:packages/core/skills/persist-intents/SKILL.md": {
@@ -361,9 +361,9 @@
       ]
     },
     "skill:packages/react/skills/react-intents/SKILL.md": {
-      "fingerprint": "86f71184c078e9f3c1be50916b1cb560511c7c2eda1c671218eeddda1f1e5ccf",
+      "fingerprint": "af56d32db4f851e6fc4ad10371f9dd2ec6c5a249d8636fb0dfb2d3921b6a6c3d",
       "snapshot": {
-        "packages/react/README.md": "ca275e5ea9955a8f90d54b8703f5c677cc93faf8c2f6f86efa13a9f4ffa9284a",
+        "packages/react/README.md": "36323ecf3045899ea24a25809feee20fd22f151cf6a8dd95c69b73cbd5e3a7d0",
         "packages/react/skills/react-intents/SKILL.md": "dcf4cd8aad7d8895df204902f6145e57c5651806bd95bdfce9db585a1b7b51e6",
         "packages/react/src/context/JunctionProvider.tsx": "2abea9f6652306f2ecceabef855011e7067ecf1d4c76224a878826930fe69484",
         "packages/react/src/hooks/internal/useObservableValue.ts": "6ce9bfc4f4bdf9e4395c3d1b14634272eda2cbf63aca8bc21534236fb0eceeac",
@@ -373,15 +373,15 @@
         "packages/react/src/hooks/useSourceStatus.ts": "1c7892de8771df6a83f14b302a667a69cdc0ebe722a8d17a769a0883a6c65ec1",
         "packages/react/src/types/Register.ts": "e4de0a23a71cfbe262bba0e2311e0bbb28d52d8e5913969a5b6a4cddf1824d15"
       },
-      "head": "caa49aeb16f0334325da6c659ebf051244afe99a",
-      "outcome": "updated",
-      "reason": "Handle every admission and lookup status with assertNever, read statuses before subscribing, and check the appsflyer-v6 examples Intent can resolve",
+      "head": "dad64beb9c639d38371d65cac733b457c749eb6f",
+      "outcome": "no-change",
+      "reason": "Install wording only: the packages install from the default dist-tag",
       "evidence": [
-        "Changed: packages/react/skills/react-intents/SKILL.md at caa49aeb16f0334325da6c659ebf051244afe99a"
+        "Changed: packages/react/README.md at dad64beb9c639d38371d65cac733b457c749eb6f"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "0ae879ed731e00163a12ea4d6a815265584eddf6cbc20cf005244b72ff470752",
+      "fingerprint": "9550e6b7453772a1bbac3e5f0addebaf0dfaa7867460e9b2a01e09053f2a46ad",
       "snapshot": {
         "_artifacts/domain_map.yaml": "061086daed9f23dd40ea5585fe4b10c67c17587f0be1ab2a035895b24f7241e4",
         "_artifacts/skill_spec.md": "45da4266bf02f9ce36f74f9fae295cdefba1cdd675685e2c46ca8ef324c44867",
@@ -390,7 +390,7 @@
         "docs/delivery-and-recovery.md": "4968317d3086d824be83542d0a18e8a52c4aee1581bb254d4f31d4e9c030f784",
         "docs/diagnostics.md": "05d61b0e61480a629c19a07fc918a9edb2de87a0fa6f24532aa5d7e77e141439",
         "docs/execution.md": "29fa2414abd1261a43c7f33df1e42b8609af4aed1b972a4a93a683ceb47bfdb1",
-        "docs/getting-started.md": "fcabe241fae0f0e27ec127db04e904e85b80322aed2212f66e11bdcf55e6889b",
+        "docs/getting-started.md": "3c6c4e04d8ff053a4ab3951d8f8f474b02e455d071800b0ed2b0fc2ae1eee5a8",
         "docs/identity.md": "0091efd8fdec4c4bfd3523f382e286834cc790caf8017811ce9d2bc1e667d874",
         "docs/intents.md": "b9070ed80c78ec35d620f14bb9d6bf43ee2ae793b6ad6f979a4f91c24e0f339b",
         "docs/mental-model.md": "f26045afc83329a1226386068e10a665f1788e36f46601703b4bf92aa6404016",
@@ -485,7 +485,7 @@
         "packages/adapters/expo-quick-actions/src/types/QuickActionLike.ts": "3d2047675637db1b01e569dd88e7c98af2239b6e2494b9c06abbb51e0491548f",
         "packages/adapters/expo-quick-actions/src/types/QuickActionsLike.ts": "38fa4f51cf71b81444937adff6596b8b748135aa444a16b953160563f31d5e8f",
         "packages/adapters/expo-quick-actions/src/utils/getActionObservation.ts": "f6eabf0033db6ed6470b447cabeeb4765f2991979e3ddb9866482cac8520f209",
-        "packages/adapters/react-native/README.md": "f29b593bc0ed3f2e3f1f719fd50dde0520c0efa5254ad4d2c662526b4126e4e8",
+        "packages/adapters/react-native/README.md": "4c022618a02669f89f2470bf1253b7ca72c6e6613a728ca8b621cab85aee1433",
         "packages/adapters/react-native/skills/linking-source/SKILL.md": "0190a68b2d6678aa36b1b99e3d50fee1458de1563bdae60e507365905b185037",
         "packages/adapters/react-native/src/fakeExpoLinking.fixture.ts": "c0429a4250dea561aea1faa4d341ce42382042a5b59d4304800063d22e0fee0e",
         "packages/adapters/react-native/src/linking.test.ts": "57ed9738b119a44e3b88de73c1522201c4565e683d712128e279f93c97d2b066",
@@ -551,7 +551,7 @@
         "packages/core/src/utils/internal/routes/prepareIntent.ts": "6194e6afbc9b16ebfaae942e85f10880458f412d553441e312519b33c09f21c0",
         "packages/core/src/utils/internal/sources/SourceLifetime.ts": "9dddf6d08d2fcb3564b4f4c44be517e53215f4c6638799649aebde098c374a90",
         "packages/core/src/utils/internal/storage/StorageWriter.ts": "24bb9b6f6fb78662fb28d3b2dfb371c329ff6d9e5a37d269fb25e5b2235626f1",
-        "packages/react/README.md": "ca275e5ea9955a8f90d54b8703f5c677cc93faf8c2f6f86efa13a9f4ffa9284a",
+        "packages/react/README.md": "36323ecf3045899ea24a25809feee20fd22f151cf6a8dd95c69b73cbd5e3a7d0",
         "packages/react/skills/react-intents/SKILL.md": "dcf4cd8aad7d8895df204902f6145e57c5651806bd95bdfce9db585a1b7b51e6",
         "packages/react/src/context/JunctionProvider.tsx": "2abea9f6652306f2ecceabef855011e7067ecf1d4c76224a878826930fe69484",
         "packages/react/src/hooks/internal/useObservableValue.ts": "6ce9bfc4f4bdf9e4395c3d1b14634272eda2cbf63aca8bc21534236fb0eceeac",
@@ -561,11 +561,11 @@
         "packages/react/src/hooks/useSourceStatus.ts": "1c7892de8771df6a83f14b302a667a69cdc0ebe722a8d17a769a0883a6c65ec1",
         "packages/react/src/types/Register.ts": "e4de0a23a71cfbe262bba0e2311e0bbb28d52d8e5913969a5b6a4cddf1824d15"
       },
-      "head": "a0f6ebc11b74770abf8d218b45ccbf61e7c87a82",
-      "outcome": "updated",
-      "reason": "Marked the appsflyer-v6 examples Intent resolves against version 7 with snippet: check, so verify-snippets compiles them against version 6",
+      "head": "dad64beb9c639d38371d65cac733b457c749eb6f",
+      "outcome": "no-change",
+      "reason": "Install wording only: the packages install from the default dist-tag",
       "evidence": [
-        "node scripts/verify-snippets.mjs compiles all 221 skill fences, the six marked ones included"
+        "Changed: docs/getting-started.md, packages/adapters/react-native/README.md, packages/react/README.md at dad64beb9c639d38371d65cac733b457c749eb6f"
       ]
     },
     "source:CONTRIBUTING.md": {
@@ -713,27 +713,51 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "cabc39cb3f415556edb7beeaf73b10166cb9e28a027cbe5f9e488f15861c31ad",
+      "fingerprint": "c10a1642e8f78fc91bec08a27380bfb6e66a627f04aa92c25327cf1b8f781eaa",
       "snapshot": {
-        "CHANGELOG.md": "e873ae967f6249c0b87dc58707cb054e834a14292c98f0f04859bbfe67ac5726"
+        "CHANGELOG.md": "016c299eb970f4af37a48ebf4a3d2a58ff25ff5c6237d77cd23e3fe41ee9a075"
       },
-      "head": "39c50894dc3bf5766f1b8dfab09fa770594d54e1",
+      "head": "dad64beb9c639d38371d65cac733b457c749eb6f",
       "outcome": "no-change",
-      "reason": "Release preparation: versions and changelog only",
+      "reason": "Install wording only: the packages install from the default dist-tag",
       "evidence": [
-        "Changed: CHANGELOG.md at 39c50894dc3bf5766f1b8dfab09fa770594d54e1"
+        "Changed: CHANGELOG.md at dad64beb9c639d38371d65cac733b457c749eb6f"
       ]
     },
     "source:README.md": {
-      "fingerprint": "cf4a16d3068df5fa1ebf3246a3e0fd18e9e5872f434eb9fb54b3549fd65235d0",
+      "fingerprint": "5dbdba2b620e187d2c4be2f23a1602a2a12c99a249b81a0330dd63e538f91867",
       "snapshot": {
-        "README.md": "eb9717407d647a14ca0c447563b5239366f09456cd9a894de85ffa51ec2c6bef"
+        "README.md": "972428f7cb0c73ddc5334d4889219062edab1194c7a72b46214326009036f720"
       },
-      "head": "39c50894dc3bf5766f1b8dfab09fa770594d54e1",
+      "head": "dad64beb9c639d38371d65cac733b457c749eb6f",
       "outcome": "no-change",
-      "reason": "Release preparation: versions and changelog only",
+      "reason": "Install wording only: the packages install from the default dist-tag",
       "evidence": [
-        "Changed: README.md at 39c50894dc3bf5766f1b8dfab09fa770594d54e1"
+        "Changed: README.md at dad64beb9c639d38371d65cac733b457c749eb6f"
+      ]
+    },
+    "source:packages/core/README.md": {
+      "fingerprint": "0d2557f26dca49143076ebd5aa9d6e79a3109a0723b885318adff61ea85f60cc",
+      "snapshot": {
+        "packages/core/README.md": "ba90966d12fdb794e1d9504d65d015019605b9a4c4b5d879a307c2ebc7eb05c4"
+      },
+      "head": "dad64beb9c639d38371d65cac733b457c749eb6f",
+      "outcome": "no-change",
+      "reason": "Install wording only: the packages install from the default dist-tag",
+      "evidence": [
+        "Changed: packages/core/README.md at dad64beb9c639d38371d65cac733b457c749eb6f"
+      ]
+    },
+    "source:packages/integrations/silo/README.md": {
+      "fingerprint": "ae0dab328aa995eab7c55e4d388a28d411c94874d05ab9163b6b55dd394c1564",
+      "snapshot": {
+        "packages/integrations/silo/README.md": "5efc616084dc5979031b1676758b275571125ae0ebef9f06c42f5f813e875ff1"
+      },
+      "head": "dad64beb9c639d38371d65cac733b457c749eb6f",
+      "outcome": "no-change",
+      "reason": "Install wording only: the packages install from the default dist-tag",
+      "evidence": [
+        "Changed: packages/integrations/silo/README.md at dad64beb9c639d38371d65cac733b457c749eb6f"
       ]
     }
   }
