@@ -40,6 +40,8 @@ The source adds an `onDeepLink` listener to react-native-appsflyer 6. It pushes 
 
 ## Setup
 
+<!-- snippet: check -->
+
 ```ts no-check
 // src/app.ts
 import { intent, Junction } from "@priemskiyyy/junction";
@@ -216,6 +218,8 @@ Use this when the app upgrades react-native-appsflyer to version 7.
 
 Wrong:
 
+<!-- snippet: check -->
+
 ```ts no-check
 import appsFlyerSdk from "react-native-appsflyer";
 import { junction } from "src/app";
@@ -225,6 +229,8 @@ appsFlyerSdk.initSdk({ devKey: "YOUR_DEV_KEY", appId: "id123456789" });
 ```
 
 Correct:
+
+<!-- snippet: check -->
 
 ```ts no-check
 import appsFlyerSdk from "react-native-appsflyer";
@@ -244,6 +250,8 @@ The option defaults to `false`, and without it AppsFlyer delivers no Unified Dee
 
 Wrong:
 
+<!-- snippet: check -->
+
 ```ts no-check
 import appsFlyerSdk from "react-native-appsflyer";
 import { junction } from "src/app";
@@ -257,6 +265,8 @@ junction.start();
 ```
 
 Correct:
+
+<!-- snippet: check -->
 
 ```ts no-check
 import appsFlyerSdk from "react-native-appsflyer";
@@ -275,6 +285,8 @@ A link AppsFlyer resolves before the `onDeepLink` listener exists is gone, so th
 ### HIGH: Navigating from an `onDeepLink` listener of your own
 
 Wrong:
+
+<!-- snippet: check -->
 
 ```ts no-check
 import appsFlyerSdk from "react-native-appsflyer";
