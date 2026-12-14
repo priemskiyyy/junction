@@ -163,16 +163,22 @@ import { junction } from "src/app";
 
 const campaigns = junction.source("campaigns");
 
-export const stopWatchingAppsFlyer = campaigns.status.subscribe(() => {
+const reportAppsFlyerError = () => {
   const status = campaigns.status.get();
 
   if (status.state === "attached" && status.error?.code === "SOURCE_ERROR") {
     console.warn("AppsFlyer could not resolve a deep link", status.error.cause);
   }
-});
+};
+
+reportAppsFlyerError();
+
+export const stopWatchingAppsFlyer =
+  campaigns.status.subscribe(reportAppsFlyerError);
 ```
 
 - Errors and unparsable payloads leave the source attached; no route ever sees them.
+- `subscribe` never calls its listener at once, so the module reads the status first and again on every change.
 - `dispose()` calls the remover `onDeepLink()` returned and touches the module no further.
 
 ### Reach the rest of the SDK through `native`
@@ -301,7 +307,7 @@ Every `onDeepLink` listener receives every result, so yours acts on the same lin
 
 Wrong:
 
-```ts no-check
+```ts
 import { intent, Junction } from "@priemskiyyy/junction";
 import { appsFlyer } from "@priemskiyyy/junction-appsflyer-v6";
 import { linking } from "@priemskiyyy/junction-react-native";
@@ -332,7 +338,7 @@ export const junction = new Junction({
 
 Correct:
 
-```ts no-check
+```ts
 import { intent, Junction } from "@priemskiyyy/junction";
 import { appsFlyer } from "@priemskiyyy/junction-appsflyer-v6";
 import { linking } from "@priemskiyyy/junction-react-native";

@@ -24,11 +24,11 @@
       ]
     },
     "skill:packages/adapters/appsflyer-v6/skills/appsflyer-v6-source/SKILL.md": {
-      "fingerprint": "b7efee4a22fedaf5a01d405ed824d2d7bf2ba1f85203bc8549ad730a944b7233",
+      "fingerprint": "7cb54ca52fbb75b36a822aa4afc74d08499f50692e29343e46e6d8fc81cd5ac8",
       "snapshot": {
         "docs/sources/appsflyer-v6.md": "44318f97ef47f98a20322bddf5e685854fb23d9fd289d66d23014c2a4bd5c71c",
         "packages/adapters/appsflyer-v6/README.md": "d3dc6a1952274d46fced86c3a14642a16cda3133996a87327765de918640b1ac",
-        "packages/adapters/appsflyer-v6/skills/appsflyer-v6-source/SKILL.md": "da9c0816b5b5210446fd556bdf7c0eb1e838874932b707a51ae96e2ac716fa92",
+        "packages/adapters/appsflyer-v6/skills/appsflyer-v6-source/SKILL.md": "1af8e8167b0f7cc5c78de2bdcbdb9fb8675e0f335dd45281e677f07cbb923263",
         "packages/adapters/appsflyer-v6/src/appsFlyer.test.ts": "9e4416e5fb8e05a994fd361c9e38ea1f05199236b831a99ef7e58a5468cd3d80",
         "packages/adapters/appsflyer-v6/src/appsFlyer.ts": "9edcfb513c72603fb046d94650d72d50461c80e99778bd0e90d2adc05e1d4a67",
         "packages/adapters/appsflyer-v6/src/fakeAppsFlyer.fixture.ts": "9739abc8e77bfb05c426826e7d1a4b0b31a16a381d6017cd74b98dd39ed487df",
@@ -38,19 +38,19 @@
         "packages/adapters/appsflyer-v6/src/types/AppsFlyerSourceOptions.ts": "a961fb36222fc3ed2efc99c28b043a8f797609c43221491532ef9fe082bd9473",
         "packages/adapters/appsflyer-v6/src/utils/constants/appsFlyer.ts": "63e04c6f7e1f1cec2372c61bbd105abe37e822068a38b320ab85b887e309a6e3"
       },
-      "head": "e16758b340d23af30701e106a927dd0654e80ff3",
+      "head": "caa49aeb16f0334325da6c659ebf051244afe99a",
       "outcome": "updated",
-      "reason": "Restructured every skill around its defaults: rules first, one pattern per job, fenced Wrong and Correct examples for critical and high mistakes, checkable completion items; react-intents now reacts through useIntent handlers and module-scope subscriptions; planning records carry the new descriptions",
+      "reason": "Handle every admission and lookup status with assertNever, read statuses before subscribing, and check the appsflyer-v6 examples Intent can resolve",
       "evidence": [
-        "Changed: packages/adapters/appsflyer-v6/skills/appsflyer-v6-source/SKILL.md at e16758b340d23af30701e106a927dd0654e80ff3"
+        "Changed: packages/adapters/appsflyer-v6/skills/appsflyer-v6-source/SKILL.md at caa49aeb16f0334325da6c659ebf051244afe99a"
       ]
     },
     "skill:packages/adapters/appsflyer/skills/appsflyer-source/SKILL.md": {
-      "fingerprint": "b965aa039d2c3dad676b3b57a4952abb66170eaefb31854acd58f509b86a7410",
+      "fingerprint": "479b943c2d1223ab972df263ff3f3624bd5e503deaedecfc4d21fd3192259f18",
       "snapshot": {
         "docs/sources/appsflyer.md": "76a14ea35819a3a2575fdffdad44aff706f2f1d2ada15292971351b4db2675d8",
         "packages/adapters/appsflyer/README.md": "4da8877c6189138b00e56479a5a630f5d342084cbfc7ae90cad692db68d21ede",
-        "packages/adapters/appsflyer/skills/appsflyer-source/SKILL.md": "567a2c90c0ce4dc84dac952c14002863f2fe5eca485da7798e2af7b4ecf8578a",
+        "packages/adapters/appsflyer/skills/appsflyer-source/SKILL.md": "8218057b856bf97d463030786e41a694b99be448a701a5147dea0bebbe4e3b6c",
         "packages/adapters/appsflyer/src/appsFlyer.test.ts": "c3e8820aeca53a2289e8a8b8afa67c2a3107cd29ecd9c2e90f4e95bd8dfd299b",
         "packages/adapters/appsflyer/src/appsFlyer.ts": "222747919abbdc2985441061e9dcfd63b737e30f66fb71879c8ac14eadf17047",
         "packages/adapters/appsflyer/src/fakeAppsFlyer.fixture.ts": "369bb30d83b8902cf950b777a3fe06c414e741294cbf7cefd3769b74020f0cab",
@@ -60,19 +60,19 @@
         "packages/adapters/appsflyer/src/types/AppsFlyerSourceOptions.ts": "9bd42660e015c20083bbb68bf2b6b3e54f214efd0adf57e1ac85806057256fb2",
         "packages/adapters/appsflyer/src/utils/constants/appsFlyer.ts": "61bdbe17ef5567f61e060d3dd3efbe18debd3fda0ae596876b2d9476cd5adbed"
       },
-      "head": "e16758b340d23af30701e106a927dd0654e80ff3",
+      "head": "caa49aeb16f0334325da6c659ebf051244afe99a",
       "outcome": "updated",
-      "reason": "Restructured every skill around its defaults: rules first, one pattern per job, fenced Wrong and Correct examples for critical and high mistakes, checkable completion items; react-intents now reacts through useIntent handlers and module-scope subscriptions; planning records carry the new descriptions",
+      "reason": "Handle every admission and lookup status with assertNever, read statuses before subscribing, and check the appsflyer-v6 examples Intent can resolve",
       "evidence": [
-        "Changed: packages/adapters/appsflyer/skills/appsflyer-source/SKILL.md at e16758b340d23af30701e106a927dd0654e80ff3"
+        "Changed: packages/adapters/appsflyer/skills/appsflyer-source/SKILL.md at caa49aeb16f0334325da6c659ebf051244afe99a"
       ]
     },
     "skill:packages/adapters/branch/skills/branch-source/SKILL.md": {
-      "fingerprint": "36d7dd5c2e834b8f8771d662f940c59f578105c9e68cc7cff764c9b976b70a7e",
+      "fingerprint": "cc2f86b36e8a6ed0e920d05f3c0964eb5d9874dd1da3729c973195cf227d3340",
       "snapshot": {
         "docs/sources/branch.md": "e8cc98adec7163f23ff975ec1bba6e0beef1bce28f3e7270af50c9fd5a2d02e5",
         "packages/adapters/branch/README.md": "8bc1c6763a3127086e505fac1356463577c1a9d557856fb685e3c87b3262f987",
-        "packages/adapters/branch/skills/branch-source/SKILL.md": "c20bc46c851568d6ce58577138b1aaabf458aba7441e56f563784353423ed129",
+        "packages/adapters/branch/skills/branch-source/SKILL.md": "19af0802411d299aceef601dafb2df3febd6a94f3aba0eca4308ae750e840d49",
         "packages/adapters/branch/src/branch.test.ts": "f56fb9acddfbfdd7885139f188f3415fa1a8df5d28c8e9bc0728f8b23be5339a",
         "packages/adapters/branch/src/branch.ts": "52ab6f20a78c629189b421ea3bc24c237643b1b79b55b6f3b28a78237109e06f",
         "packages/adapters/branch/src/fakeBranch.fixture.ts": "9db8735529b772f1e5aaf479a716c386970a234b7c8669e0f66953b1cde63e3a",
@@ -82,11 +82,11 @@
         "packages/adapters/branch/src/types/BranchSourceOptions.ts": "6be7ad1130a11dc661e7081426c3b9da65537a83028a8f18e7ecf7713919d541",
         "packages/adapters/branch/src/utils/constants/branch.ts": "f7a21a5177fd86b54f20464a1658a0c282c86f80ea2ac3f22681e2e361b54f06"
       },
-      "head": "e16758b340d23af30701e106a927dd0654e80ff3",
+      "head": "caa49aeb16f0334325da6c659ebf051244afe99a",
       "outcome": "updated",
-      "reason": "Restructured every skill around its defaults: rules first, one pattern per job, fenced Wrong and Correct examples for critical and high mistakes, checkable completion items; react-intents now reacts through useIntent handlers and module-scope subscriptions; planning records carry the new descriptions",
+      "reason": "Handle every admission and lookup status with assertNever, read statuses before subscribing, and check the appsflyer-v6 examples Intent can resolve",
       "evidence": [
-        "Changed: packages/adapters/branch/skills/branch-source/SKILL.md at e16758b340d23af30701e106a927dd0654e80ff3"
+        "Changed: packages/adapters/branch/skills/branch-source/SKILL.md at caa49aeb16f0334325da6c659ebf051244afe99a"
       ]
     },
     "skill:packages/adapters/detour/skills/detour-source/SKILL.md": {
@@ -158,11 +158,11 @@
       ]
     },
     "skill:packages/adapters/react-native/skills/linking-source/SKILL.md": {
-      "fingerprint": "3f84b5550bada6aaf5deb3686ff7bd1e2ae1a112ffbfd008d77669853eb4d50f",
+      "fingerprint": "3afe3b720becda6537a4d80f90616d4bb627f8bc1acd91440e42ba2ebf92f0ac",
       "snapshot": {
         "docs/sources/linking.md": "058fbd21f6b432f05edcb256ac68f89ec8202d94e0081e631807e31eb25f614d",
         "packages/adapters/react-native/README.md": "f29b593bc0ed3f2e3f1f719fd50dde0520c0efa5254ad4d2c662526b4126e4e8",
-        "packages/adapters/react-native/skills/linking-source/SKILL.md": "037a9912ff3f10e0572c33e59d10a9d5dfab2339ee4913b7d90695e139ea7e85",
+        "packages/adapters/react-native/skills/linking-source/SKILL.md": "0190a68b2d6678aa36b1b99e3d50fee1458de1563bdae60e507365905b185037",
         "packages/adapters/react-native/src/fakeExpoLinking.fixture.ts": "c0429a4250dea561aea1faa4d341ce42382042a5b59d4304800063d22e0fee0e",
         "packages/adapters/react-native/src/linking.test.ts": "57ed9738b119a44e3b88de73c1522201c4565e683d712128e279f93c97d2b066",
         "packages/adapters/react-native/src/linking.ts": "493e860844e44c50ebf6be9520c47f21763e9d365a7268c2449391ebefd97154",
@@ -171,39 +171,39 @@
         "packages/adapters/react-native/src/types/LinkingSourceOptions.ts": "c8b64f0ee7dafbabbb9579c1c3899f8c0f01399b6281b91a52715d8d29e512c1",
         "packages/adapters/react-native/src/utils/constants/linking.ts": "8c0f97e3ff9980afbf8b622f29afb24e06ecd36e91a196b250484bfde14e0bdd"
       },
-      "head": "e16758b340d23af30701e106a927dd0654e80ff3",
+      "head": "caa49aeb16f0334325da6c659ebf051244afe99a",
       "outcome": "updated",
-      "reason": "Restructured every skill around its defaults: rules first, one pattern per job, fenced Wrong and Correct examples for critical and high mistakes, checkable completion items; react-intents now reacts through useIntent handlers and module-scope subscriptions; planning records carry the new descriptions",
+      "reason": "Handle every admission and lookup status with assertNever, read statuses before subscribing, and check the appsflyer-v6 examples Intent can resolve",
       "evidence": [
-        "Changed: packages/adapters/react-native/skills/linking-source/SKILL.md at e16758b340d23af30701e106a927dd0654e80ff3"
+        "Changed: packages/adapters/react-native/skills/linking-source/SKILL.md at caa49aeb16f0334325da6c659ebf051244afe99a"
       ]
     },
     "skill:packages/core/skills/bind-accounts/SKILL.md": {
-      "fingerprint": "0b34a74310c2283d14f155b8af2d55bc3243b825af5e361f301f0ca822811273",
+      "fingerprint": "f30a9af96e0ff583c5295d6626d76842bdb56c2edb528643244039835dcdad3d",
       "snapshot": {
         "docs/identity.md": "0091efd8fdec4c4bfd3523f382e286834cc790caf8017811ce9d2bc1e667d874",
         "docs/security.md": "7c7908a4d6279e6f0f334ff899e01c5bf120286fdd40678c4e64ab0617cf168c",
-        "packages/core/skills/bind-accounts/SKILL.md": "a1596539d49c077886c7b6e155e4a08720f5ca4c64d7b1d1b667cc8344eef893",
+        "packages/core/skills/bind-accounts/SKILL.md": "d2b3f507ffc26fd4570acd1c6c8ee144beae30e820c9cc2aa85ea02021bb439c",
         "packages/core/src/types/IntentOptions.ts": "02a7f124e012d2a577194977333677a6f9182dd11693c95b61e57c1420e32fdf",
         "packages/core/src/types/JunctionIdentity.ts": "cae2713459fd9ef46b4677aee1d9f3ca16fbfafd7834887726c2c4021ebcd5aa",
         "packages/core/src/utils/internal/identity/IdentityBinding.ts": "a287e45ef83faf860281522c8bed0f68e513b25f062af3ee52eb17387f03019c",
         "packages/core/src/utils/internal/inbox/getBinding.ts": "a0d8f3bc64a8111c5f57acc32b968aa58e9eedac7725652013040404eab66028",
         "packages/core/src/utils/internal/routes/prepareIntent.ts": "6194e6afbc9b16ebfaae942e85f10880458f412d553441e312519b33c09f21c0"
       },
-      "head": "e16758b340d23af30701e106a927dd0654e80ff3",
+      "head": "caa49aeb16f0334325da6c659ebf051244afe99a",
       "outcome": "updated",
-      "reason": "Restructured every skill around its defaults: rules first, one pattern per job, fenced Wrong and Correct examples for critical and high mistakes, checkable completion items; react-intents now reacts through useIntent handlers and module-scope subscriptions; planning records carry the new descriptions",
+      "reason": "Handle every admission and lookup status with assertNever, read statuses before subscribing, and check the appsflyer-v6 examples Intent can resolve",
       "evidence": [
-        "Changed: packages/core/skills/bind-accounts/SKILL.md at e16758b340d23af30701e106a927dd0654e80ff3"
+        "Changed: packages/core/skills/bind-accounts/SKILL.md at caa49aeb16f0334325da6c659ebf051244afe99a"
       ]
     },
     "skill:packages/core/skills/consume-intents/SKILL.md": {
-      "fingerprint": "23e4902b22fd784564e79851dbc995d05fdbf4cc3dd847bab98016cd6a3c6a70",
+      "fingerprint": "575b6425a2540cc7a07b808df1aa6607d1e253083b6ca607a2ea6f9eee44c965",
       "snapshot": {
         "docs/consumers.md": "120c49159d2f33e796defcce4e8724cd5f7422c61d6c5a3f560a73d3634a742f",
         "docs/execution.md": "29fa2414abd1261a43c7f33df1e42b8609af4aed1b972a4a93a683ceb47bfdb1",
         "docs/ownership-and-readiness.md": "35fe1c25792512f5be23dccc44a5e470da9cbea2c80c0712b340902afa2d1a03",
-        "packages/core/skills/consume-intents/SKILL.md": "67375df1bca417fe62e2f7a38aeb3dffe5728b3a5ff445805dae6e22976f5d54",
+        "packages/core/skills/consume-intents/SKILL.md": "563448b4e808b58d046a40e0d5ff20049a99064286687121eaa6d8f2f0f11c1b",
         "packages/core/src/types/ConsumerOptions.ts": "9dea27876bd2a1250e3f24b7932c1f152dd150967b2d05d1987fd99e62df74e0",
         "packages/core/src/types/IntentExecution.ts": "33271ee876dd2c54d0c47cf461ac09166777246ca981613af3ca03af139d07e3",
         "packages/core/src/utils/Junction.ts": "57a59b62b52cc1d4b43e21e1cd7c5bdb659805ce3b6ac6ac3451e158dfb6bae3",
@@ -213,11 +213,11 @@
         "packages/core/src/utils/internal/execution/getSettlement.ts": "53116d5bbe792614cca5ce018f503ece704812f8c0af25d972afdc6e19155a02",
         "packages/core/src/utils/internal/inbox/Inbox.ts": "3d91e7884b3f6c16c542c8e828d82902eac7fc379c44d116a8a49c0883cc3875"
       },
-      "head": "e16758b340d23af30701e106a927dd0654e80ff3",
+      "head": "caa49aeb16f0334325da6c659ebf051244afe99a",
       "outcome": "updated",
-      "reason": "Restructured every skill around its defaults: rules first, one pattern per job, fenced Wrong and Correct examples for critical and high mistakes, checkable completion items; react-intents now reacts through useIntent handlers and module-scope subscriptions; planning records carry the new descriptions",
+      "reason": "Handle every admission and lookup status with assertNever, read statuses before subscribing, and check the appsflyer-v6 examples Intent can resolve",
       "evidence": [
-        "Changed: packages/core/skills/consume-intents/SKILL.md at e16758b340d23af30701e106a927dd0654e80ff3"
+        "Changed: packages/core/skills/consume-intents/SKILL.md at caa49aeb16f0334325da6c659ebf051244afe99a"
       ]
     },
     "skill:packages/core/skills/debug-intents/SKILL.md": {
@@ -265,12 +265,12 @@
       ]
     },
     "skill:packages/core/skills/junction-runtime/SKILL.md": {
-      "fingerprint": "105008f16f1c783acd6da317863f4ed7f36fc51f270b05052f53733d6c35ac0f",
+      "fingerprint": "f4fe9e00cc6b92540588a27f7a611021cfb609d998a3f94a3600e0ef4fc88d36",
       "snapshot": {
         "docs/delivery-and-recovery.md": "4968317d3086d824be83542d0a18e8a52c4aee1581bb254d4f31d4e9c030f784",
         "docs/mental-model.md": "f26045afc83329a1226386068e10a665f1788e36f46601703b4bf92aa6404016",
         "docs/react-native.md": "15410ac19f7e1e457e5c6700d230d9ef21104d37fb304ac1464ff20f79fc936b",
-        "packages/core/skills/junction-runtime/SKILL.md": "0416343c6cb4f63d225db6e7bd09577bf5baeab05a7dd3c060058eceb97b7669",
+        "packages/core/skills/junction-runtime/SKILL.md": "fbff55057578345943fcc42eb75ebfb52cdc63ac57d7299d20d7c1ba59ed2958",
         "packages/core/src/types/BootstrapReport.ts": "87f74df96acb8c7d99a7adc556004ccd8f04daf93fb43a5d8a30623d2ba68fb0",
         "packages/core/src/types/JunctionOptions.ts": "70a19fd044ecac1ee226d0014228b722791e295a689eff62fc4f4e1ca8903d3d",
         "packages/core/src/types/ObservableValue.ts": "278ba375aadbdf9c01e83d07550c84eda00621d9ed944f50be3488c206fb55ab",
@@ -278,11 +278,11 @@
         "packages/core/src/utils/Junction.ts": "57a59b62b52cc1d4b43e21e1cd7c5bdb659805ce3b6ac6ac3451e158dfb6bae3",
         "packages/core/src/utils/common/ValueStore.ts": "8861cdf64ff4db43a9ffc440be46769c2f88d91b2e50c1b0170a582a6b6b2e8a"
       },
-      "head": "e16758b340d23af30701e106a927dd0654e80ff3",
+      "head": "caa49aeb16f0334325da6c659ebf051244afe99a",
       "outcome": "updated",
-      "reason": "Restructured every skill around its defaults: rules first, one pattern per job, fenced Wrong and Correct examples for critical and high mistakes, checkable completion items; react-intents now reacts through useIntent handlers and module-scope subscriptions; planning records carry the new descriptions",
+      "reason": "Handle every admission and lookup status with assertNever, read statuses before subscribing, and check the appsflyer-v6 examples Intent can resolve",
       "evidence": [
-        "Changed: packages/core/skills/junction-runtime/SKILL.md at e16758b340d23af30701e106a927dd0654e80ff3"
+        "Changed: packages/core/skills/junction-runtime/SKILL.md at caa49aeb16f0334325da6c659ebf051244afe99a"
       ]
     },
     "skill:packages/core/skills/migrate-to-junction/SKILL.md": {
@@ -303,22 +303,22 @@
       ]
     },
     "skill:packages/core/skills/persist-intents/SKILL.md": {
-      "fingerprint": "cf7c9fa9e7e97ab849c9243681dfced66dab8363ff50a19280342c0180f3b518",
+      "fingerprint": "baaaf98639c0781f50b47508d9f798694729178bf75a37f51b48fe0c4836343b",
       "snapshot": {
         "docs/persistence.md": "39ac63b9c61d9d775fd7e91a43ca7b957f02b7ac67aa9720d474cbf822b583fc",
         "docs/writing-a-storage.md": "d60e9ab92bf429556cbe0d407188d4e00c984418eec609a409828ab58c373504",
-        "packages/core/skills/persist-intents/SKILL.md": "00ed55a4cad63e1c096bc2c0c91c724a8f18c498854f18620f01d853e2ec3123",
+        "packages/core/skills/persist-intents/SKILL.md": "c3c9e5869c40b8cb507226b70f592396ba4f84f3c485fd74f5eefa942ab3eb6a",
         "packages/core/src/testing/testInboxStorage.ts": "19b856a7ed5495a76318184b1e8b47b098ed6193cfcb969ddcd8dfceeabbf7dd",
         "packages/core/src/types/InboxStorage.ts": "ab3f1a9f940cbca33ac4530870115495a41045d810f0af2cef613edf06be2414",
         "packages/core/src/types/StorageStatus.ts": "cd0c4485a35fbd4b5606e26bf6dd7bcde2be39cf0f1c5a4cf659be054e2bcb85",
         "packages/core/src/utils/Junction.ts": "57a59b62b52cc1d4b43e21e1cd7c5bdb659805ce3b6ac6ac3451e158dfb6bae3",
         "packages/core/src/utils/internal/storage/StorageWriter.ts": "24bb9b6f6fb78662fb28d3b2dfb371c329ff6d9e5a37d269fb25e5b2235626f1"
       },
-      "head": "e16758b340d23af30701e106a927dd0654e80ff3",
+      "head": "caa49aeb16f0334325da6c659ebf051244afe99a",
       "outcome": "updated",
-      "reason": "Restructured every skill around its defaults: rules first, one pattern per job, fenced Wrong and Correct examples for critical and high mistakes, checkable completion items; react-intents now reacts through useIntent handlers and module-scope subscriptions; planning records carry the new descriptions",
+      "reason": "Handle every admission and lookup status with assertNever, read statuses before subscribing, and check the appsflyer-v6 examples Intent can resolve",
       "evidence": [
-        "Changed: packages/core/skills/persist-intents/SKILL.md at e16758b340d23af30701e106a927dd0654e80ff3"
+        "Changed: packages/core/skills/persist-intents/SKILL.md at caa49aeb16f0334325da6c659ebf051244afe99a"
       ]
     },
     "skill:packages/core/skills/test-intents/SKILL.md": {
@@ -341,10 +341,10 @@
       ]
     },
     "skill:packages/core/skills/write-source/SKILL.md": {
-      "fingerprint": "6dfde313db56197bf1c7576ebdc47bd39a50e1133615fdd00970015f1cb0a676",
+      "fingerprint": "f11d1125862e3199aadb8aeb88634e8fe281fd230429301aa473290629293f12",
       "snapshot": {
         "docs/writing-a-source.md": "9721e5878adc272dde80a3d5053c6e39952157efbe2b465479b3761f73cd0e90",
-        "packages/core/skills/write-source/SKILL.md": "bca90d21b9c41645c4bed0cd6d754cdd697fbdbcad7b3a63fb7131004a961773",
+        "packages/core/skills/write-source/SKILL.md": "6242da3a71186f50f8d1eae6ba8cb51fde8d732d78e3997f78066dac89e7c9ef",
         "packages/core/src/testing/testIncomingSource.ts": "cc35ff566d4ed981bd4c1d4efa554921924a89b32bd6514c5b82cbc3bd318b7d",
         "packages/core/src/testing/types/IncomingSourceFixture.ts": "a0ca9237261ef9281f116836b938b252f66a41d3b9833946f65722e3ce2e7bd7",
         "packages/core/src/types/IncomingSource.ts": "99e549ee613e229c665e87a1dc32f2a9ff2f5f49b3963120785687d6a35e9981",
@@ -353,18 +353,18 @@
         "packages/core/src/types/SourceSink.ts": "3456f832f42f083f6fc397f7853522f02c1113fb0dfe4109c0983be8840801e7",
         "packages/core/src/utils/internal/sources/SourceLifetime.ts": "9dddf6d08d2fcb3564b4f4c44be517e53215f4c6638799649aebde098c374a90"
       },
-      "head": "e16758b340d23af30701e106a927dd0654e80ff3",
+      "head": "caa49aeb16f0334325da6c659ebf051244afe99a",
       "outcome": "updated",
-      "reason": "Restructured every skill around its defaults: rules first, one pattern per job, fenced Wrong and Correct examples for critical and high mistakes, checkable completion items; react-intents now reacts through useIntent handlers and module-scope subscriptions; planning records carry the new descriptions",
+      "reason": "Handle every admission and lookup status with assertNever, read statuses before subscribing, and check the appsflyer-v6 examples Intent can resolve",
       "evidence": [
-        "Changed: packages/core/skills/write-source/SKILL.md at e16758b340d23af30701e106a927dd0654e80ff3"
+        "Changed: packages/core/skills/write-source/SKILL.md at caa49aeb16f0334325da6c659ebf051244afe99a"
       ]
     },
     "skill:packages/react/skills/react-intents/SKILL.md": {
-      "fingerprint": "1ad94310280f66c8560ad8ff8fa36c31cbe3fa17dd26969e3438cee266a6de12",
+      "fingerprint": "86f71184c078e9f3c1be50916b1cb560511c7c2eda1c671218eeddda1f1e5ccf",
       "snapshot": {
         "packages/react/README.md": "ca275e5ea9955a8f90d54b8703f5c677cc93faf8c2f6f86efa13a9f4ffa9284a",
-        "packages/react/skills/react-intents/SKILL.md": "04dda17f4a59bfc60f4063554f931252fb041ca7c6b908f1d837789292fab3ba",
+        "packages/react/skills/react-intents/SKILL.md": "dcf4cd8aad7d8895df204902f6145e57c5651806bd95bdfce9db585a1b7b51e6",
         "packages/react/src/context/JunctionProvider.tsx": "2abea9f6652306f2ecceabef855011e7067ecf1d4c76224a878826930fe69484",
         "packages/react/src/hooks/internal/useObservableValue.ts": "6ce9bfc4f4bdf9e4395c3d1b14634272eda2cbf63aca8bc21534236fb0eceeac",
         "packages/react/src/hooks/useInbox.ts": "557f0b5b170d030a7738aef218022d3e42b9d854417525d669b957e5dd7af43c",
@@ -373,15 +373,15 @@
         "packages/react/src/hooks/useSourceStatus.ts": "1c7892de8771df6a83f14b302a667a69cdc0ebe722a8d17a769a0883a6c65ec1",
         "packages/react/src/types/Register.ts": "e4de0a23a71cfbe262bba0e2311e0bbb28d52d8e5913969a5b6a4cddf1824d15"
       },
-      "head": "e16758b340d23af30701e106a927dd0654e80ff3",
+      "head": "caa49aeb16f0334325da6c659ebf051244afe99a",
       "outcome": "updated",
-      "reason": "Restructured every skill around its defaults: rules first, one pattern per job, fenced Wrong and Correct examples for critical and high mistakes, checkable completion items; react-intents now reacts through useIntent handlers and module-scope subscriptions; planning records carry the new descriptions",
+      "reason": "Handle every admission and lookup status with assertNever, read statuses before subscribing, and check the appsflyer-v6 examples Intent can resolve",
       "evidence": [
-        "Changed: packages/react/skills/react-intents/SKILL.md at e16758b340d23af30701e106a927dd0654e80ff3"
+        "Changed: packages/react/skills/react-intents/SKILL.md at caa49aeb16f0334325da6c659ebf051244afe99a"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "9112929590780298ecf0d7c89e454e901df39f40a14badcfb8ffa7529ac4611d",
+      "fingerprint": "b2925e699c015e86f4799be2cdb202779acc41bb2789785f6860950b4a939e3f",
       "snapshot": {
         "_artifacts/domain_map.yaml": "061086daed9f23dd40ea5585fe4b10c67c17587f0be1ab2a035895b24f7241e4",
         "_artifacts/skill_spec.md": "45da4266bf02f9ce36f74f9fae295cdefba1cdd675685e2c46ca8ef324c44867",
@@ -424,7 +424,7 @@
         "packages/adapters/adjust/src/types/AdjustDeferredDeeplinkLike.ts": "973fd43d977bb48a25405998fc445cfad10e946174be77c5adf685cb1359bd46",
         "packages/adapters/adjust/src/types/AdjustInput.ts": "0553d8df8eedc8d027677bb6c3131f101f66d9eadacb605570cee2fc7ba3b1a8",
         "packages/adapters/appsflyer-v6/README.md": "d3dc6a1952274d46fced86c3a14642a16cda3133996a87327765de918640b1ac",
-        "packages/adapters/appsflyer-v6/skills/appsflyer-v6-source/SKILL.md": "da9c0816b5b5210446fd556bdf7c0eb1e838874932b707a51ae96e2ac716fa92",
+        "packages/adapters/appsflyer-v6/skills/appsflyer-v6-source/SKILL.md": "1af8e8167b0f7cc5c78de2bdcbdb9fb8675e0f335dd45281e677f07cbb923263",
         "packages/adapters/appsflyer-v6/src/appsFlyer.test.ts": "9e4416e5fb8e05a994fd361c9e38ea1f05199236b831a99ef7e58a5468cd3d80",
         "packages/adapters/appsflyer-v6/src/appsFlyer.ts": "9edcfb513c72603fb046d94650d72d50461c80e99778bd0e90d2adc05e1d4a67",
         "packages/adapters/appsflyer-v6/src/fakeAppsFlyer.fixture.ts": "9739abc8e77bfb05c426826e7d1a4b0b31a16a381d6017cd74b98dd39ed487df",
@@ -434,7 +434,7 @@
         "packages/adapters/appsflyer-v6/src/types/AppsFlyerSourceOptions.ts": "a961fb36222fc3ed2efc99c28b043a8f797609c43221491532ef9fe082bd9473",
         "packages/adapters/appsflyer-v6/src/utils/constants/appsFlyer.ts": "63e04c6f7e1f1cec2372c61bbd105abe37e822068a38b320ab85b887e309a6e3",
         "packages/adapters/appsflyer/README.md": "4da8877c6189138b00e56479a5a630f5d342084cbfc7ae90cad692db68d21ede",
-        "packages/adapters/appsflyer/skills/appsflyer-source/SKILL.md": "567a2c90c0ce4dc84dac952c14002863f2fe5eca485da7798e2af7b4ecf8578a",
+        "packages/adapters/appsflyer/skills/appsflyer-source/SKILL.md": "8218057b856bf97d463030786e41a694b99be448a701a5147dea0bebbe4e3b6c",
         "packages/adapters/appsflyer/src/appsFlyer.test.ts": "c3e8820aeca53a2289e8a8b8afa67c2a3107cd29ecd9c2e90f4e95bd8dfd299b",
         "packages/adapters/appsflyer/src/appsFlyer.ts": "222747919abbdc2985441061e9dcfd63b737e30f66fb71879c8ac14eadf17047",
         "packages/adapters/appsflyer/src/fakeAppsFlyer.fixture.ts": "369bb30d83b8902cf950b777a3fe06c414e741294cbf7cefd3769b74020f0cab",
@@ -444,7 +444,7 @@
         "packages/adapters/appsflyer/src/types/AppsFlyerSourceOptions.ts": "9bd42660e015c20083bbb68bf2b6b3e54f214efd0adf57e1ac85806057256fb2",
         "packages/adapters/appsflyer/src/utils/constants/appsFlyer.ts": "61bdbe17ef5567f61e060d3dd3efbe18debd3fda0ae596876b2d9476cd5adbed",
         "packages/adapters/branch/README.md": "8bc1c6763a3127086e505fac1356463577c1a9d557856fb685e3c87b3262f987",
-        "packages/adapters/branch/skills/branch-source/SKILL.md": "c20bc46c851568d6ce58577138b1aaabf458aba7441e56f563784353423ed129",
+        "packages/adapters/branch/skills/branch-source/SKILL.md": "19af0802411d299aceef601dafb2df3febd6a94f3aba0eca4308ae750e840d49",
         "packages/adapters/branch/src/branch.test.ts": "f56fb9acddfbfdd7885139f188f3415fa1a8df5d28c8e9bc0728f8b23be5339a",
         "packages/adapters/branch/src/branch.ts": "52ab6f20a78c629189b421ea3bc24c237643b1b79b55b6f3b28a78237109e06f",
         "packages/adapters/branch/src/fakeBranch.fixture.ts": "9db8735529b772f1e5aaf479a716c386970a234b7c8669e0f66953b1cde63e3a",
@@ -486,7 +486,7 @@
         "packages/adapters/expo-quick-actions/src/types/QuickActionsLike.ts": "38fa4f51cf71b81444937adff6596b8b748135aa444a16b953160563f31d5e8f",
         "packages/adapters/expo-quick-actions/src/utils/getActionObservation.ts": "f6eabf0033db6ed6470b447cabeeb4765f2991979e3ddb9866482cac8520f209",
         "packages/adapters/react-native/README.md": "f29b593bc0ed3f2e3f1f719fd50dde0520c0efa5254ad4d2c662526b4126e4e8",
-        "packages/adapters/react-native/skills/linking-source/SKILL.md": "037a9912ff3f10e0572c33e59d10a9d5dfab2339ee4913b7d90695e139ea7e85",
+        "packages/adapters/react-native/skills/linking-source/SKILL.md": "0190a68b2d6678aa36b1b99e3d50fee1458de1563bdae60e507365905b185037",
         "packages/adapters/react-native/src/fakeExpoLinking.fixture.ts": "c0429a4250dea561aea1faa4d341ce42382042a5b59d4304800063d22e0fee0e",
         "packages/adapters/react-native/src/linking.test.ts": "57ed9738b119a44e3b88de73c1522201c4565e683d712128e279f93c97d2b066",
         "packages/adapters/react-native/src/linking.ts": "493e860844e44c50ebf6be9520c47f21763e9d365a7268c2449391ebefd97154",
@@ -494,17 +494,17 @@
         "packages/adapters/react-native/src/types/LinkingLike.ts": "ff47f8f73975b1f9c9873234849ae96eb3ccb0f800eadc55496cb00037dea05b",
         "packages/adapters/react-native/src/types/LinkingSourceOptions.ts": "c8b64f0ee7dafbabbb9579c1c3899f8c0f01399b6281b91a52715d8d29e512c1",
         "packages/adapters/react-native/src/utils/constants/linking.ts": "8c0f97e3ff9980afbf8b622f29afb24e06ecd36e91a196b250484bfde14e0bdd",
-        "packages/core/skills/bind-accounts/SKILL.md": "a1596539d49c077886c7b6e155e4a08720f5ca4c64d7b1d1b667cc8344eef893",
-        "packages/core/skills/consume-intents/SKILL.md": "67375df1bca417fe62e2f7a38aeb3dffe5728b3a5ff445805dae6e22976f5d54",
+        "packages/core/skills/bind-accounts/SKILL.md": "d2b3f507ffc26fd4570acd1c6c8ee144beae30e820c9cc2aa85ea02021bb439c",
+        "packages/core/skills/consume-intents/SKILL.md": "563448b4e808b58d046a40e0d5ff20049a99064286687121eaa6d8f2f0f11c1b",
         "packages/core/skills/debug-intents/SKILL.md": "692daed2168be0f4903e11ed44f55a893a24bcb8a21a696f8171399be8a325e1",
         "packages/core/skills/debug-intents/references/events.md": "689bebb568dd766ac09b181ac5972d15f514c27bebfe96cf015554e495e8c244",
         "packages/core/skills/declare-intents/SKILL.md": "7cd658a6cd0f0a15c613309fbde4613f8c4c8e82b56410c592efc7fd14cb1d93",
         "packages/core/skills/declare-intents/references/url-grammar.md": "6c032ab44c2455f13991d3f58ae8be131807ffc4e875a396904a3d8a6edf9fb1",
-        "packages/core/skills/junction-runtime/SKILL.md": "0416343c6cb4f63d225db6e7bd09577bf5baeab05a7dd3c060058eceb97b7669",
+        "packages/core/skills/junction-runtime/SKILL.md": "fbff55057578345943fcc42eb75ebfb52cdc63ac57d7299d20d7c1ba59ed2958",
         "packages/core/skills/migrate-to-junction/SKILL.md": "d40cb6e9853dce276dbb25ab6f016520eaef842027a142a3377e595e1a40a7a0",
-        "packages/core/skills/persist-intents/SKILL.md": "00ed55a4cad63e1c096bc2c0c91c724a8f18c498854f18620f01d853e2ec3123",
+        "packages/core/skills/persist-intents/SKILL.md": "c3c9e5869c40b8cb507226b70f592396ba4f84f3c485fd74f5eefa942ab3eb6a",
         "packages/core/skills/test-intents/SKILL.md": "21e0d85fda5973e4e03020057ef2cc9ec4836c22c2368c43d8af0415688e8e11",
-        "packages/core/skills/write-source/SKILL.md": "bca90d21b9c41645c4bed0cd6d754cdd697fbdbcad7b3a63fb7131004a961773",
+        "packages/core/skills/write-source/SKILL.md": "6242da3a71186f50f8d1eae6ba8cb51fde8d732d78e3997f78066dac89e7c9ef",
         "packages/core/src/mock/createMockSource.ts": "4f3703b7464475800621028666d4f7ed8f4e7b168a2a2a7243da0d2b4389956d",
         "packages/core/src/mock/createMockStorage.ts": "bb81ec5149874d5e6c5f23db1f2c49a18e26602c359fb22417739f8b8d7c3bc8",
         "packages/core/src/mock/types/MockSource.ts": "5ca7fc7c64f18a9667613dbd2262de0753e5bd206b699f723efa985c4870c057",
@@ -552,7 +552,7 @@
         "packages/core/src/utils/internal/sources/SourceLifetime.ts": "9dddf6d08d2fcb3564b4f4c44be517e53215f4c6638799649aebde098c374a90",
         "packages/core/src/utils/internal/storage/StorageWriter.ts": "24bb9b6f6fb78662fb28d3b2dfb371c329ff6d9e5a37d269fb25e5b2235626f1",
         "packages/react/README.md": "ca275e5ea9955a8f90d54b8703f5c677cc93faf8c2f6f86efa13a9f4ffa9284a",
-        "packages/react/skills/react-intents/SKILL.md": "04dda17f4a59bfc60f4063554f931252fb041ca7c6b908f1d837789292fab3ba",
+        "packages/react/skills/react-intents/SKILL.md": "dcf4cd8aad7d8895df204902f6145e57c5651806bd95bdfce9db585a1b7b51e6",
         "packages/react/src/context/JunctionProvider.tsx": "2abea9f6652306f2ecceabef855011e7067ecf1d4c76224a878826930fe69484",
         "packages/react/src/hooks/internal/useObservableValue.ts": "6ce9bfc4f4bdf9e4395c3d1b14634272eda2cbf63aca8bc21534236fb0eceeac",
         "packages/react/src/hooks/useInbox.ts": "557f0b5b170d030a7738aef218022d3e42b9d854417525d669b957e5dd7af43c",
@@ -561,11 +561,11 @@
         "packages/react/src/hooks/useSourceStatus.ts": "1c7892de8771df6a83f14b302a667a69cdc0ebe722a8d17a769a0883a6c65ec1",
         "packages/react/src/types/Register.ts": "e4de0a23a71cfbe262bba0e2311e0bbb28d52d8e5913969a5b6a4cddf1824d15"
       },
-      "head": "e16758b340d23af30701e106a927dd0654e80ff3",
+      "head": "caa49aeb16f0334325da6c659ebf051244afe99a",
       "outcome": "updated",
-      "reason": "Restructured every skill around its defaults: rules first, one pattern per job, fenced Wrong and Correct examples for critical and high mistakes, checkable completion items; react-intents now reacts through useIntent handlers and module-scope subscriptions; planning records carry the new descriptions",
+      "reason": "Handle every admission and lookup status with assertNever, read statuses before subscribing, and check the appsflyer-v6 examples Intent can resolve",
       "evidence": [
-        "Changed: _artifacts/domain_map.yaml, _artifacts/skill_tree.yaml, packages/adapters/adjust/skills/adjust-source/SKILL.md, packages/adapters/appsflyer-v6/skills/appsflyer-v6-source/SKILL.md, packages/adapters/appsflyer/skills/appsflyer-source/SKILL.md, packages/adapters/branch/skills/branch-source/SKILL.md, packages/adapters/detour/skills/detour-source/SKILL.md, packages/adapters/expo-notifications/skills/expo-notifications-source/SKILL.md, packages/adapters/expo-quick-actions/skills/expo-quick-actions-source/SKILL.md, packages/adapters/react-native/skills/linking-source/SKILL.md, packages/core/skills/bind-accounts/SKILL.md, packages/core/skills/consume-intents/SKILL.md, packages/core/skills/debug-intents/SKILL.md, packages/core/skills/debug-intents/references/events.md, packages/core/skills/declare-intents/SKILL.md, packages/core/skills/declare-intents/references/url-grammar.md, packages/core/skills/junction-runtime/SKILL.md, packages/core/skills/migrate-to-junction/SKILL.md, packages/core/skills/persist-intents/SKILL.md, packages/core/skills/test-intents/SKILL.md, packages/core/skills/write-source/SKILL.md, packages/react/skills/react-intents/SKILL.md at e16758b340d23af30701e106a927dd0654e80ff3"
+        "Changed: packages/adapters/appsflyer-v6/skills/appsflyer-v6-source/SKILL.md, packages/adapters/appsflyer/skills/appsflyer-source/SKILL.md, packages/adapters/branch/skills/branch-source/SKILL.md, packages/adapters/react-native/skills/linking-source/SKILL.md, packages/core/skills/bind-accounts/SKILL.md, packages/core/skills/consume-intents/SKILL.md, packages/core/skills/junction-runtime/SKILL.md, packages/core/skills/persist-intents/SKILL.md, packages/core/skills/write-source/SKILL.md, packages/react/skills/react-intents/SKILL.md at caa49aeb16f0334325da6c659ebf051244afe99a"
       ]
     },
     "source:CONTRIBUTING.md": {
