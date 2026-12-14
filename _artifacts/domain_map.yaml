@@ -39,7 +39,7 @@ skills:
   - name: declare-intents
     slug: declare-intents
     domain: intent-definitions
-    description: "Use when declaring what a React Native or TypeScript app can be asked to do from outside with Junction (@priemskiyyy/junction): intent(schema, options) with Zod, Valibot or ArkType, the account, expires, attempts, version and persist options, the sources object, routes built with from.<source>.url patterns and from.<source>.event, reading params and query.single/all/has, origin ownership and ambiguous routes, what an Admission answers, and junction.inspect() to explain a link without admitting it. Not for starting the Junction (junction-runtime), handling an intent (consume-intents) or one provider's input shape (its source skill)."
+    description: "Use when declaring what a React Native or TypeScript app can be asked to do from outside with @priemskiyyy/junction: defining each intent with its schema and options, turning links and provider events into intents with routes, reading a link's query, making sure each input matches one route, and checking what a link becomes with junction.inspect() before shipping it. Not for starting the Junction (junction-runtime), handling an intent (consume-intents) or one provider's input shape (its source skill)."
     packages:
       - "@priemskiyyy/junction"
     tasks:
@@ -81,7 +81,7 @@ skills:
   - name: junction-runtime
     slug: junction-runtime
     domain: runtime
-    description: "Use when creating, starting or driving the one Junction (@priemskiyyy/junction) of a React Native or TypeScript app: new Junction({ intents, sources, routes, identity, storage, timeout, now }) at module scope, junction.start() at bootstrap and its BootstrapReport, dispatch() and what its Admission means, observing junction.inbox, source(name).status and storage.status through get() and subscribe() instead of polling or copying values, source(name).native, refresh(), retry() and cancel() of a failed or interrupted intent, dispose(), and which calls throw JunctionError. Not for declaring intents and routes (declare-intents), writing a handler (consume-intents) or React hooks (react-intents)."
+    description: "Use when creating, starting or driving the one Junction of a React Native or TypeScript app with @priemskiyyy/junction: starting it at bootstrap so no launch link is missed, reading what start() reports, dispatching an intent from app code, watching the inbox, a source or the storage without polling, retrying or cancelling a failed intent, and disposing it. Not for declaring intents and routes (declare-intents), writing a handler (consume-intents) or React hooks (react-intents)."
     packages:
       - "@priemskiyyy/junction"
     tasks:
@@ -123,7 +123,7 @@ skills:
   - name: consume-intents
     slug: consume-intents
     domain: consumers
-    description: "Use when writing the code that handles a Junction (@priemskiyyy/junction) intent outside React: junction.subscribe(name, handler, { match, ready, fallback, scope, timeout, name }), who owns an intent and why it waits, the execution's commit, reject, retry, signal and assertCurrent, what a return, a throw or a stale await does to the intent, refresh() when state match or ready read changes, registration.update and dispose, and the one-handler-at-a-time slot. Not for React components, which use useIntent (react-intents), or account rules (bind-accounts)."
+    description: "Use when writing the code that handles a Junction intent outside React with @priemskiyyy/junction: register a service as the consumer of an intent, decide which consumer owns it and when it may run, find out why an intent waits, navigate safely after an await, answer with a rejection or a retry, and keep ownership checks current when app state changes. Not for React components, which use useIntent (react-intents), or account rules (bind-accounts)."
     packages:
       - "@priemskiyyy/junction"
     tasks:
@@ -175,7 +175,7 @@ skills:
   - name: bind-accounts
     slug: bind-accounts
     domain: identity
-    description: "Use when a Junction (@priemskiyyy/junction) intent belongs to one signed-in account, such as a link or notification for one user's workspace or mention: the identity option as an ObservableValue<JunctionIdentity> over your auth store, restoring, anonymous and authenticated, intent(schema, { account }) with true or a selector reading the payload, how an intent binds and why it waits as identity-restoring, authentication or account-mismatch, IDENTITY_CHANGED on sign-in, sign-out and switches, execution.account, and cancelling a leaving account's intents at sign-out. Not for intents that only need someone signed in, which is readiness (consume-intents)."
+    description: "Use when a Junction intent belongs to one signed-in account with @priemskiyyy/junction, such as a link or notification for one user's workspace or mention: tell Junction who is signed in, bind an intent to the account a link names, keep it waiting until that account signs in, authorize in the handler, survive sign-in, sign-out and account switches, and clear the leaving account's intents at sign-out. Not for intents that only need someone signed in, which is readiness (consume-intents)."
     packages:
       - "@priemskiyyy/junction"
     tasks:
@@ -212,7 +212,7 @@ skills:
   - name: persist-intents
     slug: persist-intents
     domain: persistence
-    description: "Use when a Junction (@priemskiyyy/junction) intent must survive the app being killed while it waits, such as a notification pressed while signed out: intent(schema, { persist: { schema } }), the storage option and the InboxStorage contract (read, replace(snapshot, { id }), dispose), writing a storage over MMKV, AsyncStorage or another key-value store, durability committed versus unconfirmed, junction.storage.status, flush() and reset(), what a restart restores (waiting, interrupted PROCESS_RESTARTED, quarantined), the timeout.storage bound, and testInboxStorage. Not for keeping app state, which Junction never stores."
+    description: "Use when a Junction intent must survive the app being killed while it waits with @priemskiyyy/junction, such as a notification pressed while signed out: choose which intents persist, write a storage over MMKV, AsyncStorage or another key-value store, tell whether an admission is durable, react when the storage is blocked, restore intents after a restart without replaying effects, and test a storage. Not for keeping app state, which Junction never stores."
     packages:
       - "@priemskiyyy/junction"
     tasks:
@@ -254,7 +254,7 @@ skills:
   - name: write-source
     slug: write-source
     domain: sources
-    description: "Use when connecting an entry point Junction (@priemskiyyy/junction) does not ship a source for, such as a push, attribution, widget or shortcut SDK: the IncomingSource contract (name, native, resource, attach(sink) returning initial and dispose), sink.push with an observation's input, deferred and interaction key, sink.fail, the launch read, the six rules every shipped source follows (cold factory, the app's own SDK, push only positive results, occurrence keys only with evidence, plain input, never change the provider), and testIncomingSource with a fake SDK. Not for the sources the project ships (each has its own skill) or for testing app code with createMockSource (test-intents)."
+    description: "Use when connecting an entry point that Junction ships no source for, such as a push, attribution, widget or shortcut SDK, with @priemskiyyy/junction: wrap the SDK the app already set up, push what it reports as actionable, read the entry point that launched the app, claim an occurrence only when the provider identifies one, and prove the source with the conformance suite. Not for the sources the project ships (each has its own skill) or for testing app code with createMockSource (test-intents)."
     packages:
       - "@priemskiyyy/junction"
     tasks:
@@ -295,7 +295,7 @@ skills:
   - name: test-intents
     slug: test-intents
     domain: testing
-    description: "Use when writing vitest tests for code that consumes Junction (@priemskiyyy/junction) intents: a test Junction over createMockSource and createMockStorage from @priemskiyyy/junction/mock, emitting links and notification presses with control.emit, launch reads held with initial: 'hold', waiting for delivery through the inbox instead of sleeping, held and failing writes and a restart over control.stored(), deadlines and retries through the now option, fake timers, and disposing every Junction. Not for conformance suites of a source or storage of your own (write-source, persist-intents)."
+    description: "Use when writing vitest tests for code that handles intents with @priemskiyyy/junction: simulating a link, a notification press or the link that launched the app with mock sources, waiting for a handler instead of sleeping, testing held or failing storage writes and an app restart, and moving deadlines and retries forward in time. Not for conformance suites of a source or storage of your own (write-source, persist-intents)."
     packages:
       - "@priemskiyyy/junction"
     tasks:
@@ -332,7 +332,7 @@ skills:
   - name: debug-intents
     slug: debug-intents
     domain: tooling
-    description: "Use when a link, notification press or quick action reaches a Junction (@priemskiyyy/junction) app and nothing happens, opens twice or opens the wrong screen, or when adding devtools, logging or crash reporting for Junction: junction.inspect() for routing, the admission answer, junction.inbox entries and waiting reasons (no-consumer, ambiguous-consumer, consumer-not-ready, identity-restoring, authentication, account-mismatch, capacity, storage), source(name).status and storage.status, and junction.diagnostics: its snapshot and the typed events timeline, which never carry a payload, URL or account. Not for fixing the code once the cause is known (declare-intents, consume-intents, bind-accounts)."
+    description: "Use when a link, notification press or quick action does nothing, opens twice or opens the wrong screen in an app built on @priemskiyyy/junction, when finding out why an intent waits or was refused, or when adding devtools, logging or crash reporting for Junction without leaking link payloads. Not for fixing the code once the cause is known (declare-intents, consume-intents, bind-accounts)."
     packages:
       - "@priemskiyyy/junction"
     tasks:
@@ -369,7 +369,7 @@ skills:
   - name: migrate-to-junction
     slug: migrate-to-junction
     domain: adoption
-    description: "Use when moving a React Native or Expo app's existing deep link, deferred link, notification press or quick action handling onto Junction (@priemskiyyy/junction): inventorying Linking.addEventListener, getInitialURL, Branch.subscribe, AppsFlyer onDeepLink, Adjust callbacks and notification response listeners, replacing a stored pending link with intents, choosing per URL whether Junction or React Navigation / Expo Router owns it, filtering the router's linking config or redirectSystemPath with junction.inspect(), removing the old listeners, and the web build. Not for a new app with no existing handling (start with declare-intents and junction-runtime)."
+    description: "Use when moving a React Native or Expo app's existing deep link, deferred link, notification press or quick action handling onto @priemskiyyy/junction: list every listener and stored pending link, replace them with intents, cut over one entry point at a time, decide per URL whether Junction or React Navigation or Expo Router acts, delete the old listeners, and build for the web. Not for a new app with no existing handling (start with declare-intents and junction-runtime)."
     packages:
       - "@priemskiyyy/junction"
     tasks:
@@ -410,7 +410,7 @@ skills:
   - name: react-intents
     slug: react-intents
     domain: framework-bindings
-    description: "Use when React or React Native components consume or observe Junction (@priemskiyyy/junction-react): JunctionProvider and the Register augmentation (junction: typeof junction), useIntent(name, handler, options) in the screen that owns an intent, match and ready from props and state, ready getters for navigation readiness with junction.refresh(), scope, fallback shells, unmount interrupting the running attempt, useInbox with a selector, useSourceStatus, useJunction for dispatch, retry and cancel, Strict Mode and server rendering. Not for creating or starting the Junction (junction-runtime) or the handler's execution API (consume-intents)."
+    description: "Use when React or React Native components handle or show Junction intents with @priemskiyyy/junction-react: publish the app's Junction to the tree, handle an intent with useIntent in the screen that fulfils it, wait until navigation or the screen is ready, keep a fallback for intents that arrive before sign-in, show what waits or failed and offer a retry, and show whether a source works. Not for creating or starting the Junction (junction-runtime) or the handler's execution API (consume-intents)."
     packages:
       - "@priemskiyyy/junction-react"
     tasks:
@@ -452,7 +452,7 @@ skills:
   - name: linking-source
     slug: linking-source
     domain: sources
-    description: "Use when connecting React Native's Linking or the expo-linking module to Junction (@priemskiyyy/junction-react-native): linking({ sdk }), the { url } input that from.<source>.url routes match, the launch URL read through getInitialURL once after the listener exists and what start() reports for it (received, empty, failed), why a second tap or a JavaScript reload becomes a new intent, keeping provider link domains (Branch, AppsFlyer OneLink) and the app's router away from the URLs it routes, leaving it out of web builds, one Linking source per Junction, and junction.source(key).native for openURL and the rest of Linking. Not for declaring intents and URL patterns (declare-intents), starting and observing the Junction (junction-runtime) or links a provider resolves (branch-source, appsflyer-source, appsflyer-v6-source)."
+    description: "Use when connecting React Native's Linking or expo-linking to Junction with @priemskiyyy/junction-react-native: turning Universal Links, App Links and custom-scheme URLs into intents, reading the URL that launched the app, handling a second tap or a reload of the same link, keeping provider link domains and the app's router off the URLs Junction routes, and leaving Linking out of web builds. Not for declaring intents and URL patterns (declare-intents), starting the Junction (junction-runtime) or links a provider resolves (branch-source, appsflyer-source)."
     packages:
       - "@priemskiyyy/junction-react-native"
     tasks:
@@ -488,7 +488,7 @@ skills:
   - name: branch-source
     slug: branch-source
     domain: sources
-    description: "Use when connecting react-native-branch 7 to Junction (@priemskiyyy/junction-branch): branch({ sdk: Branch }), event routes over the { params, uri } input with Branch's own param names, matching on a custom key so routes stay disjoint, why only +clicked_branch_link: true is pushed, the cached launch link that arrives through the subscription marked +rn_cached_initial_event (start() reports none, provenance.initial is false), deferred links on the first session with provenance.deferred null, Branch errors as SOURCE_ERROR on the source's status, calling junction.start() before any other Branch.subscribe() because only the first subscriber gets the launch link, keeping Branch link domains out of Linking routes, JavaScript reloads replaying the launch link, and junction.source(key).native for setIdentity, logout and referring params. Not for declaring intents (declare-intents), starting and observing the Junction (junction-runtime) or plain app links (linking-source)."
+    description: "Use when routing Branch links through Junction with @priemskiyyy/junction-branch and react-native-branch 7: turning a clicked Branch link, the one that launched the app or a deferred one after an install, into an intent routed by the link's data, making Junction the first `Branch.subscribe()` so it gets the launch link, telling launch and first sessions apart, watching Branch errors, and keeping Branch domains away from Linking routes. Not for plain app links (linking-source), declaring intents (declare-intents) or starting the Junction (junction-runtime)."
     packages:
       - "@priemskiyyy/junction-branch"
     tasks:
@@ -524,7 +524,7 @@ skills:
   - name: appsflyer-source
     slug: appsflyer-source
     domain: sources
-    description: "Use when connecting react-native-appsflyer 7 (Unified Deep Linking) to Junction (@priemskiyyy/junction-appsflyer): appsFlyer({ sdk: AppsFlyer }), event routes over the { params } input with AppsFlyer's names (deep_link_value, deep_link_sub1 to deep_link_sub10), why only FOUND results are pushed, provenance.deferred from is_deferred, NOT_FOUND ignored and ERROR as SOURCE_ERROR on the source's status, the launch link arriving through the listener (start() reports none), calling junction.start() before AppsFlyer.init() with the other listeners registered right after init() and start() inside registerSessionReadyListener, AppsFlyer keeping one deep link callback so the app must not register its own, unregisterDeepLinkListener working on Android only, keeping the OneLink domain out of Linking routes, and junction.source(key).native for the rest of the SDK. Not for react-native-appsflyer 6 (appsflyer-v6-source), declaring intents (declare-intents) or starting the Junction (junction-runtime)."
+    description: "Use when routing AppsFlyer OneLinks through Junction with @priemskiyyy/junction-appsflyer and react-native-appsflyer 7: ordering `junction.start()`, `AppsFlyer.init()` and `AppsFlyer.start()` so no link is dropped, routing a OneLink by its deep link values, telling a deferred install apart in a handler, watching AppsFlyer errors, and keeping the OneLink domain away from Linking routes. Not for react-native-appsflyer 6 (appsflyer-v6-source), declaring intents (declare-intents) or starting the Junction (junction-runtime)."
     packages:
       - "@priemskiyyy/junction-appsflyer"
     tasks:
@@ -560,7 +560,7 @@ skills:
   - name: appsflyer-v6-source
     slug: appsflyer-v6-source
     domain: sources
-    description: "Use when connecting react-native-appsflyer 6 (Unified Deep Linking through onDeepLink) to Junction (@priemskiyyy/junction-appsflyer-v6): appsFlyer({ sdk: appsFlyerSdk }) over the module's default export, event routes over the { params } input with AppsFlyer's names (deep_link_value, deep_link_sub1 to deep_link_sub10), why only deepLinkStatus FOUND is pushed, provenance.deferred from isDeferred, NOT_FOUND ignored, ERROR and AFParseJSONException as SOURCE_ERROR on the source's status, the launch link arriving through the listener (start() reports none), calling junction.start() before initSdk() and passing onDeepLinkListener: true, other onDeepLink listeners acting on the same link, keeping the OneLink domain out of Linking routes, moving to react-native-appsflyer 7, and junction.source(key).native for the rest of the SDK. Not for react-native-appsflyer 7 (appsflyer-source), declaring intents (declare-intents) or starting the Junction (junction-runtime)."
+    description: "Use when routing AppsFlyer OneLinks through Junction with @priemskiyyy/junction-appsflyer-v6 and react-native-appsflyer 6: calling `junction.start()` before `initSdk()` with `onDeepLinkListener: true` so no link is dropped, routing a OneLink by its deep link values, telling a deferred install apart in a handler, watching AppsFlyer errors, keeping the OneLink domain away from Linking routes, and moving to version 7. Not for react-native-appsflyer 7 (appsflyer-source), declaring intents (declare-intents) or starting the Junction (junction-runtime)."
     packages:
       - "@priemskiyyy/junction-appsflyer-v6"
     tasks:
@@ -596,7 +596,7 @@ skills:
   - name: adjust-source
     slug: adjust-source
     domain: sources
-    description: "Use when routing the deferred deep link of an Adjust install through Junction with @priemskiyyy/junction-adjust and react-native-adjust 5: adjust({ sdk: config }) over the AdjustConfig the app passes to Adjust.initSdk(), URL routes over input.url, intents that are always deferred: true and never initial, junction.start() before Adjust.initSdk(config), config.disableDeferredDeeplinkOpening(), one source per deep link origin, react-native-adjust keeping only the first deferred deep link callback of the JavaScript runtime, a callback of the app's own that leaves Junction deaf, and dispose() that cannot detach. Not for links that open an installed app (the Linking source), Adjust attribution or event tracking, or declaring intents and starting the Junction (declare-intents, junction-runtime)."
+    description: "Use when routing the deferred deep link of an Adjust install through Junction with @priemskiyyy/junction-adjust and react-native-adjust 5: handing Junction the AdjustConfig before `Adjust.initSdk()`, routing the deep link a new user installed through, telling a deferred install apart in a handler, stopping Adjust from also opening the link, and living with a callback that cannot be removed. Not for links that open an installed app (linking-source), Adjust attribution or event tracking, or declaring intents and starting the Junction (declare-intents, junction-runtime)."
     packages:
       - "@priemskiyyy/junction-adjust"
     tasks:
@@ -637,7 +637,7 @@ skills:
   - name: detour-source
     slug: detour-source
     domain: sources
-    description: "Use when routing Software Mansion Detour links through Junction with @priemskiyyy/junction-detour and @swmansion/react-native-detour 2: detour({ sdk: Detour }) over the Detour facade, URL routes on detour://<route> URLs with Detour's appended fromDeepLink and linkType parameters removed, deferred taken from linkType, the launch read through Detour.getInitialURL() that waits for the mounted DetourProvider's launch processing, raising timeout.initial for a deferred match over the network, junction.start() before DetourProvider mounts, the launch URL's single reader (never React Navigation's linking or your own getInitialURL() too), Detour's link domains kept out of Linking routes, linkProcessingMode 'all' over 'deferred-only', and leaving the source out of web builds. Not for links Detour does not handle (the Linking source) or declaring intents and starting the Junction (declare-intents, junction-runtime)."
+    description: "Use when routing Software Mansion Detour links through Junction with @priemskiyyy/junction-detour and @swmansion/react-native-detour 2: turning each link `DetourProvider` resolves, launch and deferred ones included, into an intent routed by its `detour://` URL, starting Junction before the provider mounts, giving a deferred match launch time, keeping React Navigation and Linking routes off Detour's links, and leaving Detour out of web builds. Not for links Detour does not handle (linking-source), declaring intents (declare-intents) or starting the Junction (junction-runtime)."
     packages:
       - "@priemskiyyy/junction-detour"
     tasks:
@@ -678,7 +678,7 @@ skills:
   - name: expo-notifications-source
     slug: expo-notifications-source
     domain: sources
-    description: "Use when routing notification presses through Junction with @priemskiyyy/junction-expo-notifications and expo-notifications 57: notifications({ sdk: Notifications, interaction?: 'per-notification-action' }), event routes over { notification: { id, category }, action: { id, text }, data } matched on action.id and Notifications.DEFAULT_ACTION_IDENTIFIER, the launch read through getLastNotificationResponse() after the listener exists, a launch press that reaches both the listener and the launch read, the opt-in interaction key JSON.stringify([notificationId, actionId]) kept for the installation and dropped past 160 characters, reused identifiers that turn a press into a duplicate or an interaction-conflict, calling clearLastNotificationResponse() once a press is handled, one owner per press, and web, where the launch read fails. Not for notifications that arrive without a press, scheduling or permissions, or declaring intents and starting the Junction (declare-intents, junction-runtime)."
+    description: "Use when routing notification presses through Junction with @priemskiyyy/junction-expo-notifications and expo-notifications 57: turning a tap on a notification or one of its action buttons, the press that launched the app included, into an intent routed by the action, reading a reply's typed text, handling a launch press that arrives twice, deduplicating presses by notification, and clearing the press Expo keeps. Not for notifications that arrive without a press, scheduling or permissions, declaring intents (declare-intents) or starting the Junction (junction-runtime)."
     packages:
       - "@priemskiyyy/junction-expo-notifications"
     tasks:
@@ -714,7 +714,7 @@ skills:
   - name: expo-quick-actions-source
     slug: expo-quick-actions-source
     domain: sources
-    description: "Use when routing home screen quick actions through Junction with @priemskiyyy/junction-expo-quick-actions and expo-quick-actions 6: quickActions({ sdk: QuickActions }), event routes over { action: { id, params } } matched on action.id, params {} when the item has none, the launch read of QuickActions.initial after the listener exists, a launch action the module never clears, so a JavaScript reload or Updates.reloadAsync() delivers it again, the iOS launch action that can reach the listener as a second intent, no occurrence identity, one owner per action instead of useQuickActionCallback(), useQuickActionRouting() or a listener of your own, setItems() through junction.source(key).native, and web or builds without the native module, where nothing is delivered. Not for creating the items' look and icons, or declaring intents and starting the Junction (declare-intents, junction-runtime)."
+    description: "Use when routing home screen quick actions through Junction with @priemskiyyy/junction-expo-quick-actions and expo-quick-actions 6: routing each action by its item id, reading the action that launched the app, keeping handlers safe when the launch action arrives a second time, giving each action one owner instead of the package's hooks, and publishing items through `native`. Not for designing the items' look and icons, declaring intents (declare-intents) or starting the Junction (junction-runtime)."
     packages:
       - "@priemskiyyy/junction-expo-quick-actions"
     tasks:
