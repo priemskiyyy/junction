@@ -22,7 +22,7 @@ requires:
 
 # Junction in React
 
-This skill builds on `@priemskiyyy/junction#consume-intents`: `useIntent` registers the consumer that skill describes, for as long as the component is mounted.
+This skill builds on `@priemskiyyy/junction#consume-intents`: `useIntent` registers the consumer that skill describes, for as long as the component is mounted. React Native uses this package as it is.
 
 ## Rules
 
@@ -33,8 +33,6 @@ This skill builds on `@priemskiyyy/junction#consume-intents`: `useIntent` regist
 - Keep a `fallback` consumer in a shell that is always mounted (see Keep a fallback in a shell that is always mounted).
 - Render with `useInbox(selector)` and `useSourceStatus(name)`, selecting a count, a boolean or one entry (see Render the inbox and the sources).
 - React to a source's status with a module-scope subscription, never an effect (see Reporting a source failure from `useSourceStatus` in an effect).
-
-React Native uses this package as it is.
 
 ## Setup
 
@@ -82,6 +80,7 @@ Use this when a screen is where an intent's work ends, such as the pane that sho
 ```tsx
 import { useIntent } from "@priemskiyyy/junction-react";
 import { api } from "src/api";
+import { assertNever } from "src/assertNever";
 import { navigation } from "src/navigation";
 
 type WorkspacePaneProps = { workspaceId: string; editing: boolean };
@@ -92,6 +91,10 @@ export const WorkspacePane = ({ workspaceId, editing }: WorkspacePaneProps) => {
     async ({ documentId }, { signal, reject, retry, commit }) => {
       const document = await api.fetchDocument({ documentId, signal });
 
+      if (document.status === "found") {
+        return commit(() => navigation.openDocument(documentId));
+      }
+
       if (document.status === "missing") {
         return reject("document-missing");
       }
@@ -100,7 +103,7 @@ export const WorkspacePane = ({ workspaceId, editing }: WorkspacePaneProps) => {
         return retry({ after: 5_000 });
       }
 
-      return commit(() => navigation.openDocument(documentId));
+      return assertNever(document.status);
     },
     {
       name: "Workspace pane",
@@ -115,7 +118,7 @@ export const WorkspacePane = ({ workspaceId, editing }: WorkspacePaneProps) => {
 
 - The handler, `match` and `ready` are read from the latest commit whenever Junction needs them. Inline functions need no `useCallback`, and a render React abandons or suspends never becomes the live handler.
 - After every commit the hook calls `junction.refresh()`, so a `match` or `ready` that reads props or state is current. When `editing` turns false, the waiting intent runs. When the pane switches workspace, its running attempt is interrupted with `OWNER_UNMATCHED`.
-- The handler may be async. A throw or a rejection fails the intent with `HANDLER_FAILED`.
+- The handler may be async. A throw or a rejection fails the intent with `HANDLER_FAILED`, and so does `assertNever` (junction-runtime's setup) for a status the API sends unannounced, instead of navigating. A status added to the API's types fails the build first.
 - `useIntent` subscribes to no value, so an intent never re-renders the component.
 
 What the component's lifecycle does to the consumer:
@@ -175,8 +178,7 @@ export const AppShell = () => {
 };
 ```
 
-- A `fallback` owns an intent only when no primary consumer matches it, so a mounted `WorkspacePane` that matches still wins.
-- Mounted whether the user is signed in or not, the shell makes an intent wait for it rather than for a screen that may never mount.
+- A `fallback` owns an intent only when no primary consumer matches it, so a mounted `WorkspacePane` that matches still wins. Mounted whether the user is signed in or not, the shell makes an intent wait for it rather than for a screen that may never mount.
 
 ### Render the inbox and the sources
 
