@@ -24,11 +24,11 @@
       ]
     },
     "skill:packages/adapters/appsflyer-v6/skills/appsflyer-v6-source/SKILL.md": {
-      "fingerprint": "7cb54ca52fbb75b36a822aa4afc74d08499f50692e29343e46e6d8fc81cd5ac8",
+      "fingerprint": "f9903a39366f97274b4f7dd3604319b1042395307923524e8ce5ce613d4c5285",
       "snapshot": {
         "docs/sources/appsflyer-v6.md": "44318f97ef47f98a20322bddf5e685854fb23d9fd289d66d23014c2a4bd5c71c",
         "packages/adapters/appsflyer-v6/README.md": "d3dc6a1952274d46fced86c3a14642a16cda3133996a87327765de918640b1ac",
-        "packages/adapters/appsflyer-v6/skills/appsflyer-v6-source/SKILL.md": "1af8e8167b0f7cc5c78de2bdcbdb9fb8675e0f335dd45281e677f07cbb923263",
+        "packages/adapters/appsflyer-v6/skills/appsflyer-v6-source/SKILL.md": "d289020731df8164495d752ae8fd4cc329807ddf08e58660b8a39b3feaab753c",
         "packages/adapters/appsflyer-v6/src/appsFlyer.test.ts": "9e4416e5fb8e05a994fd361c9e38ea1f05199236b831a99ef7e58a5468cd3d80",
         "packages/adapters/appsflyer-v6/src/appsFlyer.ts": "9edcfb513c72603fb046d94650d72d50461c80e99778bd0e90d2adc05e1d4a67",
         "packages/adapters/appsflyer-v6/src/fakeAppsFlyer.fixture.ts": "9739abc8e77bfb05c426826e7d1a4b0b31a16a381d6017cd74b98dd39ed487df",
@@ -38,11 +38,11 @@
         "packages/adapters/appsflyer-v6/src/types/AppsFlyerSourceOptions.ts": "a961fb36222fc3ed2efc99c28b043a8f797609c43221491532ef9fe082bd9473",
         "packages/adapters/appsflyer-v6/src/utils/constants/appsFlyer.ts": "63e04c6f7e1f1cec2372c61bbd105abe37e822068a38b320ab85b887e309a6e3"
       },
-      "head": "caa49aeb16f0334325da6c659ebf051244afe99a",
+      "head": "a0f6ebc11b74770abf8d218b45ccbf61e7c87a82",
       "outcome": "updated",
-      "reason": "Handle every admission and lookup status with assertNever, read statuses before subscribing, and check the appsflyer-v6 examples Intent can resolve",
+      "reason": "Marked the appsflyer-v6 examples Intent resolves against version 7 with snippet: check, so verify-snippets compiles them against version 6",
       "evidence": [
-        "Changed: packages/adapters/appsflyer-v6/skills/appsflyer-v6-source/SKILL.md at caa49aeb16f0334325da6c659ebf051244afe99a"
+        "node scripts/verify-snippets.mjs compiles all 221 skill fences, the six marked ones included"
       ]
     },
     "skill:packages/adapters/appsflyer/skills/appsflyer-source/SKILL.md": {
@@ -381,7 +381,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "b2925e699c015e86f4799be2cdb202779acc41bb2789785f6860950b4a939e3f",
+      "fingerprint": "0ae879ed731e00163a12ea4d6a815265584eddf6cbc20cf005244b72ff470752",
       "snapshot": {
         "_artifacts/domain_map.yaml": "061086daed9f23dd40ea5585fe4b10c67c17587f0be1ab2a035895b24f7241e4",
         "_artifacts/skill_spec.md": "45da4266bf02f9ce36f74f9fae295cdefba1cdd675685e2c46ca8ef324c44867",
@@ -424,7 +424,7 @@
         "packages/adapters/adjust/src/types/AdjustDeferredDeeplinkLike.ts": "973fd43d977bb48a25405998fc445cfad10e946174be77c5adf685cb1359bd46",
         "packages/adapters/adjust/src/types/AdjustInput.ts": "0553d8df8eedc8d027677bb6c3131f101f66d9eadacb605570cee2fc7ba3b1a8",
         "packages/adapters/appsflyer-v6/README.md": "d3dc6a1952274d46fced86c3a14642a16cda3133996a87327765de918640b1ac",
-        "packages/adapters/appsflyer-v6/skills/appsflyer-v6-source/SKILL.md": "1af8e8167b0f7cc5c78de2bdcbdb9fb8675e0f335dd45281e677f07cbb923263",
+        "packages/adapters/appsflyer-v6/skills/appsflyer-v6-source/SKILL.md": "d289020731df8164495d752ae8fd4cc329807ddf08e58660b8a39b3feaab753c",
         "packages/adapters/appsflyer-v6/src/appsFlyer.test.ts": "9e4416e5fb8e05a994fd361c9e38ea1f05199236b831a99ef7e58a5468cd3d80",
         "packages/adapters/appsflyer-v6/src/appsFlyer.ts": "9edcfb513c72603fb046d94650d72d50461c80e99778bd0e90d2adc05e1d4a67",
         "packages/adapters/appsflyer-v6/src/fakeAppsFlyer.fixture.ts": "9739abc8e77bfb05c426826e7d1a4b0b31a16a381d6017cd74b98dd39ed487df",
@@ -561,11 +561,11 @@
         "packages/react/src/hooks/useSourceStatus.ts": "1c7892de8771df6a83f14b302a667a69cdc0ebe722a8d17a769a0883a6c65ec1",
         "packages/react/src/types/Register.ts": "e4de0a23a71cfbe262bba0e2311e0bbb28d52d8e5913969a5b6a4cddf1824d15"
       },
-      "head": "caa49aeb16f0334325da6c659ebf051244afe99a",
+      "head": "a0f6ebc11b74770abf8d218b45ccbf61e7c87a82",
       "outcome": "updated",
-      "reason": "Handle every admission and lookup status with assertNever, read statuses before subscribing, and check the appsflyer-v6 examples Intent can resolve",
+      "reason": "Marked the appsflyer-v6 examples Intent resolves against version 7 with snippet: check, so verify-snippets compiles them against version 6",
       "evidence": [
-        "Changed: packages/adapters/appsflyer-v6/skills/appsflyer-v6-source/SKILL.md, packages/adapters/appsflyer/skills/appsflyer-source/SKILL.md, packages/adapters/branch/skills/branch-source/SKILL.md, packages/adapters/react-native/skills/linking-source/SKILL.md, packages/core/skills/bind-accounts/SKILL.md, packages/core/skills/consume-intents/SKILL.md, packages/core/skills/junction-runtime/SKILL.md, packages/core/skills/persist-intents/SKILL.md, packages/core/skills/write-source/SKILL.md, packages/react/skills/react-intents/SKILL.md at caa49aeb16f0334325da6c659ebf051244afe99a"
+        "node scripts/verify-snippets.mjs compiles all 221 skill fences, the six marked ones included"
       ]
     },
     "source:CONTRIBUTING.md": {
@@ -578,6 +578,138 @@
       "reason": "Contributor guide and check script only; no skill teaches them",
       "evidence": [
         "Changed: CONTRIBUTING.md at 9cf79442e89849883d45f3c33df8518c1562fe18"
+      ]
+    },
+    "source:.github/workflows/docs.test.yml": {
+      "fingerprint": "086b71c8b40197c82662d4791fda5e4c10de108c106179e234a0679b47f93e31",
+      "snapshot": {
+        ".github/workflows/docs.test.yml": "fb1cc49e19f9b0fec12dc77fd5394d3ca2beb6b191823689cef79d411fed79f2"
+      },
+      "head": "a0f6ebc11b74770abf8d218b45ccbf61e7c87a82",
+      "outcome": "no-change",
+      "reason": "Snippet verifier tooling and its CI trigger; no skill guidance depends on them",
+      "evidence": ["intent maintainer validate passes; verify-snippets passes"]
+    },
+    "source:scripts/snippets.app/api.d.ts": {
+      "fingerprint": "3ffc8338ba3c81ee6b8acf0dd163f9ccedc548eb4f2d5e088b8ed9c2d3495725",
+      "snapshot": {
+        "scripts/snippets.app/api.d.ts": "630aee108a3e6157bee401e362f67cd5270717ce03513ef51f968baeaad8f03c"
+      },
+      "head": "a0f6ebc11b74770abf8d218b45ccbf61e7c87a82",
+      "outcome": "no-change",
+      "reason": "Snippet verifier tooling and its CI trigger; no skill guidance depends on them",
+      "evidence": ["intent maintainer validate passes; verify-snippets passes"]
+    },
+    "source:scripts/snippets.app/assertNever.d.ts": {
+      "fingerprint": "6035558ba4182dc0154debdec10f4c3aac14441a255b8a14b66fc73bf7b9c659",
+      "snapshot": {
+        "scripts/snippets.app/assertNever.d.ts": "a301b90fff44d478b385593cce06e287e00cb4a53d10b0a433534fb49315af21"
+      },
+      "head": "a0f6ebc11b74770abf8d218b45ccbf61e7c87a82",
+      "outcome": "no-change",
+      "reason": "Snippet verifier tooling and its CI trigger; no skill guidance depends on them",
+      "evidence": ["intent maintainer validate passes; verify-snippets passes"]
+    },
+    "source:scripts/snippets.app/auth.d.ts": {
+      "fingerprint": "85e09f955b221b20149830fac5aaafd6aaa2003eface6a70b1d08c7176fc3c48",
+      "snapshot": {
+        "scripts/snippets.app/auth.d.ts": "84d34b5a91ad7ac48e73de07ce523804e7d1a3b3621108b5ee08be0a567b4d99"
+      },
+      "head": "a0f6ebc11b74770abf8d218b45ccbf61e7c87a82",
+      "outcome": "no-change",
+      "reason": "Snippet verifier tooling and its CI trigger; no skill guidance depends on them",
+      "evidence": ["intent maintainer validate passes; verify-snippets passes"]
+    },
+    "source:scripts/snippets.app/badge.d.ts": {
+      "fingerprint": "6b616464fdd1dfc24057562c2440c93874dcbe8522b011f25f45999ad1553b9d",
+      "snapshot": {
+        "scripts/snippets.app/badge.d.ts": "c6b83231846148cc0dda164391fe046ea2b2bca669a10f0eb20f64c1c4faf85e"
+      },
+      "head": "a0f6ebc11b74770abf8d218b45ccbf61e7c87a82",
+      "outcome": "no-change",
+      "reason": "Snippet verifier tooling and its CI trigger; no skill guidance depends on them",
+      "evidence": ["intent maintainer validate passes; verify-snippets passes"]
+    },
+    "source:scripts/snippets.app/dialogs.d.ts": {
+      "fingerprint": "a737b80cf92430ef750f97dcf2be362af6849683840d092ad6d384dbc614107c",
+      "snapshot": {
+        "scripts/snippets.app/dialogs.d.ts": "6a864523a86092df939d7b89ceca9144314dd9b66c641f6191579cd4ce7eabf9"
+      },
+      "head": "a0f6ebc11b74770abf8d218b45ccbf61e7c87a82",
+      "outcome": "no-change",
+      "reason": "Snippet verifier tooling and its CI trigger; no skill guidance depends on them",
+      "evidence": ["intent maintainer validate passes; verify-snippets passes"]
+    },
+    "source:scripts/snippets.app/identity.d.ts": {
+      "fingerprint": "718ff9f8eacbadb7f8a1b1be868b9c018dc19546c03c015a6e9b2c4396dcd82a",
+      "snapshot": {
+        "scripts/snippets.app/identity.d.ts": "085b2a31bfd73b93f07863502b751b22eb4933776695a619da238db0500df3e3"
+      },
+      "head": "a0f6ebc11b74770abf8d218b45ccbf61e7c87a82",
+      "outcome": "no-change",
+      "reason": "Snippet verifier tooling and its CI trigger; no skill guidance depends on them",
+      "evidence": ["intent maintainer validate passes; verify-snippets passes"]
+    },
+    "source:scripts/snippets.app/junction.d.ts": {
+      "fingerprint": "c5cf9c42d7e43abaf40760dbe2a4cdc075742d4820ef047c0e7f2edebfda9543",
+      "snapshot": {
+        "scripts/snippets.app/junction.d.ts": "4fa79f361b974866d2cb14976bad55abddee67ff91f06816b106887be268c6d7"
+      },
+      "head": "a0f6ebc11b74770abf8d218b45ccbf61e7c87a82",
+      "outcome": "no-change",
+      "reason": "Snippet verifier tooling and its CI trigger; no skill guidance depends on them",
+      "evidence": ["intent maintainer validate passes; verify-snippets passes"]
+    },
+    "source:scripts/snippets.app/keyValue.d.ts": {
+      "fingerprint": "fe5a85fbfeb60ff1d8a92a5e5ca05a3608ee560db85906ae720fcc5acbd232a9",
+      "snapshot": {
+        "scripts/snippets.app/keyValue.d.ts": "43672a33f952f8cc7fabef7b75dddfc19c87b38c3872d683ce2c8172baed726b"
+      },
+      "head": "a0f6ebc11b74770abf8d218b45ccbf61e7c87a82",
+      "outcome": "no-change",
+      "reason": "Snippet verifier tooling and its CI trigger; no skill guidance depends on them",
+      "evidence": ["intent maintainer validate passes; verify-snippets passes"]
+    },
+    "source:scripts/snippets.app/navigation.d.ts": {
+      "fingerprint": "10e9e665ef9b10b8ea6a256e59513710e5aa1c7553b9fd319203398afb7522e2",
+      "snapshot": {
+        "scripts/snippets.app/navigation.d.ts": "84eb9735fde6dbe8b7d861050895aa73d1d71d4c91b82ee39f773a705755c81d"
+      },
+      "head": "a0f6ebc11b74770abf8d218b45ccbf61e7c87a82",
+      "outcome": "no-change",
+      "reason": "Snippet verifier tooling and its CI trigger; no skill guidance depends on them",
+      "evidence": ["intent maintainer validate passes; verify-snippets passes"]
+    },
+    "source:scripts/snippets.app/testJunction.d.ts": {
+      "fingerprint": "0ab9ee0e0d2a48ba10ba55695add7b5d6dde997ae122d478005e61ebb1eb455a",
+      "snapshot": {
+        "scripts/snippets.app/testJunction.d.ts": "d4721b9de5554e7e73cb626fffbed9c8bee309b23df8dcbfa2e4579f673999f9"
+      },
+      "head": "a0f6ebc11b74770abf8d218b45ccbf61e7c87a82",
+      "outcome": "no-change",
+      "reason": "Snippet verifier tooling and its CI trigger; no skill guidance depends on them",
+      "evidence": ["intent maintainer validate passes; verify-snippets passes"]
+    },
+    "source:scripts/snippets.app/workspace.d.ts": {
+      "fingerprint": "daba4e0e01c188707156390378cfeca60722d94508bf45df298068c42876ffc5",
+      "snapshot": {
+        "scripts/snippets.app/workspace.d.ts": "68ead3797173c9c6492b4736c8abf46574d44a844d5b3b4c6d3615289d1417d3"
+      },
+      "head": "a0f6ebc11b74770abf8d218b45ccbf61e7c87a82",
+      "outcome": "no-change",
+      "reason": "Snippet verifier tooling and its CI trigger; no skill guidance depends on them",
+      "evidence": ["intent maintainer validate passes; verify-snippets passes"]
+    },
+    "source:scripts/verify-snippets.mjs": {
+      "fingerprint": "216995124483a50a04d6a27f476150e98c22194722f0e59992cc6a0e9754d456",
+      "snapshot": {
+        "scripts/verify-snippets.mjs": "af24610bf1a5bf90d2078f8910092786f48d2d1ec57d4db05b1d66ec0c60d5c9"
+      },
+      "head": "0ed54beb4175a306cd989e7ba059749c2853158f",
+      "outcome": "no-change",
+      "reason": "Snippet verifier tooling; no skill guidance depends on it",
+      "evidence": [
+        "Changed: scripts/verify-snippets.mjs at 0ed54beb4175a306cd989e7ba059749c2853158f"
       ]
     }
   }
