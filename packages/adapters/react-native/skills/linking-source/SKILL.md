@@ -123,6 +123,7 @@ if (links?.initial === "failed") {
 | resolves a URL                 | `received`        | Routed like any link; its intent has `provenance.initial: true` |
 | resolves `null` or `undefined` | `empty`           | Nothing is admitted                                             |
 | rejects                        | `failed`          | The error is on the source's status; the listener stays         |
+| outlives `timeout.initial`     | `timed-out`       | The URL is still admitted as the launch when it resolves        |
 
 - A link that brings a backgrounded app forward is a live `url` event, with `provenance.initial: false`.
 - Linking never sees a deferred link, one opened before the app was installed, so `provenance.deferred` is always `null`. Use a provider source for deferred links.
