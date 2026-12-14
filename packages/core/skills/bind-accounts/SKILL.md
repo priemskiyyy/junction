@@ -32,7 +32,7 @@ Some intents are about one account: open a document in Ada's workspace, show Gra
 import type { JunctionIdentity, ObservableValue } from "@priemskiyyy/junction";
 import { authStore } from "src/auth";
 
-export const identity: ObservableValue<JunctionIdentity> = {
+export const identity = {
   get: () => {
     const auth = authStore.get();
 
@@ -47,7 +47,7 @@ export const identity: ObservableValue<JunctionIdentity> = {
     return { status: "authenticated", account: { id: auth.user.id } };
   },
   subscribe: authStore.subscribe,
-};
+} satisfies ObservableValue<JunctionIdentity>;
 ```
 
 ```ts

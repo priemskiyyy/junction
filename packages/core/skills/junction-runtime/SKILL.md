@@ -197,16 +197,17 @@ setInterval(() => {
 Correct:
 
 ```ts
+import { badge } from "src/badge";
 import { junction } from "src/junction";
 
-let waiting = junction.inbox.get().length;
+const showWaiting = () => badge.setCount(junction.inbox.get().length);
 
-const stop = junction.inbox.subscribe(() => {
-  waiting = junction.inbox.get().length;
-});
+showWaiting();
+
+export const stopShowingWaiting = junction.inbox.subscribe(showWaiting);
 ```
 
-A copy taken at load is stale after the first admission, and a poll misses changes between ticks and runs forever. The subscription runs once per change and ends with `stop()`. Source: src/types/ObservableValue.ts.
+A copy taken at load is stale after the first admission, and a poll misses changes between ticks and runs forever. Act inside the listener, or read `get()` at the moment you decide: the subscription runs once per change and ends with `stopShowingWaiting()`. Source: src/types/ObservableValue.ts.
 
 ### HIGH: Expecting the listener to receive the value
 
