@@ -65,7 +65,9 @@ declare module "@priemskiyyy/junction-react" {
 
 junction.start();
 
-export const Root = ({ children }: { children: ReactNode }) => (
+type RootProps = { children: ReactNode };
+
+export const Root = ({ children }: RootProps) => (
   <JunctionProvider junction={junction}>{children}</JunctionProvider>
 );
 ```
@@ -81,13 +83,9 @@ import { useIntent } from "@priemskiyyy/junction-react";
 import { api } from "src/api";
 import { navigation } from "src/navigation";
 
-export const WorkspacePane = ({
-  workspaceId,
-  editing,
-}: {
-  workspaceId: string;
-  editing: boolean;
-}) => {
+type WorkspacePaneProps = { workspaceId: string; editing: boolean };
+
+export const WorkspacePane = ({ workspaceId, editing }: WorkspacePaneProps) => {
   useIntent(
     "openDocument",
     async ({ documentId }, { signal, reject, retry, commit }) => {
@@ -119,6 +117,7 @@ export const WorkspacePane = ({
 - `scope`, `fallback`, `timeout` and `name` identify the consumer: changing one registers it anew, which interrupts the running attempt, as a new `key` would.
 - Unmounting disposes the consumer, interrupts its running attempt and aborts its signal; `commit` then refuses, so a handler that resolves after its screen is gone cannot navigate.
 - Nothing registers during render or on the server, and delivery waits for Junction's next turn, so Strict Mode handles an intent once.
+- The handler is how the component reacts to an intent. An intent admitted before the component mounted waits in the inbox and reaches the handler once the consumer registers. The handler may be async; a throw or a rejection fails the intent with `HANDLER_FAILED`. `useIntent` subscribes to no value, so an intent never re-renders the component.
 
 ### Read outside state through a getter and refresh
 
@@ -177,15 +176,14 @@ import {
 } from "@priemskiyyy/junction-react";
 import { Pressable, Text } from "react-native";
 
-export const RecoveryBanner = () => {
+export const RetryBanner = () => {
   const junction = useJunction();
   const interrupted = useInbox((inbox) =>
     inbox.find(({ state }) => state === "interrupted"),
   );
-  const links = useSourceStatus("links");
 
   if (interrupted === undefined) {
-    return links.state === "failed" ? <Text>Links are unavailable</Text> : null;
+    return null;
   }
 
   return (
@@ -193,6 +191,16 @@ export const RecoveryBanner = () => {
       <Text>Retry {interrupted.name}</Text>
     </Pressable>
   );
+};
+
+export const LinksNotice = () => {
+  const links = useSourceStatus("links");
+
+  if (links.state !== "failed") {
+    return null;
+  }
+
+  return <Text>Links are unavailable</Text>;
 };
 ```
 
@@ -213,7 +221,9 @@ import { JunctionProvider } from "@priemskiyyy/junction-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { intents, session } from "src/junction";
 
-export const Root = ({ children }: { children: ReactNode }) => {
+type RootProps = { children: ReactNode };
+
+export const Root = ({ children }: RootProps) => {
   const [junction] = useState(
     () => new Junction({ intents, identity: session }),
   );
@@ -235,12 +245,99 @@ import { JunctionProvider } from "@priemskiyyy/junction-react";
 import type { ReactNode } from "react";
 import { junction } from "src/junction";
 
-export const Root = ({ children }: { children: ReactNode }) => (
+type RootProps = { children: ReactNode };
+
+export const Root = ({ children }: RootProps) => (
   <JunctionProvider junction={junction}>{children}</JunctionProvider>
 );
 ```
 
 The effect runs after the first render, too late for providers that hand the launch link to early listeners, and Strict Mode's mount, unmount and mount disposes the Junction, which never starts again. Create and start it at module scope, and publish it. Source: README.md#set-up.
+
+### HIGH: Handling an intent from `useInbox` in an effect
+
+Wrong:
+
+```tsx
+import { useInbox } from "@priemskiyyy/junction-react";
+import { useEffect } from "react";
+import { navigation } from "src/navigation";
+
+export const DocumentLinks = () => {
+  const entry = useInbox((inbox) =>
+    inbox.find(({ name }) => name === "openDocument"),
+  );
+
+  useEffect(() => {
+    if (entry?.name === "openDocument") {
+      navigation.openDocument(entry.payload.documentId);
+    }
+  }, [entry]);
+
+  return null;
+};
+```
+
+Correct:
+
+```tsx
+import { useIntent } from "@priemskiyyy/junction-react";
+import { navigation } from "src/navigation";
+
+export const DocumentLinks = () => {
+  useIntent("openDocument", ({ documentId }, { commit }) =>
+    commit(() => navigation.openDocument(documentId)),
+  );
+
+  return null;
+};
+```
+
+`useInbox` only observes, so the entry stays `pending` as `no-consumer` until it expires, the effect navigates again whenever the entry changes and once per mounted copy, and nothing guards the navigation with `commit`. `useIntent` claims the intent, runs the handler once per attempt and acknowledges it. Source: src/hooks/useInbox.ts.
+
+### HIGH: Reporting a source failure from `useSourceStatus` in an effect
+
+Wrong:
+
+```tsx
+import { useSourceStatus } from "@priemskiyyy/junction-react";
+import { useEffect } from "react";
+
+export const LinksReporter = () => {
+  const links = useSourceStatus("links");
+
+  useEffect(() => {
+    if (links.state === "failed") {
+      console.error("Links are unavailable", links.error);
+    }
+  }, [links]);
+
+  return null;
+};
+```
+
+Correct:
+
+```ts
+// src/reporting.ts, imported by the bootstrap module
+import { junction } from "src/junction";
+
+const links = junction.source("links");
+
+const reportLinksFailure = () => {
+  const status = links.status.get();
+
+  if (status.state === "failed") {
+    console.error("Links are unavailable", status.error);
+  }
+};
+
+reportLinksFailure();
+
+export const stopReportingLinks = links.status.subscribe(reportLinksFailure);
+```
+
+The effect acts a commit late, once per mounted component, and never while no such component is mounted. A module-scope subscription reports each change once for the life of the app. `subscribe` never calls its listener at once, so the module reads `get()` first. Source: src/types/ObservableValue.ts.
 
 ### HIGH: Capturing navigation readiness as a value
 
