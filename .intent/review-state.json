@@ -771,6 +771,18 @@
       "evidence": [
         "Changed: scripts/verify-release.mjs at 72d9bb338c2192354a40b69b2342502082e385e1"
       ]
+    },
+    "source:pnpm-workspace.yaml": {
+      "fingerprint": "bd3166af67dc9acd23c7314d72f4f2afd2e8121fe9356a4447ac9db5bca4d4a8",
+      "snapshot": {
+        "pnpm-workspace.yaml": "d839d8c16e410ff51c474d7149f28e71024b2fdf80756beeffc256501d7b94c7"
+      },
+      "head": "8ff399dcb21badc8bb9430a734a793eebd085fc1",
+      "outcome": "no-change",
+      "reason": "Only versions of dependencies changed, and no skill names one of them.",
+      "evidence": [
+        "Changed: pnpm-workspace.yaml at 8ff399dcb21badc8bb9430a734a793eebd085fc1"
+      ]
     }
   }
 }
