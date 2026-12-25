@@ -8,3 +8,10 @@ allowBuilds:
   # The provider SDKs are here for their types and tests only. None of their
   # install scripts, binaries or generated code is ever run.
   esbuild: true
+
+# Known holes in what the examples and the tools bring along.
+overrides:
+  cross-spawn@7: ^7.1.1
+  shell-quote@1: ^1.11.0
+  vite@8: ^8.3.7
+  vitepress>vite: 6.4.6
