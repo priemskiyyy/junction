@@ -57,6 +57,265 @@ export const mutants = [
       "an occurrence reused for another payload taken as its duplicate",
   },
   {
+    file: "packages/core/src/utils/internal/inbox/Inbox.ts",
+    find: '      this.#invalidate(running.attempt, {\n        kind: "INTERRUPTED",\n        code: "IDENTITY_CHANGED",\n      });',
+    replace: "",
+    describes: "a handler that keeps running for a person who signed out",
+  },
+  {
+    file: "packages/core/src/utils/internal/inbox/Inbox.ts",
+    find: "    record.binding = unleased;\n",
+    replace: "",
+    describes: "an undone lease that keeps the account it never ran for",
+  },
+  {
+    file: "packages/core/src/utils/internal/inbox/Inbox.ts",
+    find: "    record.attempts -= 1;\n",
+    replace: "",
+    describes: "an undone lease that used up an attempt",
+  },
+  {
+    file: "packages/core/src/utils/internal/inbox/Inbox.ts",
+    find: '    if (ended?.kind === "CANCELLED") {',
+    replace: "    if (false) {",
+    describes: "a cancel during the lease write forgotten, so the intent runs",
+  },
+  {
+    file: "packages/core/src/utils/internal/inbox/Inbox.ts",
+    find: '      result === "committed" &&\n',
+    replace: "",
+    describes: "a persistent handler that runs although its lease write failed",
+  },
+  {
+    file: "packages/core/src/utils/internal/inbox/Inbox.ts",
+    find: '    if (record.current.state === "LEASED") {\n      this.#invalidate(record.current.attempt, { kind: "CANCELLED" });',
+    replace: '    if (record.current.state === "LEASED") {',
+    describes: "a cancel of a running intent that only says requested",
+  },
+  {
+    file: "packages/core/src/utils/internal/inbox/Inbox.ts",
+    find: "    this.#entries.delete(record.id);\n\n    if (record.interaction !== null) {",
+    replace: "    this.#entries.delete(record.id);\n\n    if (false) {",
+    describes: "an ended occurrence that never becomes a tombstone",
+  },
+  {
+    file: "packages/core/src/utils/internal/inbox/Inbox.ts",
+    find: "    this.#write(record.definition.persistent);\n    this.#diagnostics.changed();\n    this.#record(record, detail);",
+    replace:
+      "    this.#diagnostics.changed();\n    this.#record(record, detail);",
+    describes:
+      "an ending that is never written, so a restart brings the intent back",
+  },
+  {
+    file: "packages/core/src/utils/internal/inbox/Inbox.ts",
+    find: "    if (isWaitingState(previous) && isWaitingState(next)) {\n      return null;\n    }\n\n    return this.#write(record.definition.persistent);",
+    replace:
+      "    if (isWaitingState(previous) && isWaitingState(next)) {\n      return null;\n    }\n\n    return null;",
+    describes: "a lease and a failure that are never written",
+  },
+  {
+    file: "packages/core/src/utils/internal/inbox/Inbox.ts",
+    find: '        (current.state === "RETRY_SCHEDULED" && current.at <= now);',
+    replace: '        current.state === "RETRY_SCHEDULED";',
+    describes: "a retry that does not wait",
+  },
+  {
+    file: "packages/core/src/utils/internal/inbox/Inbox.ts",
+    find: '      if (record.current.state === "RETRY_SCHEDULED") {\n        next = Math.min(next, record.current.at);\n      }',
+    replace: "",
+    describes: "a retry that nothing wakes up",
+  },
+  {
+    file: "packages/core/src/utils/internal/inbox/Inbox.ts",
+    find: "      if (record.expiresAt > now) {\n        next = Math.min(next, record.expiresAt);\n      }",
+    replace: "",
+    describes: "a deadline that nothing wakes up",
+  },
+  {
+    file: "packages/core/src/utils/internal/inbox/Inbox.ts",
+    find: '    registration.disposed = true;\n\n    if (this.#state === "DISPOSED") {',
+    replace: '    if (this.#state === "DISPOSED") {',
+    describes: "a consumer that is gone and still owns what it runs",
+  },
+  {
+    file: "packages/core/src/utils/internal/inbox/Inbox.ts",
+    find: '    if (this.#now() >= record.expiresAt) {\n      this.#invalidate(attempt, { kind: "EXPIRED" });',
+    replace:
+      '    if (this.#now() > record.expiresAt) {\n      this.#invalidate(attempt, { kind: "EXPIRED" });',
+    describes: "an effect committed at the very moment of the deadline",
+  },
+  {
+    file: "packages/core/src/utils/internal/inbox/Inbox.ts",
+    find: "    if (at >= record.expiresAt) {\n      this.#end(record, {",
+    replace: "    if (false) {\n      this.#end(record, {",
+    describes: "a retry scheduled for after the deadline",
+  },
+  {
+    file: "packages/core/src/utils/internal/inbox/Inbox.ts",
+    find: '    if (record.attempts >= record.definition.attempts) {\n      return Object.freeze({ status: "refused", reason: "attempts-exhausted" });',
+    replace:
+      '    if (false) {\n      return Object.freeze({ status: "refused", reason: "attempts-exhausted" });',
+    describes: "a recovery past the last attempt",
+  },
+  {
+    file: "packages/core/src/utils/internal/inbox/getBinding.ts",
+    find: '    target ??\n    (identity.status === "authenticated" ? identity.account.id : null);',
+    replace:
+      '    (identity.status === "authenticated" ? identity.account.id : null) ??\n    target;',
+    describes: "a link for one person bound to whoever is signed in",
+  },
+  {
+    file: "packages/core/src/utils/internal/identity/isSameIdentity.ts",
+    find: "  return left.account.id === right.account.id;",
+    replace: "  return true;",
+    describes: "a switch from one person to the next that nobody notices",
+  },
+  {
+    file: "packages/core/src/utils/internal/sources/SourceLifetime.ts",
+    find: "      admission.resolve(\n        this.#contain(observation, { timestamp, initial: false }),\n      );\n    }\n\n    // A listener that heard",
+    replace:
+      "      admission.resolve(\n        SILENCED,\n      );\n    }\n\n    // A listener that heard",
+    describes: "a link pushed while its source attaches, lost",
+  },
+  {
+    file: "packages/core/src/utils/internal/identity/IdentityBinding.ts",
+    find: "    this.#current = next;\n    this.#revision += 1;",
+    replace: "    this.#revision += 1;",
+    describes: "an identity that is read once and never again",
+  },
+  {
+    file: "packages/core/src/utils/internal/inbox/Inbox.ts",
+    find: "      running.identity !== this.#identity.revision()",
+    replace: "      false",
+    describes: "a commit for the person before, from a listener of the change",
+  },
+  {
+    file: "packages/core/src/utils/internal/identity/getOwnIdentity.ts",
+    find: '  if (typeof id !== "string") {',
+    replace: "  if (false) {",
+    describes: "an account whose id is no string taken for a person",
+  },
+  {
+    file: "packages/core/src/utils/Junction.ts",
+    find: '    if (this.#state !== "STARTED") {\n      return "none";\n    }\n\n    this.#createWriter',
+    replace: "    this.#createWriter",
+    describes: "a writer made for a storage that is disposed already",
+  },
+  {
+    file: "packages/core/src/utils/Junction.ts",
+    find: '    if (this.#state === "DISPOSED") {\n      const rejection',
+    replace: "    if (false) {\n      const rejection",
+    describes: "a link accepted while the Junction is being disposed, and lost",
+  },
+  {
+    file: "packages/core/src/utils/internal/sources/SourceLifetime.ts",
+    find: "this.#readInitial(() => initial.call(attachment));",
+    replace: "this.#readInitial(initial);",
+    describes: "a launch read called without its object",
+  },
+  {
+    file: "packages/core/src/utils/internal/identity/getOwnIdentity.ts",
+    find: '  return Object.freeze({\n    status: "authenticated",\n    account: Object.freeze({ id }),\n  });',
+    replace: "  return identity;",
+    describes: "an identity compared with itself after it changed in place",
+  },
+  {
+    file: "packages/core/src/utils/internal/identity/getOwnIdentity.ts",
+    find: '  if (identity.status !== "authenticated") {\n    return RESTORING_IDENTITY;\n  }',
+    replace:
+      '  if (identity.status !== "authenticated") {\n    return identity;\n  }',
+    describes: "a word that Junction does not know taken for somebody",
+  },
+  {
+    file: "packages/core/src/utils/internal/execution/Attempt.ts",
+    find: "    if (this.#invalidation !== null) {\n      this.#latch = null;",
+    replace: "    if (false) {\n      this.#latch = null;",
+    describes: "an effect that runs for somebody who left while it was told",
+  },
+  {
+    file: "packages/core/src/utils/internal/execution/Attempt.ts",
+    find: "    if (this.#latch !== null) {",
+    replace: "    if (false) {",
+    describes: "a second effect in one attempt",
+  },
+  {
+    file: "packages/core/src/utils/internal/execution/Attempt.ts",
+    find: '    this.#latch = "UNCERTAIN";\n',
+    replace: "",
+    describes: "an effect that threw taken as one that never began",
+  },
+  {
+    file: "packages/core/src/utils/internal/execution/getSettlement.ts",
+    find: '  if (latch === "HANDLED") {\n    return getLatchedSettlement(outcome);\n  }\n\n  if (invalidation?.kind === "EXPIRED") {\n    return { kind: "EXPIRED" };\n  }',
+    replace:
+      '  if (invalidation?.kind === "EXPIRED") {\n    return { kind: "EXPIRED" };\n  }\n\n  if (latch === "HANDLED") {\n    return getLatchedSettlement(outcome);\n  }',
+    describes: "an effect that happened told as expired",
+  },
+  {
+    file: "packages/core/src/utils/internal/storage/StorageWriter.ts",
+    find: "    this.#failed = null;\n    this.#written = Math.max(this.#written, write.upTo);",
+    replace: "    this.#failed = null;\n    this.#written = this.#changes;",
+    describes: "a change made during a write told as stored with it",
+  },
+  {
+    file: "packages/core/src/utils/internal/storage/StorageWriter.ts",
+    find: "    if (this.#inflight || this.#disposed || this.#written >= this.#changes) {",
+    replace: "    if (this.#disposed || this.#written >= this.#changes) {",
+    describes: "two writes on their way at once",
+  },
+  {
+    file: "packages/core/src/utils/internal/storage/StorageWriter.ts",
+    find: "    if (!this.#inflight) {\n      this.#onRelease();\n    }",
+    replace: "    this.#onRelease();",
+    describes: "a storage disposed under a write that is on its way",
+  },
+  {
+    file: "packages/core/src/utils/internal/storage/getRestoredInbox.ts",
+    find: '  if (definition.version !== stored.version) {\n    return "unsupported-version";\n  }',
+    replace: "",
+    describes: "a payload of an older version handed to a new handler",
+  },
+  {
+    file: "packages/core/src/utils/internal/inbox/InteractionLedger.ts",
+    find: "        now - settledAt < LEDGER_RETENTION",
+    replace: "        now - settledAt < 0",
+    describes: "an occurrence forgotten as soon as it ended",
+  },
+  {
+    file: "packages/core/src/utils/internal/consumers/selectOwner.ts",
+    find: '      return {\n        kind: "WAITING",\n        reason: "selection-error",\n        consumers: [registration],\n      };',
+    replace: "      continue;",
+    describes: "a consumer whose match throws passed over for the next one",
+  },
+  {
+    file: "packages/core/src/utils/internal/sources/SourceLifetime.ts",
+    find: "        const late = settled;\n\n        settled = true;\n\n        if (observation === null) {",
+    replace:
+      "        const late = settled;\n\n        if (late) {\n          return;\n        }\n\n        settled = true;\n\n        if (observation === null) {",
+    describes: "a launch link that comes after its timeout, lost",
+  },
+  {
+    file: "packages/core/src/utils/Junction.ts",
+    find: '    // So may one that heard the storage\'s status, and a disposed inbox never starts.\n    if (this.#state !== "STARTED") {',
+    replace:
+      "    // So may one that heard the storage's status, and a disposed inbox never starts.\n    if (false) {",
+    describes:
+      "a Junction that comes back to life when it was disposed while its storage restored",
+  },
+  {
+    file: "packages/core/src/utils/Junction.ts",
+    find: "    for (const { candidate, admission } of staged) {\n      admission.resolve(this.#admitCandidate(candidate));\n    }",
+    replace:
+      '    for (const { admission } of staged) {\n      admission.resolve(getRejection("disposed", ""));\n    }',
+    describes: "what arrived while the storage restored, lost",
+  },
+  {
+    file: "packages/core/src/utils/internal/url/parseUrl.ts",
+    find: '  if (authority.includes("@")) {',
+    replace: "  if (false) {",
+    describes: "a link that names one host and goes to another",
+  },
+  {
     file: "packages/core/src/utils/internal/execution/Attempt.ts",
     find: "    if (invalidation !== null) {\n      throw getStaleError(invalidation);",
     replace: "    if (false) {\n      throw getStaleError(invalidation);",
@@ -173,5 +432,163 @@ export const mutants = [
     find: '    if (status.state === "error") {',
     replace: "    if (false) {",
     describes: "a Silo value that failed to hydrate read as an empty inbox",
+  },
+  {
+    file: "packages/adapters/react-native/src/linking.ts",
+    find: "      dispose: () => subscription.remove(),",
+    replace: "      dispose: () => {},",
+    describes: "a Linking listener that stays after the end",
+  },
+  {
+    file: "packages/adapters/react-native/src/linking.ts",
+    find: "      sink.push({ input: { url } });",
+    replace: "",
+    describes: "a link that comes while the app runs, lost",
+  },
+  {
+    file: "packages/adapters/branch/src/branch.ts",
+    find: "        sink.fail(event.error);\n\n        return;",
+    replace: "        return;",
+    describes: "an error of Branch that nobody hears of",
+  },
+  {
+    file: "packages/adapters/branch/src/branch.ts",
+    find: "    return { dispose: () => unsubscribe() };",
+    replace: "    return { dispose: () => {} };",
+    describes: "a Branch listener that stays after the end",
+  },
+  {
+    file: "packages/adapters/branch/src/branch.ts",
+    find: "uri: event.uri ?? null",
+    replace: "uri: null",
+    describes: "a Branch link without its address",
+  },
+  {
+    file: "packages/adapters/appsflyer/src/appsFlyer.ts",
+    find: '        deferred: typeof deferred === "boolean" ? deferred : undefined,',
+    replace: "        deferred: undefined,",
+    describes: "a deferred AppsFlyer link not claimed as deferred",
+  },
+  {
+    file: "packages/adapters/appsflyer/src/appsFlyer.ts",
+    find: "        sink.fail(error);\n\n        return;",
+    replace: "        return;",
+    describes: "an error of AppsFlyer that nobody hears of",
+  },
+  {
+    file: "packages/adapters/appsflyer/src/appsFlyer.ts",
+    find: ".catch((error: unknown) => sink.fail(error));",
+    replace: ".catch(() => {});",
+    describes:
+      "an AppsFlyer listener that was never registered, and nobody hears of it",
+  },
+  {
+    file: "packages/adapters/appsflyer-v6/src/appsFlyer.ts",
+    find: "        deferred: result.isDeferred,",
+    replace: "",
+    describes: "a deferred link of AppsFlyer 6 not claimed as deferred",
+  },
+  {
+    file: "packages/adapters/appsflyer-v6/src/appsFlyer.ts",
+    find: "        sink.fail(result.data);\n\n        return;",
+    replace: "        return;",
+    describes: "an error of AppsFlyer 6 that nobody hears of",
+  },
+  {
+    file: "packages/adapters/appsflyer-v6/src/appsFlyer.ts",
+    find: "    return { dispose: () => remove() };",
+    replace: "    return { dispose: () => {} };",
+    describes: "an AppsFlyer 6 listener that stays after the end",
+  },
+  {
+    file: "packages/adapters/adjust/src/adjust.ts",
+    find: "      if (deeplink === undefined) {\n        return;\n      }\n",
+    replace: "",
+    describes: "an install without a deferred link pushed as one",
+  },
+  {
+    file: "packages/adapters/detour/src/detour.ts",
+    find: "        if (url === undefined) {\n          return null;\n        }\n",
+    replace: "",
+    describes: "a launch without a Detour link read as a link",
+  },
+  {
+    file: "packages/adapters/detour/src/detour.ts",
+    find: "      dispose: () => subscription.remove(),",
+    replace: "      dispose: () => {},",
+    describes: "a Detour listener that stays after the end",
+  },
+  {
+    file: "packages/adapters/expo-notifications/src/notifications.ts",
+    find: "        const response = sdk.getLastNotificationResponse();",
+    replace: "        const response = null;",
+    describes: "the press that started the app, lost",
+  },
+  {
+    file: "packages/adapters/expo-notifications/src/notifications.ts",
+    find: "      dispose: () => subscription.remove(),",
+    replace: "      dispose: () => {},",
+    describes: "a notification listener that stays after the end",
+  },
+  {
+    file: "packages/adapters/expo-notifications/src/utils/getPressObservation.ts",
+    find: "JSON.stringify([request.identifier, actionIdentifier])",
+    replace: "JSON.stringify([request.identifier])",
+    describes: "two buttons of one notification taken for one press",
+  },
+  {
+    file: "packages/adapters/expo-quick-actions/src/quickActions.ts",
+    find: "      dispose: () => subscription.remove(),",
+    replace: "      dispose: () => {},",
+    describes: "a shortcut listener that stays after the end",
+  },
+  {
+    file: "packages/adapters/expo-quick-actions/src/quickActions.ts",
+    find: "      sink.push(getActionObservation(action));",
+    replace: "",
+    describes: "a shortcut pressed while the app runs, lost",
+  },
+  {
+    file: "packages/integrations/silo/src/silo.ts",
+    find: "    return value.flush();",
+    replace:
+      "    value.flush().catch(() => {});\n\n    return Promise.resolve();",
+    describes: "a write told as stored before Silo has stored it",
+  },
+  {
+    file: "packages/integrations/silo/src/silo.ts",
+    find: "    await value.hydrated();\n",
+    replace: "",
+    describes: "an inbox read before Silo has read it",
+  },
+  {
+    file: "packages/react/src/hooks/useIntent.ts",
+    find: "    return registration.dispose;",
+    replace: "    return () => {};",
+    describes: "a screen that is gone and still owns its intents",
+  },
+  {
+    file: "packages/react/src/hooks/useIntent.ts",
+    find: "[junction, name, scope, fallback, timeout, label]",
+    replace: "[junction, name, fallback, timeout, label]",
+    describes: "a screen whose scope changes and nobody notices",
+  },
+  {
+    file: "packages/react/src/hooks/useIntent.ts",
+    find: "(payload, execution) => handleIntent(payload, execution)",
+    replace: "handler",
+    describes: "a screen that runs the handler of its first render",
+  },
+  {
+    file: "packages/react/src/hooks/internal/SelectionMemo.ts",
+    find: "Object.is(this.#memo.snapshot, snapshot)",
+    replace: "true",
+    describes: "a selection that stays as it was first",
+  },
+  {
+    file: "packages/react/src/hooks/internal/useObservableValue.ts",
+    find: "[select])",
+    replace: "[])",
+    describes: "a selector that is never exchanged",
   },
 ];
