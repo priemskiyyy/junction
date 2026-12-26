@@ -612,6 +612,15 @@ export class Junction<
   }: Omit<Candidate, "interaction"> & {
     interaction: { channel: string[]; key: string } | null;
   }): Admission | Promise<Admission> {
+    // The sources are disposed before the inbox, and what one of them still says must not be accepted into it.
+    if (this.#state === "DISPOSED") {
+      const rejection = getRejection("disposed", "The Junction was disposed.");
+
+      this.#recordAdmission(rejection, getSourceName(candidate.provenance));
+
+      return rejection;
+    }
+
     // An occurrence key comes from outside, so its length is checked here.
     if (
       interaction !== null &&

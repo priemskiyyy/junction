@@ -1,5 +1,6 @@
 import { createMockSource } from "src/mock/createMockSource";
 import { createMockStorage } from "src/mock/createMockStorage";
+import type { Admission } from "src/types/Admission";
 import type { IncomingSource } from "src/types/IncomingSource";
 import type { JunctionIdentity } from "src/types/JunctionIdentity";
 import type { SourceAttachment } from "src/types/SourceAttachment";
@@ -925,4 +926,38 @@ test("an attachment whose launch read needs its object is read with it, as its d
   junction.dispose();
 
   expect(attachment.disposals).toBe(1);
+});
+
+test("a dispatch or a push made while dispose runs is refused as disposed, never accepted and lost", async () => {
+  const later = createMockSource<{ url: string }>();
+  const admissions: Promise<Admission>[] = [];
+
+  const first = createMockSource<{ url: string }>({
+    onDispose: () => {
+      admissions.push(
+        junction.dispatch("showAnnouncement", { announcementId: "a-1" }),
+        later.control.emit({ input: { url: ANNOUNCEMENT_URL } }),
+      );
+    },
+  });
+
+  const junction = new Junction({
+    intents: { showAnnouncement: intents.showAnnouncement },
+    sources: { first: first.source, later: later.source },
+    routes: ({ from }) => ({
+      announcementUrl: from.later.url({
+        url: "myapp://announcements/:announcementId",
+        intent: "showAnnouncement",
+        payload: ({ params }) => ({ announcementId: params.announcementId }),
+      }),
+    }),
+  });
+
+  junction.start();
+  junction.dispose();
+
+  await expect(Promise.all(admissions)).resolves.toMatchObject([
+    { status: "rejected", reason: "disposed", retryable: false },
+    { status: "rejected", reason: "disposed", retryable: false },
+  ]);
 });
