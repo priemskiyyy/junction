@@ -1,7 +1,6 @@
 import { Rows } from "phosphor-react-native";
 import type React from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
-
 import { EmptyState } from "src/components/Common/EmptyState";
 import { SectionTitle } from "src/components/Common/SectionTitle";
 import { TimelineRow } from "src/components/Timeline/TimelineRow";

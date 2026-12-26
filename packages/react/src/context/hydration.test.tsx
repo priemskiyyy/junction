@@ -1,12 +1,11 @@
 import { act } from "@testing-library/react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { expect, test, vi } from "vitest";
-
 import { JunctionProvider } from "src/context/JunctionProvider";
 import { createJunction, tick } from "src/hooks/junction.fixture";
 import { useInbox } from "src/hooks/useInbox";
 import { useIntent } from "src/hooks/useIntent";
+import { expect, test, vi } from "vitest";
 
 test("the client hydrates from the server's empty inbox without a mismatch, then shows the inbox and delivers", async () => {
   const { junction } = createJunction();

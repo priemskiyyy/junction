@@ -1,7 +1,6 @@
 import { Signpost } from "phosphor-react-native";
 import type React from "react";
 import { StyleSheet, Text, View } from "react-native";
-
 import { COLORS } from "src/utils/constants/colors";
 
 type FolioMarkProps = { size: "sm" | "lg" };

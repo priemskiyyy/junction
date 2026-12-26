@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getDetourObservation } from "src/utils/getDetourObservation";
+import { expect, test } from "vitest";
 
 test("a deferred link loses Detour's parameters and is claimed deferred", () => {
   expect(

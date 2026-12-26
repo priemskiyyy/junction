@@ -1,5 +1,4 @@
 import type { IncomingSource, SourceSink } from "@priemskiyyy/junction";
-
 import type { LinkingInput } from "src/types/LinkingInput";
 import type { LinkingLike } from "src/types/LinkingLike";
 import type { LinkingSourceOptions } from "src/types/LinkingSourceOptions";

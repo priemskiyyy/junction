@@ -1,7 +1,4 @@
 import fc from "fast-check";
-import { expect, test } from "vitest";
-import { z } from "zod";
-
 import { createMockStorage } from "src/mock/createMockStorage";
 import type { Admission } from "src/types/Admission";
 import type { IntentExecution } from "src/types/IntentExecution";
@@ -15,6 +12,8 @@ import {
   intents,
   tick,
 } from "src/utils/junction.fixture";
+import { expect, test } from "vitest";
+import { z } from "zod";
 
 const OpenDocument = z
   .object({

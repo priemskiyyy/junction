@@ -1,6 +1,5 @@
 import type React from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
-
 import { SectionTitle } from "src/components/Common/SectionTitle";
 import { FolioScreen } from "src/components/Folio/FolioScreen";
 import { InviteCard } from "src/components/Try/InviteCard";

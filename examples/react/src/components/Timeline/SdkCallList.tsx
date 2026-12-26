@@ -1,8 +1,7 @@
-import type React from "react";
-
 import type { SdkCall } from "example-shared/device/types/SdkCall";
 import { formatClockTime } from "example-shared/formatting/formatClockTime";
 import { CALLERS } from "example-shared/ui/constants/callers";
+import type React from "react";
 import { Badge } from "src/components/Common/Badge";
 
 type SdkCallListProps = { calls: SdkCall[] };

@@ -1,13 +1,12 @@
+import { ArrowClockwise, X } from "@phosphor-icons/react";
 import type { RecoveryResult } from "@priemskiyyy/junction";
 import { useJunction } from "@priemskiyyy/junction-react";
-import { ArrowClockwise, X } from "@phosphor-icons/react";
-import type React from "react";
-import { useState } from "react";
-
 import { RECOVERY_WORDS } from "example-shared/formatting/constants/recoveryWords";
 import { isRetryable } from "example-shared/junction/isRetryable";
 import type { FolioInboxEntry } from "example-shared/junction/types/FolioInboxEntry";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type React from "react";
+import { useState } from "react";
 
 type EntryActionsProps = { entry: FolioInboxEntry; label: string };
 

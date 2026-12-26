@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { resolveDuration } from "src/utils/internal/options/resolveDuration";
 import { JunctionError } from "src/utils/JunctionError";
+import { expect, test } from "vitest";
 
 test("an absent duration takes the fallback and a valid one is kept", () => {
   expect(resolveDuration("expires.in", undefined, { fallback: 600_000 })).toBe(

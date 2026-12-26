@@ -1,10 +1,9 @@
 import { useIntent, useJunction } from "@priemskiyyy/junction-react";
-import type React from "react";
-
-import { createOpenDocumentHandler } from "example-shared/folio/handlers/createOpenDocumentHandler";
 import { getPaneName } from "example-shared/folio/getPaneName";
 import { getWorkspacesOf } from "example-shared/folio/getWorkspacesOf";
+import { createOpenDocumentHandler } from "example-shared/folio/handlers/createOpenDocumentHandler";
 import type { PaneState } from "example-shared/folio/types/PaneState";
+import type React from "react";
 import { DocumentList } from "src/components/Folio/DocumentList";
 import { DocumentView } from "src/components/Folio/DocumentView";
 import { WorkspaceTabs } from "src/components/Folio/WorkspaceTabs";

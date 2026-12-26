@@ -1,9 +1,8 @@
 import { CheckCircle, Warning, X } from "@phosphor-icons/react";
 import clsx from "clsx";
-import type React from "react";
-
 import type { Tone } from "example-shared/types/Tone";
 import { noticeStyles } from "example-shared/ui/styles/noticeStyles";
+import type React from "react";
 
 type NoticeCardProps = {
   title: string;

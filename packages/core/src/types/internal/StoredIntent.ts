@@ -1,8 +1,8 @@
 import type { InboxEntry } from "src/types/InboxEntry";
 import type { IntentProvenance } from "src/types/IntentProvenance";
-import type { JsonValue } from "src/types/JsonValue";
 import type { FailureCode } from "src/types/internal/FailureCode";
 import type { InterruptionCode } from "src/types/internal/InterruptionCode";
+import type { JsonValue } from "src/types/JsonValue";
 
 export type StoredIntent = {
   id: string;

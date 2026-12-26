@@ -28,14 +28,14 @@ export const createMockStorage = (
   } = { stored: options.stored, held: false, failure: null, disposals: 0 };
 
   const writes: MockWrite[] = [];
-  const read = createDeferred<void>();
+  const read = createDeferred();
 
   if (options.read !== "hold") {
     read.resolve();
   }
 
   const replace = (snapshot: InboxSnapshot, operation: { id: string }) => {
-    const settled = createDeferred<void>();
+    const settled = createDeferred();
 
     const write: MockWrite = {
       snapshot,

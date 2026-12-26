@@ -1,14 +1,13 @@
-import { useInbox } from "@priemskiyyy/junction-react";
 import { Tray } from "@phosphor-icons/react";
+import { useInbox } from "@priemskiyyy/junction-react";
 import clsx from "clsx";
-import type React from "react";
-
 import { formatClockTime } from "example-shared/formatting/formatClockTime";
 import { getJourney } from "example-shared/lab/getJourney";
 import { getLatestAnswer } from "example-shared/lab/getLatestAnswer";
 import { EVENT_LABELS } from "example-shared/ui/constants/eventLabels";
 import { CARD_CLASS_NAME } from "example-shared/ui/styles/cardStyles";
 import { dotStyles } from "example-shared/ui/styles/dotStyles";
+import type React from "react";
 import { EmptyState } from "src/components/Common/EmptyState";
 import { PanelHeading } from "src/components/Common/PanelHeading";
 import { IntentDetails } from "src/components/Latest/IntentDetails";

@@ -1,8 +1,7 @@
-import { expect, test, vi } from "vitest";
-
 import { createDeferred } from "src/utils/common/createDeferred";
-import { JunctionError } from "src/utils/JunctionError";
 import { createJunction, tick } from "src/utils/junction.fixture";
+import { JunctionError } from "src/utils/JunctionError";
+import { expect, test, vi } from "vitest";
 
 const dispatch = async (
   junction: ReturnType<typeof createJunction>["junction"],

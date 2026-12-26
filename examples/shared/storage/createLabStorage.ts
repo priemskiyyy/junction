@@ -1,5 +1,4 @@
 import type { InboxStorage } from "@priemskiyyy/junction";
-
 import {
   CORRUPT_SNAPSHOT,
   STORAGE_LATENCY,

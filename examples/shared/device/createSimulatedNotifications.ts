@@ -2,7 +2,6 @@ import type {
   NotificationResponseLike,
   NotificationsLike,
 } from "@priemskiyyy/junction-expo-notifications";
-
 import { describeResponse } from "example-shared/device/describeResponse";
 import type { DeviceLog } from "example-shared/device/types/DeviceLog";
 

@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createRegistration } from "src/utils/internal/consumers/createRegistration.fixture";
 import { selectOwner } from "src/utils/internal/consumers/selectOwner";
+import { expect, test } from "vitest";
 
 const payload = { workspaceId: "workspace-7" };
 

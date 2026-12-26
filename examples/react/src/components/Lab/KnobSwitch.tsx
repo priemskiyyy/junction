@@ -1,13 +1,12 @@
 import clsx from "clsx";
-import type React from "react";
-import { useId } from "react";
-
 import type { Knob } from "example-shared/lab/types/Knob";
 import type { SwitchKnobId } from "example-shared/lab/types/KnobId";
 import {
   switchThumbStyles,
   switchTrackStyles,
 } from "example-shared/ui/styles/switchStyles";
+import { useId } from "react";
+import type React from "react";
 
 type KnobSwitchProps = {
   knob: Knob<SwitchKnobId>;

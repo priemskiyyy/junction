@@ -1,10 +1,9 @@
-import type React from "react";
-import { StyleSheet, Text, View } from "react-native";
-
 import { describeLabeledLine } from "example-shared/formatting/describeLabeledLine";
 import { formatClockTime } from "example-shared/formatting/formatClockTime";
 import type { TimelineEntry } from "example-shared/lab/types/TimelineEntry";
 import { EVENT_LABELS } from "example-shared/ui/constants/eventLabels";
+import type React from "react";
+import { StyleSheet, Text, View } from "react-native";
 import { COLORS, TONE_COLORS } from "src/utils/constants/colors";
 import { MONOSPACE } from "src/utils/constants/fonts";
 

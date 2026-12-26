@@ -1,10 +1,9 @@
 import { intent, Junction } from "@priemskiyyy/junction";
-import { expect, test } from "vitest";
-import { z } from "zod";
-
 import { branch } from "src/branch";
 import { createFakeBranch } from "src/fakeBranch.fixture";
 import type { BranchOpenEventLike } from "src/types/BranchOpenEventLike";
+import { expect, test } from "vitest";
+import { z } from "zod";
 
 const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
 

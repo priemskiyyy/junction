@@ -1078,7 +1078,7 @@ export class Inbox {
   #invalidateIfOwnerStale(registration: Registration) {
     const running = this.#running;
 
-    if (running === null || running.attempt.registration !== registration) {
+    if (running?.attempt.registration !== registration) {
       return;
     }
 

@@ -1,7 +1,5 @@
 import type { SourceStatus } from "@priemskiyyy/junction";
 import { renderToString } from "react-dom/server";
-import { expect, test, vi } from "vitest";
-
 import { JunctionProvider } from "src/context/JunctionProvider";
 import { createJunction, tick } from "src/hooks/junction.fixture";
 import { useInbox } from "src/hooks/useInbox";
@@ -11,6 +9,7 @@ import type {
   RegisteredInboxEntry,
   RegisteredJunction,
 } from "src/types/Register";
+import { expect, test, vi } from "vitest";
 
 test("a server render reads an empty inbox and an idle source, and registers and runs nothing, whatever the Junction holds, with no window", async () => {
   const { junction } = createJunction();

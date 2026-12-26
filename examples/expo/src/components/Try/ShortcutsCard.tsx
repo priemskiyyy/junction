@@ -1,3 +1,4 @@
+import { SHORTCUTS } from "example-shared/device/constants/shortcuts";
 import type { Icon } from "phosphor-react-native";
 import {
   FilePlus,
@@ -8,8 +9,6 @@ import {
 } from "phosphor-react-native";
 import type React from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-
-import { SHORTCUTS } from "example-shared/device/constants/shortcuts";
 import { Card } from "src/components/Common/Card";
 import { useLab } from "src/hooks/useLab";
 import { COLORS } from "src/utils/constants/colors";

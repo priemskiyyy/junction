@@ -2,7 +2,6 @@ import { useInbox } from "@priemskiyyy/junction-react";
 import type React from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-
 import type { TabId } from "src/types/TabId";
 import { COLORS } from "src/utils/constants/colors";
 import { TAB_BAR_HEIGHT } from "src/utils/constants/layout";

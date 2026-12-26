@@ -1,6 +1,5 @@
 import { Info } from "@phosphor-icons/react";
 import type React from "react";
-
 import { InviteCard } from "src/components/Outside/InviteCard";
 import { MessagesCard } from "src/components/Outside/MessagesCard";
 import { NotificationsCard } from "src/components/Outside/NotificationsCard";

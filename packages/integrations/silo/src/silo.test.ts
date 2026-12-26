@@ -1,11 +1,10 @@
 import type { InboxSnapshot } from "@priemskiyyy/junction";
-import { expect, test } from "vitest";
-
 import {
   createFakeSiloBackend,
   createFakeSiloValue,
 } from "src/fakeSiloValue.fixture";
 import { silo } from "src/silo";
+import { expect, test } from "vitest";
 
 const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
 

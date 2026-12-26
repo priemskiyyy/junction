@@ -1,6 +1,5 @@
 import type { SourceStatus } from "@priemskiyyy/junction";
 import { match, P } from "ts-pattern";
-
 import { LAUNCH_READ_WORDS } from "example-shared/formatting/constants/launchReadWords";
 
 /** A source's status, and how its launch read went, in the lab's words. */

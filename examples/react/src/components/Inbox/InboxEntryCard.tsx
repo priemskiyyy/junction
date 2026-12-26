@@ -1,11 +1,10 @@
-import type React from "react";
-
 import { describeEntryState } from "example-shared/formatting/describeEntryState";
 import { describeIntent } from "example-shared/formatting/describeIntent";
 import { formatCountdown } from "example-shared/formatting/formatCountdown";
 import { formatShortId } from "example-shared/formatting/formatShortId";
 import type { FolioInboxEntry } from "example-shared/junction/types/FolioInboxEntry";
 import { ENTRY_TONES } from "example-shared/ui/constants/tones";
+import type React from "react";
 import { Badge } from "src/components/Common/Badge";
 import { ProvenanceTags } from "src/components/Common/ProvenanceTags";
 import { Tag } from "src/components/Common/Tag";

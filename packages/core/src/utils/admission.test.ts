@@ -1,17 +1,16 @@
-import { expect, test } from "vitest";
-import { z } from "zod";
-
 import { createMockSource } from "src/mock/createMockSource";
 import type { SourceObservation } from "src/types/SourceObservation";
 import { intent } from "src/utils/intent";
 import { Junction } from "src/utils/Junction";
-import { JunctionError } from "src/utils/JunctionError";
 import {
   ANNOUNCEMENT_URL,
   DOCUMENT_URL,
   createJunction,
   tick,
 } from "src/utils/junction.fixture";
+import { JunctionError } from "src/utils/JunctionError";
+import { expect, test } from "vitest";
+import { z } from "zod";
 
 type Interaction = NonNullable<SourceObservation<unknown>["interaction"]>;
 

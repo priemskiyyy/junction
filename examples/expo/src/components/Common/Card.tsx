@@ -1,9 +1,8 @@
+import type { Tone } from "example-shared/types/Tone";
 import type { Icon } from "phosphor-react-native";
 import type React from "react";
 import type { ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
-
-import type { Tone } from "example-shared/types/Tone";
 import { Pill } from "src/components/Common/Pill";
 import { COLORS } from "src/utils/constants/colors";
 

@@ -7,8 +7,6 @@ import {
 } from "@testing-library/react";
 import { StrictMode, Suspense, use, useSyncExternalStore } from "react";
 import type { PropsWithChildren } from "react";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { JunctionProvider } from "src/context/JunctionProvider";
 import { createGate, createJunction, tick } from "src/hooks/junction.fixture";
 import { useInbox } from "src/hooks/useInbox";
@@ -19,6 +17,7 @@ import type {
   RegisteredExecution,
   RegisteredJunction,
 } from "src/types/Register";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(cleanup);
 

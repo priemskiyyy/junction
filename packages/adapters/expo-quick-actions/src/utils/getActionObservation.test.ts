@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import type { QuickActionLike } from "src/types/QuickActionLike";
 import { getActionObservation } from "src/utils/getActionObservation";
+import { expect, test } from "vitest";
 
 const WITHOUT_PARAMS: QuickActionLike[] = [
   { id: "search" },

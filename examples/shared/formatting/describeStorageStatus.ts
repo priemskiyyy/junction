@@ -1,6 +1,5 @@
 import type { StorageStatus } from "@priemskiyyy/junction";
 import { match } from "ts-pattern";
-
 import { ERROR_WORDS } from "example-shared/formatting/constants/errorWords";
 
 /** What Junction says about its storage, in the lab's words. */

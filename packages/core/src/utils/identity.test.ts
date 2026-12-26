@@ -1,6 +1,3 @@
-import { afterEach, expect, test, vi } from "vitest";
-import { z } from "zod";
-
 import { createMockStorage } from "src/mock/createMockStorage";
 import type { InboxEntry } from "src/types/InboxEntry";
 import type { IntentExecution } from "src/types/IntentExecution";
@@ -8,7 +5,6 @@ import type { ObservableValue } from "src/types/ObservableValue";
 import { createDeferred } from "src/utils/common/createDeferred";
 import { intent } from "src/utils/intent";
 import { Junction } from "src/utils/Junction";
-import { JunctionError } from "src/utils/JunctionError";
 import {
   DOCUMENT_URL,
   authenticated,
@@ -17,6 +13,9 @@ import {
   intents,
   tick,
 } from "src/utils/junction.fixture";
+import { JunctionError } from "src/utils/JunctionError";
+import { afterEach, expect, test, vi } from "vitest";
+import { z } from "zod";
 
 afterEach(() => {
   vi.useRealTimers();

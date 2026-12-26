@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { Clock } from "src/utils/internal/runtime/Clock";
+import { expect, test } from "vitest";
 
 test("the clock reads the time it is given", () => {
   const readings = [1_000, 1_500, 2_250];

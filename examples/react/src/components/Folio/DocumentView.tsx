@@ -5,11 +5,10 @@ import {
   PencilSimple,
 } from "@phosphor-icons/react";
 import clsx from "clsx";
-import type React from "react";
-
 import type { FolioDocument } from "example-shared/folio/types/FolioDocument";
 import { getPersonName } from "example-shared/formatting/getPersonName";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type React from "react";
 import { Tag } from "src/components/Common/Tag";
 
 type DocumentViewProps = {

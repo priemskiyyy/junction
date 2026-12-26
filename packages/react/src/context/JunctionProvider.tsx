@@ -1,5 +1,4 @@
 import type { PropsWithChildren } from "react";
-
 import { JunctionContext } from "src/context/JunctionContext";
 import type { RegisteredJunction } from "src/types/Register";
 

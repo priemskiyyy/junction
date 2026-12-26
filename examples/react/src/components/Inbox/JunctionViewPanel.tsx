@@ -1,14 +1,13 @@
-import { useJunction } from "@priemskiyyy/junction-react";
 import { Eye } from "@phosphor-icons/react";
+import { useJunction } from "@priemskiyyy/junction-react";
 import clsx from "clsx";
-import type React from "react";
-
 import { describeIdentity } from "example-shared/formatting/describeIdentity";
 import { describeRunning } from "example-shared/formatting/describeRunning";
 import { describeSourceStatus } from "example-shared/formatting/describeSourceStatus";
 import { getSourceLabel } from "example-shared/formatting/getSourceLabel";
 import { CARD_CLASS_NAME } from "example-shared/ui/styles/cardStyles";
 import { FIELD_LABEL_CLASS_NAME } from "example-shared/ui/styles/fieldStyles";
+import type React from "react";
 import { PanelHeading } from "src/components/Common/PanelHeading";
 import { Tag } from "src/components/Common/Tag";
 import { useLab } from "src/hooks/useLab";

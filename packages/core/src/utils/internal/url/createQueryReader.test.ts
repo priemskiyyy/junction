@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createQueryReader } from "src/utils/internal/url/createQueryReader";
 import { JunctionError } from "src/utils/JunctionError";
+import { expect, test } from "vitest";
 
 test("a reader answers one value, every value in order, and presence", () => {
   const query = createQueryReader([

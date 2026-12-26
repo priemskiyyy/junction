@@ -6,11 +6,10 @@ import {
   screen,
   within,
 } from "@testing-library/react";
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
-
 import { createIntentLab } from "example-shared/lab/createIntentLab";
 import type { IntentLab } from "example-shared/lab/types/IntentLab";
 import { Application } from "src/Application";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 class IntersectionObserverStub {
   observe() {}

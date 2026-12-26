@@ -1,9 +1,8 @@
+import { DEFAULT_ACTION_ID } from "example-shared/device/constants/notifications";
+import type { NotificationPreset } from "example-shared/device/types/NotificationPreset";
 import { Signpost } from "phosphor-react-native";
 import type React from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-
-import { DEFAULT_ACTION_ID } from "example-shared/device/constants/notifications";
-import type { NotificationPreset } from "example-shared/device/types/NotificationPreset";
 import { Button } from "src/components/Common/Button";
 import { useLab } from "src/hooks/useLab";
 import { COLORS } from "src/utils/constants/colors";

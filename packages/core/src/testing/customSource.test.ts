@@ -1,6 +1,6 @@
+import { testIncomingSource } from "src/testing/testIncomingSource";
 import type { IncomingSource } from "src/types/IncomingSource";
 import type { SourceSink } from "src/types/SourceSink";
-import { testIncomingSource } from "src/testing/testIncomingSource";
 
 type FakeScanner = {
   listeners: Set<(code: string) => void>;

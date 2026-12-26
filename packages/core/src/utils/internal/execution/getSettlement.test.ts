@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { getSettlement } from "src/utils/internal/execution/getSettlement";
 import { JunctionError } from "src/utils/JunctionError";
+import { expect, test } from "vitest";
 
 type Outcome =
   { kind: "RETURNED"; value: unknown } | { kind: "THREW"; error: unknown };

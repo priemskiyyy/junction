@@ -5,8 +5,8 @@ import { DEFAULT_ACTION_ID } from "example-shared/device/constants/notifications
 import { createDevice } from "example-shared/device/createDevice";
 import { getNotificationResponse } from "example-shared/device/getNotificationResponse";
 import type { LaunchVia } from "example-shared/device/types/LaunchVia";
-import type { RealLinking } from "example-shared/device/types/RealLinking";
 import type { NotificationPreset } from "example-shared/device/types/NotificationPreset";
+import type { RealLinking } from "example-shared/device/types/RealLinking";
 import type { ShortcutPreset } from "example-shared/device/types/ShortcutPreset";
 import { createFolioApp } from "example-shared/folio/createFolioApp";
 import { createFolioWorld } from "example-shared/folio/createFolioWorld";

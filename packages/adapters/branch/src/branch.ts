@@ -1,5 +1,4 @@
 import type { IncomingSource, SourceSink } from "@priemskiyyy/junction";
-
 import type { BranchInput } from "src/types/BranchInput";
 import type { BranchLike } from "src/types/BranchLike";
 import type { BranchOpenEventLike } from "src/types/BranchOpenEventLike";

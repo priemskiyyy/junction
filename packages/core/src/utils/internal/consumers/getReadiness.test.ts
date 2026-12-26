@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createRegistration } from "src/utils/internal/consumers/createRegistration.fixture";
 import { getReadiness } from "src/utils/internal/consumers/getReadiness";
+import { expect, test } from "vitest";
 
 test("readiness reads a boolean or calls a getter, and a getter that throws is a failure", () => {
   expect(getReadiness(createRegistration("a", { ready: true }))).toBe("READY");

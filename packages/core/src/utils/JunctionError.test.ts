@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { JunctionError } from "src/utils/JunctionError";
+import { expect, test } from "vitest";
 
 test("an error carries its code, its message and the cause it was given", () => {
   const cause = new Error("the handler threw");

@@ -1,7 +1,5 @@
 import type React from "react";
 import { StyleSheet, View } from "react-native";
-import { match } from "ts-pattern";
-
 import { Callout } from "src/components/Common/Callout";
 import { FolioShell } from "src/components/Folio/FolioShell";
 import { RestoringScreen } from "src/components/Folio/RestoringScreen";
@@ -9,6 +7,7 @@ import { SignInScreen } from "src/components/Folio/SignInScreen";
 import { WorkspaceScreen } from "src/components/Folio/WorkspaceScreen";
 import { useObservable } from "src/hooks/useObservable";
 import { useRuntime } from "src/hooks/useRuntime";
+import { match } from "ts-pattern";
 
 // Folio's whole screen follows who is signed in, and nothing else.
 export const FolioApp: React.FunctionComponent = () => {

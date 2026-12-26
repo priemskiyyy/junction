@@ -1,9 +1,8 @@
 import { intent, Junction } from "@priemskiyyy/junction";
-import { expect, test } from "vitest";
-import { z } from "zod";
-
 import { detour } from "src/detour";
 import { createFakeDetour } from "src/fakeDetour.fixture";
+import { expect, test } from "vitest";
+import { z } from "zod";
 
 const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
 

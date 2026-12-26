@@ -1,9 +1,8 @@
 import { intent, Junction } from "@priemskiyyy/junction";
-import { expect, test } from "vitest";
-import { z } from "zod";
-
 import { appsFlyer } from "src/appsFlyer";
 import { createFakeAppsFlyer } from "src/fakeAppsFlyer.fixture";
+import { expect, test } from "vitest";
+import { z } from "zod";
 
 const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
 

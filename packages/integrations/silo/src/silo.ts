@@ -1,5 +1,4 @@
 import type { InboxSnapshot, InboxStorage } from "@priemskiyyy/junction";
-
 import type { SiloStorageOptions } from "src/types/SiloStorageOptions";
 
 /**

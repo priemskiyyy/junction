@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { parsePattern } from "src/utils/internal/url/parsePattern";
 import { JunctionError } from "src/utils/JunctionError";
+import { expect, test } from "vitest";
 
 test("a pattern compiles into its origin, its literal segments and its parameters", () => {
   expect(

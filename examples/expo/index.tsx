@@ -1,9 +1,8 @@
+import { createIntentLab } from "example-shared/lab/createIntentLab";
 import { registerRootComponent } from "expo";
 import type React from "react";
 import { Platform } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
-
-import { createIntentLab } from "example-shared/lab/createIntentLab";
 import { Application } from "src/Application";
 import { createDeviceLinking } from "src/utils/linking/createDeviceLinking";
 

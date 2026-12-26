@@ -2,7 +2,6 @@ import type {
   AdjustConfigLike,
   AdjustDeferredDeeplinkLike,
 } from "@priemskiyyy/junction-adjust";
-
 import { ATTRIBUTION_DELAY } from "example-shared/device/constants/attribution";
 import type { DeviceLog } from "example-shared/device/types/DeviceLog";
 

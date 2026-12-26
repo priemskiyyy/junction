@@ -1,9 +1,8 @@
+import { callContained } from "src/utils/common/callContained";
 import { expect, test, vi } from "vitest";
 
-import { callContained } from "src/utils/common/callContained";
-
 test("a callback that throws or rejects reaches the failure handler and nothing is rethrown", async () => {
-  const tasks: Array<() => void> = [];
+  const tasks: (() => void)[] = [];
 
   vi.spyOn(globalThis, "queueMicrotask").mockImplementation((task) => {
     tasks.push(task);

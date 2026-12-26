@@ -1,8 +1,7 @@
+import { describeLabeledLine } from "example-shared/formatting/describeLabeledLine";
 import type React from "react";
 import { useEffect, useState } from "react";
 import { Animated, Platform, StyleSheet, Text, View } from "react-native";
-
-import { describeLabeledLine } from "example-shared/formatting/describeLabeledLine";
 import { useLab } from "src/hooks/useLab";
 import { useObservable } from "src/hooks/useObservable";
 import { COLORS, TONE_COLORS } from "src/utils/constants/colors";

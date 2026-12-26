@@ -1,5 +1,4 @@
 import type { IncomingSource, SourceSink } from "@priemskiyyy/junction";
-
 import type { DetourInput } from "src/types/DetourInput";
 import type { DetourLike } from "src/types/DetourLike";
 import type { DetourSourceOptions } from "src/types/DetourSourceOptions";

@@ -1,6 +1,5 @@
 import type { Icon } from "phosphor-react-native";
 import { Flask, HandTap, Rows, Tray } from "phosphor-react-native";
-
 import type { TabId } from "src/types/TabId";
 
 /** The lab's tabs, in the order the tab bar shows them. */

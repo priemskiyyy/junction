@@ -1,9 +1,8 @@
+import type { FolioDocument } from "example-shared/folio/types/FolioDocument";
+import { getPersonName } from "example-shared/formatting/getPersonName";
 import { CaretLeft, Check, PencilSimple } from "phosphor-react-native";
 import type React from "react";
 import { StyleSheet, Text, View } from "react-native";
-
-import type { FolioDocument } from "example-shared/folio/types/FolioDocument";
-import { getPersonName } from "example-shared/formatting/getPersonName";
 import { Button } from "src/components/Common/Button";
 import { Callout } from "src/components/Common/Callout";
 import { PersonMonogram } from "src/components/Folio/PersonMonogram";

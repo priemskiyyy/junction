@@ -4,7 +4,6 @@ import type {
   IntentPayload,
 } from "@priemskiyyy/junction";
 import { match } from "ts-pattern";
-
 import { RETRY_AFTER } from "example-shared/folio/constants/retry";
 import type { FolioApp } from "example-shared/folio/types/FolioApp";
 import type { FolioWorld } from "example-shared/folio/types/FolioWorld";

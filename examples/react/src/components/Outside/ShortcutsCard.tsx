@@ -1,8 +1,7 @@
 import { SquaresFour } from "@phosphor-icons/react";
-import type React from "react";
-
 import { SHORTCUTS } from "example-shared/device/constants/shortcuts";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type React from "react";
 import { OutsideCard } from "src/components/Outside/OutsideCard";
 import { useLab } from "src/hooks/useLab";
 

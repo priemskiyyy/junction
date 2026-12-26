@@ -1,5 +1,4 @@
 import { match } from "ts-pattern";
-
 import { PEOPLE } from "example-shared/folio/constants/people";
 import { TEMPLATES } from "example-shared/folio/constants/templates";
 import { WORKSPACES } from "example-shared/folio/constants/workspaces";

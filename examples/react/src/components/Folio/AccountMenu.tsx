@@ -1,9 +1,8 @@
 import { SignOut, UserSwitch } from "@phosphor-icons/react";
-import type React from "react";
-import { useState } from "react";
-
 import { PEOPLE, PERSON_IDS } from "example-shared/folio/constants/people";
 import { isPersonId } from "example-shared/folio/isPersonId";
+import type React from "react";
+import { useState } from "react";
 import { Monogram } from "src/components/Common/Monogram";
 import { useRuntime } from "src/hooks/useRuntime";
 

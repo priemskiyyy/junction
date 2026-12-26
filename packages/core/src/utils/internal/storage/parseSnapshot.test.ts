@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { parseSnapshot } from "src/utils/internal/storage/parseSnapshot";
+import { expect, test } from "vitest";
 
 const storedIntent = {
   id: "intent-1",

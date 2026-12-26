@@ -1,6 +1,3 @@
-import { expect, test } from "vitest";
-import { z } from "zod";
-
 import type { IncomingSource } from "src/types/IncomingSource";
 import type { Route } from "src/types/Route";
 import type { RouteBuilders } from "src/types/RouteBuilders";
@@ -8,6 +5,8 @@ import { intent } from "src/utils/intent";
 import { createRouteBuilders } from "src/utils/internal/routes/createRouteBuilders";
 import { RouteTable } from "src/utils/internal/routes/RouteTable";
 import { JunctionError } from "src/utils/JunctionError";
+import { expect, test } from "vitest";
+import { z } from "zod";
 
 const intents = {
   openDocument: intent(

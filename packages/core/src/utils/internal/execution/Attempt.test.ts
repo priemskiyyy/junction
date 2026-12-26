@@ -1,11 +1,10 @@
-import { expect, test, vi } from "vitest";
-
 import type { IntentRecord } from "src/types/internal/IntentRecord";
 import type { Invalidation } from "src/types/internal/Invalidation";
 import { intent } from "src/utils/intent";
 import { createRegistration } from "src/utils/internal/consumers/createRegistration.fixture";
 import { Attempt } from "src/utils/internal/execution/Attempt";
 import { JunctionError } from "src/utils/JunctionError";
+import { expect, test, vi } from "vitest";
 import { z } from "zod";
 
 const createRecord = (): IntentRecord => ({

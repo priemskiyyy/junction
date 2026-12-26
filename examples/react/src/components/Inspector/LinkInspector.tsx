@@ -1,9 +1,6 @@
-import { useJunction } from "@priemskiyyy/junction-react";
 import { MagnifyingGlass, PaperPlaneTilt } from "@phosphor-icons/react";
+import { useJunction } from "@priemskiyyy/junction-react";
 import clsx from "clsx";
-import type React from "react";
-import { useId, useState } from "react";
-
 import {
   INSPECTED_URL,
   INSPECTOR_PRESETS,
@@ -11,6 +8,8 @@ import {
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
 import { CARD_CLASS_NAME } from "example-shared/ui/styles/cardStyles";
 import { FIELD_LABEL_CLASS_NAME } from "example-shared/ui/styles/fieldStyles";
+import { useId, useState } from "react";
+import type React from "react";
 import { PanelHeading } from "src/components/Common/PanelHeading";
 import { InspectionResult } from "src/components/Inspector/InspectionResult";
 import { useLab } from "src/hooks/useLab";

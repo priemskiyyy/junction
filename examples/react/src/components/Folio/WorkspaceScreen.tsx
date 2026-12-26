@@ -1,8 +1,7 @@
 import { Rows } from "@phosphor-icons/react";
 import clsx from "clsx";
-import type React from "react";
-
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type React from "react";
 import { AccountMenu } from "src/components/Folio/AccountMenu";
 import { FolioBanner } from "src/components/Folio/FolioBanner";
 import { FolioMark } from "src/components/Folio/FolioMark";

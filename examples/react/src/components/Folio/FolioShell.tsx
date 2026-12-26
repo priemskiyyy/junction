@@ -1,11 +1,10 @@
 import { useIntent } from "@priemskiyyy/junction-react";
-import type React from "react";
-import type { ReactNode } from "react";
-
 import { createJoinWorkspaceHandler } from "example-shared/folio/handlers/createJoinWorkspaceHandler";
 import { createNewDocumentHandler } from "example-shared/folio/handlers/createNewDocumentHandler";
 import { createOpenCommentHandler } from "example-shared/folio/handlers/createOpenCommentHandler";
 import { createOpenDocumentHandler } from "example-shared/folio/handlers/createOpenDocumentHandler";
+import type { ReactNode } from "react";
+import type React from "react";
 import { useLab } from "src/hooks/useLab";
 import { useRuntime } from "src/hooks/useRuntime";
 

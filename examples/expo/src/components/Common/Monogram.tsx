@@ -1,7 +1,6 @@
+import type { Tone } from "example-shared/types/Tone";
 import type React from "react";
 import { StyleSheet, Text, View } from "react-native";
-
-import type { Tone } from "example-shared/types/Tone";
 import { TONE_COLORS } from "src/utils/constants/colors";
 
 type MonogramProps = { text: string; tone: Tone };

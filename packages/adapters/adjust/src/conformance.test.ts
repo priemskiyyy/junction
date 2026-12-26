@@ -1,5 +1,4 @@
 import { testIncomingSource } from "@priemskiyyy/junction/testing";
-
 import { adjust } from "src/adjust";
 import { createFakeAdjust } from "src/fakeAdjust.fixture";
 

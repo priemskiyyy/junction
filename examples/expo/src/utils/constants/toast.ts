@@ -1,5 +1,4 @@
 import type { JunctionDiagnosticType } from "@priemskiyyy/junction";
-
 import {
   ANSWER_TYPES,
   OUTCOME_TYPES,

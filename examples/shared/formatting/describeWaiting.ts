@@ -1,5 +1,4 @@
 import { match } from "ts-pattern";
-
 import { describeBinding } from "example-shared/formatting/describeBinding";
 import { describeConsumers } from "example-shared/formatting/describeConsumers";
 import type { PendingEntry } from "example-shared/junction/types/PendingEntry";

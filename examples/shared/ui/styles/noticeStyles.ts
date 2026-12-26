@@ -1,5 +1,4 @@
 import { cva } from "class-variance-authority";
-
 import type { Tone } from "example-shared/types/Tone";
 
 /** A notice beside the control it is about. */

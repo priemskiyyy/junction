@@ -1,5 +1,4 @@
 import type { IncomingSource, SourceSink } from "@priemskiyyy/junction";
-
 import type { AppsFlyerDeepLinkLike } from "src/types/AppsFlyerDeepLinkLike";
 import type { AppsFlyerInput } from "src/types/AppsFlyerInput";
 import type { AppsFlyerLike } from "src/types/AppsFlyerLike";

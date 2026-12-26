@@ -1,8 +1,7 @@
+import type { Tone } from "example-shared/types/Tone";
 import { X } from "phosphor-react-native";
 import type React from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-
-import type { Tone } from "example-shared/types/Tone";
 import { TONE_COLORS } from "src/utils/constants/colors";
 
 type CalloutProps = { tone: Tone; text: string; onDismiss?: () => void };

@@ -1,7 +1,6 @@
 import type React from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-
 import { Pill } from "src/components/Common/Pill";
 import { useRuntime } from "src/hooks/useRuntime";
 import { COLORS } from "src/utils/constants/colors";

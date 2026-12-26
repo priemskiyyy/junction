@@ -1,8 +1,7 @@
-import type React from "react";
-import { StyleSheet, Switch, Text, View } from "react-native";
-
 import type { Knob } from "example-shared/lab/types/Knob";
 import type { SwitchKnobId } from "example-shared/lab/types/KnobId";
+import type React from "react";
+import { StyleSheet, Switch, Text, View } from "react-native";
 import { COLORS } from "src/utils/constants/colors";
 
 type SwitchRowProps = {

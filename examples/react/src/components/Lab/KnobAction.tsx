@@ -1,12 +1,11 @@
 import { CircleNotch } from "@phosphor-icons/react";
 import type { Icon } from "@phosphor-icons/react";
-import type React from "react";
-import { useId } from "react";
-
 import type { Knob } from "example-shared/lab/types/Knob";
 import type { ActionKnobId } from "example-shared/lab/types/KnobId";
 import type { LabNotice } from "example-shared/lab/types/LabNotice";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import { useId } from "react";
+import type React from "react";
 import { NoticeCard } from "src/components/Common/NoticeCard";
 
 type KnobActionProps = {

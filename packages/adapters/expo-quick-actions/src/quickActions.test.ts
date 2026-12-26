@@ -1,9 +1,8 @@
 import { intent, Junction } from "@priemskiyyy/junction";
-import { expect, test } from "vitest";
-import { z } from "zod";
-
 import { createFakeQuickActions } from "src/fakeQuickActions.fixture";
 import { quickActions } from "src/quickActions";
+import { expect, test } from "vitest";
+import { z } from "zod";
 
 const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
 

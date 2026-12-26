@@ -1,14 +1,13 @@
 import { useIntent } from "@priemskiyyy/junction-react";
+import { WORKSPACES } from "example-shared/folio/constants/workspaces";
+import { getPaneName } from "example-shared/folio/getPaneName";
+import { getWorkspacesOf } from "example-shared/folio/getWorkspacesOf";
+import { createOpenDocumentHandler } from "example-shared/folio/handlers/createOpenDocumentHandler";
+import type { PaneState } from "example-shared/folio/types/PaneState";
+import { getPersonName } from "example-shared/formatting/getPersonName";
 import { CaretRight, FileText, SignOut } from "phosphor-react-native";
 import type React from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-
-import { WORKSPACES } from "example-shared/folio/constants/workspaces";
-import { createOpenDocumentHandler } from "example-shared/folio/handlers/createOpenDocumentHandler";
-import { getPaneName } from "example-shared/folio/getPaneName";
-import { getWorkspacesOf } from "example-shared/folio/getWorkspacesOf";
-import type { PaneState } from "example-shared/folio/types/PaneState";
-import { getPersonName } from "example-shared/formatting/getPersonName";
 import { Button } from "src/components/Common/Button";
 import { DocumentView } from "src/components/Folio/DocumentView";
 import { PersonMonogram } from "src/components/Folio/PersonMonogram";

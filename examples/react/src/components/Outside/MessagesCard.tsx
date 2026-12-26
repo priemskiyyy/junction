@@ -1,8 +1,7 @@
 import { ChatCircleText, LinkSimple } from "@phosphor-icons/react";
-import type React from "react";
-
 import { MESSAGES } from "example-shared/device/constants/messages";
 import { PEOPLE } from "example-shared/folio/constants/people";
+import type React from "react";
 import { Monogram } from "src/components/Common/Monogram";
 import { OutsideCard } from "src/components/Outside/OutsideCard";
 import { useLab } from "src/hooks/useLab";

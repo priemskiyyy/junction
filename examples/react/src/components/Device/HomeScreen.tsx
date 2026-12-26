@@ -6,10 +6,9 @@ import {
   Signpost,
 } from "@phosphor-icons/react";
 import clsx from "clsx";
+import { SHORTCUTS } from "example-shared/device/constants/shortcuts";
 import type React from "react";
 import { useState } from "react";
-
-import { SHORTCUTS } from "example-shared/device/constants/shortcuts";
 import { useLab } from "src/hooks/useLab";
 
 const OTHER_APPS = [

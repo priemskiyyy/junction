@@ -2,7 +2,6 @@ import { useInbox } from "@priemskiyyy/junction-react";
 import { Tray } from "phosphor-react-native";
 import type React from "react";
 import { ScrollView, StyleSheet } from "react-native";
-
 import { EmptyState } from "src/components/Common/EmptyState";
 import { SectionTitle } from "src/components/Common/SectionTitle";
 import { InboxEntryCard } from "src/components/Inbox/InboxEntryCard";

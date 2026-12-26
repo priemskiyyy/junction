@@ -1,5 +1,4 @@
 import type { JunctionDiagnosticType } from "@priemskiyyy/junction";
-
 import type { Tone } from "example-shared/types/Tone";
 
 /** One line of the lab's timeline: a diagnostic event of Folio's Junction, or a line the lab wrote about the device. */

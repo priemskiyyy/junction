@@ -1,14 +1,13 @@
-import { expect, test, vi } from "vitest";
-
 import type { IntentExecution } from "src/types/IntentExecution";
 import { createDeferred } from "src/utils/common/createDeferred";
-import { JunctionError } from "src/utils/JunctionError";
 import {
   ANNOUNCEMENT_URL,
   DOCUMENT_URL,
   createJunction,
   tick,
 } from "src/utils/junction.fixture";
+import { JunctionError } from "src/utils/JunctionError";
+import { expect, test, vi } from "vitest";
 
 const getWaiting = (junction: ReturnType<typeof createJunction>["junction"]) =>
   junction.inbox.get().flatMap((entry) => {

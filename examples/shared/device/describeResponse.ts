@@ -1,5 +1,4 @@
 import type { NotificationResponseLike } from "@priemskiyyy/junction-expo-notifications";
-
 import { DEFAULT_ACTION_ID } from "example-shared/device/constants/notifications";
 
 /** A notification press in the device log's words: which notification, and which of its actions. */

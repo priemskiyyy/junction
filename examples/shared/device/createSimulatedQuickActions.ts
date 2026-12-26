@@ -2,7 +2,6 @@ import type {
   QuickActionLike,
   QuickActionsLike,
 } from "@priemskiyyy/junction-expo-quick-actions";
-
 import type { DeviceLog } from "example-shared/device/types/DeviceLog";
 
 /** expo-quick-actions for one launch: `initial` is the action the app launched from, read as a constant, and later actions go only to the listeners it has. */

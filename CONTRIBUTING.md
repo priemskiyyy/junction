@@ -78,6 +78,8 @@ A new test is watched failing once before it is trusted. When the implementation
 
 `pnpm test:mutation` plants the mistakes of `scripts/mutants.mjs`, one at a time, and expects a red test for each. A mistake exists only in what Vitest loads, so no source file changes, not even when the run is stopped. `pnpm test:mutation expiry` runs only those that say so or that are in a file with that name. Each `find` fits exactly one place, so a rename has to update it.
 
+`pnpm lint:canon` checks the style of the owner. Canon is a private package, so it needs a built checkout of it: `ASSAY_CANON=~/canon pnpm lint:canon`. CI does not run it. A rule that does not fit has its reason in `scripts/lint-canon.mjs`.
+
 `pnpm test:package` packs every package and compiles a consumer of it with TypeScript 5.8, 6 and 7, with `exactOptionalPropertyTypes` on and off. TypeScript 7 lives in `tools/typescript-7`, because some tools still need the API of 6.
 
 ## Documentation

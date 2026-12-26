@@ -1,7 +1,6 @@
+import { NOTIFICATION_PRESETS } from "example-shared/device/constants/notificationPresets";
 import { Bell } from "phosphor-react-native";
 import type React from "react";
-
-import { NOTIFICATION_PRESETS } from "example-shared/device/constants/notificationPresets";
 import { Card } from "src/components/Common/Card";
 import { NotificationBanner } from "src/components/Try/NotificationBanner";
 

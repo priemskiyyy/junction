@@ -1,11 +1,10 @@
-import { expect, test } from "vitest";
-import { z } from "zod";
-
 import type { IntentDefinition } from "src/types/IntentDefinition";
 import type { RestorableIntent } from "src/types/internal/RestorableIntent";
 import { intent } from "src/utils/intent";
 import { getFingerprint } from "src/utils/internal/inbox/getFingerprint";
 import { getRestoredInbox } from "src/utils/internal/storage/getRestoredInbox";
+import { expect, test } from "vitest";
+import { z } from "zod";
 
 const OpenDocument = z
   .object({ workspaceId: z.string(), documentId: z.string() })

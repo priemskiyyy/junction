@@ -1,3 +1,8 @@
+import { ACTION_KNOBS, SWITCH_KNOBS } from "example-shared/lab/constants/knobs";
+import type {
+  ActionKnobId,
+  SwitchKnobId,
+} from "example-shared/lab/types/KnobId";
 import type { Icon } from "phosphor-react-native";
 import {
   ArrowCounterClockwise,
@@ -7,16 +12,10 @@ import {
 } from "phosphor-react-native";
 import type React from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
-
-import { ACTION_KNOBS, SWITCH_KNOBS } from "example-shared/lab/constants/knobs";
-import type {
-  ActionKnobId,
-  SwitchKnobId,
-} from "example-shared/lab/types/KnobId";
-import { Button } from "src/components/Common/Button";
-import { SectionTitle } from "src/components/Common/SectionTitle";
 import { ActionRow } from "src/components/Break/ActionRow";
 import { SwitchRow } from "src/components/Break/SwitchRow";
+import { Button } from "src/components/Common/Button";
+import { SectionTitle } from "src/components/Common/SectionTitle";
 import { useLab } from "src/hooks/useLab";
 import { useObservable } from "src/hooks/useObservable";
 import { COLORS } from "src/utils/constants/colors";

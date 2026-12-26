@@ -169,6 +169,14 @@ assert.deepEqual(
 const broken = [];
 let checked = 0;
 
+const getTargetFile = (route) => {
+  if (route.endsWith("/") || route === "") {
+    return `${route}index.html`;
+  }
+
+  return path.extname(route) ? route : `${route}.html`;
+};
+
 for (const file of sources) {
   const markdown = readFileSync(file, "utf8");
 
@@ -338,12 +346,7 @@ for (const file of files) {
 
     const route = decodeURIComponent(target.pathname.slice(base.length));
 
-    const targetFile =
-      route.endsWith("/") || route === ""
-        ? `${route}index.html`
-        : path.extname(route)
-          ? route
-          : `${route}.html`;
+    const targetFile = getTargetFile(route);
 
     assert.ok(
       existsSync(path.join(output, targetFile)),

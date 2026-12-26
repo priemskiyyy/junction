@@ -1,5 +1,4 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-
 import { BRAND_BRIEF_MESSAGE } from "example-shared/device/constants/messages";
 import { createOpenDocumentHandler } from "example-shared/folio/handlers/createOpenDocumentHandler";
 import { createIntentLab } from "example-shared/lab/createIntentLab";

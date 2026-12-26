@@ -2,7 +2,6 @@ import type { Icon } from "phosphor-react-native";
 import type React from "react";
 import type { ViewStyle } from "react-native";
 import { Pressable, StyleSheet, Text } from "react-native";
-
 import { COLORS } from "src/utils/constants/colors";
 
 type ButtonProps = {

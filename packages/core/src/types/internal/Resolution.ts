@@ -1,5 +1,5 @@
-import type { Issue } from "src/types/Issue";
 import type { PreparedIntent } from "src/types/internal/PreparedIntent";
+import type { Issue } from "src/types/Issue";
 import type { RejectionReason } from "src/types/RejectionReason";
 
 export type Resolution =

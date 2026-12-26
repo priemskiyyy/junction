@@ -1,9 +1,8 @@
 import { intent, Junction } from "@priemskiyyy/junction";
-import { expect, test } from "vitest";
-import { z } from "zod";
-
 import { adjust } from "src/adjust";
 import { createFakeAdjust } from "src/fakeAdjust.fixture";
+import { expect, test } from "vitest";
+import { z } from "zod";
 
 const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
 
