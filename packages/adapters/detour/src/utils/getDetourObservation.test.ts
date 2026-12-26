@@ -41,3 +41,28 @@ test("a URL without Detour's parameters is pushed whole, with no claim about def
     input: { url: "detour://documents/42?ref=mail" },
   });
 });
+
+test.each([
+  {
+    link: "?linkType=pdf",
+    url: "detour://documents/42?linkType=pdf&linkType=deferred&fromDeepLink=true",
+  },
+  {
+    link: "?fromDeepLink=mail&ref=a",
+    url: "detour://documents/42?fromDeepLink=mail&fromDeepLink=true&ref=a&linkType=deferred",
+  },
+])(
+  "React Native's URLSearchParams puts equal names together, and the link still keeps $link of its own",
+  ({ link, url }) => {
+    expect(getDetourObservation(url)).toEqual({
+      input: { url: `detour://documents/42${link}` },
+      deferred: true,
+    });
+  },
+);
+
+test("a value that only begins like one of Detour's is not Detour's", () => {
+  const url = "detour://documents/42?fromDeepLink=true&linkType=deferredX";
+
+  expect(getDetourObservation(url)).toEqual({ input: { url } });
+});

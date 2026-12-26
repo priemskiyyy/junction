@@ -19,7 +19,7 @@ export const session: ObservableValue<JunctionIdentity> = {
 };
 ```
 
-`status` is `restoring` while your app does not know yet, `anonymous` when nobody is signed in, and `authenticated` with the `account`. `start()` reads and subscribes to it before any source attaches. A `get()` that throws, or an account `id` that is not a string, reads as `restoring`, so account-bound intents wait instead of running for a guess.
+`status` is `restoring` while your app does not know yet, `anonymous` when nobody is signed in, and `authenticated` with the `account`. `start()` reads and subscribes to it before any source attaches. A `get()` that throws, a `status` that is none of these, or an account `id` that is not a string, reads as `restoring`, so account-bound intents wait instead of running for a guess.
 
 An intent that only needs someone signed in is not account-bound: that is readiness, `ready: () => session.get().status === "authenticated"`.
 

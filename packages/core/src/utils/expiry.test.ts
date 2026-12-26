@@ -206,3 +206,36 @@ test("a retry asked for while the wall clock is set back comes due after its del
 
   expect(runs).toEqual([1, 2]);
 });
+
+test.each([
+  { moment: "one millisecond before the deadline", at: 1_599_999, runs: 1 },
+  { moment: "at the deadline", at: 1_600_000, runs: 0 },
+])(
+  "a commit $moment runs its effect $runs times, although the timer of the deadline is late",
+  async ({ at, runs }) => {
+    const { junction } = start();
+    const held = createDeferred();
+    const effect = vi.fn();
+
+    junction.subscribe(
+      "showAnnouncement",
+      async (_payload, { commit }) => {
+        await held.promise;
+
+        return commit(effect);
+      },
+      { timeout: 2_000_000 },
+    );
+    await junction.dispatch("showAnnouncement", { announcementId: "a-1" });
+    await vi.advanceTimersByTimeAsync(0);
+
+    // A device that slept wakes up with the time gone by and no timer run yet.
+    vi.setSystemTime(at);
+    held.resolve();
+    await Promise.resolve();
+    await Promise.resolve();
+    await Promise.resolve();
+
+    expect(effect.mock.calls).toHaveLength(runs);
+  },
+);

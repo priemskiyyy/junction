@@ -4,7 +4,7 @@ import type { StandardSchema } from "src/types/StandardSchema";
 import { isPlainObject } from "src/utils/common/isPlainObject";
 import { intent } from "src/utils/intent";
 import { Junction } from "src/utils/Junction";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 // A payload of one reference, validated by hand: the suite runs without a schema library.
 const reference: StandardSchema<unknown, { reference: string }> = {
@@ -107,7 +107,8 @@ export const testInboxStorage = ({
         { interaction: { key: "occurrence-1" } },
       );
 
-      await tick();
+      // The handler runs once its lease is written, and flush() waits only for what changed before it.
+      await vi.waitFor(() => expect(junction.inbox.get()).toEqual([]));
       await expect(junction.storage.flush()).resolves.toEqual({
         state: "ready",
         durability: "committed",

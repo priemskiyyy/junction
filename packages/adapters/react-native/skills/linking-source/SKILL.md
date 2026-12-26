@@ -146,6 +146,7 @@ export const documentLinks = junction.subscribe(
 
 - Linking reports no occurrence id, so the source passes no interaction key and Junction cannot recognize a repeat. Two taps on the same link are two intents.
 - A JavaScript reload, a development reload or `Updates.reloadAsync()` starts a new runtime. Its `getInitialURL()` answers the launch URL again, so the launch link is admitted again.
+- On Android a link can open a new activity while JavaScript goes on running, for example after the back button closed the app. React Native emits no `url` event for it, so Junction does not see it.
 - A navigation to the screen the link names is safe to run twice. Do not deduplicate by URL: a second tap on the same link is a real request.
 
 ### Give each URL one owner

@@ -3,6 +3,15 @@
 ## Unreleased
 
 - Core: `@priemskiyyy/junction/testing` accepts Vitest 5 beside Vitest 4.
+- Core: a Junction that a listener disposes while its storage restores stays disposed. It used to come back to life: it accepted intents, ran handlers and could lease one intent again without end.
+- Core: `dispatch()` and a source's push are refused as `disposed` while `dispose()` runs. They used to be accepted and lost.
+- Core: `commit()` runs no effect when a listener of `effect committed` switches the account or disposes the Junction, and throws `STALE_EXECUTION` as soon as `identity changed` is told. The effect used to run for the account that had left.
+- Core: an identity store that changes its object in place is noticed. The attempt of the account that left used to go on.
+- Core: an identity `status` that is none of the three reads as `restoring`. Account-bound intents used to run without an account, or stopped every intent behind them.
+- Core: the launch read of an attachment is called with its object, as its `dispose` is, so a class works.
+- Conformance suite: `testInboxStorage` waits for a storage whose writes take time.
+- Detour: a link with a `linkType` or `fromDeepLink` of its own keeps it, and its claim about deferral, over React Native's `URLSearchParams` too.
+- Expo notifications: the `category` of a press without one is `null` on Android too, where it was missing.
 
 ## @priemskiyyy/junction 0.1.1 - 2026-12-14
 

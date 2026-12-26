@@ -612,6 +612,15 @@ export class Junction<
   }: Omit<Candidate, "interaction"> & {
     interaction: { channel: string[]; key: string } | null;
   }): Admission | Promise<Admission> {
+    // The sources are disposed before the inbox, and what one of them still says must not be accepted into it.
+    if (this.#state === "DISPOSED") {
+      const rejection = getRejection("disposed", "The Junction was disposed.");
+
+      this.#recordAdmission(rejection, getSourceName(candidate.provenance));
+
+      return rejection;
+    }
+
     // An occurrence key comes from outside, so its length is checked here.
     if (
       interaction !== null &&
@@ -752,6 +761,12 @@ export class Junction<
         quarantined: restored.quarantined.length,
       },
     });
+
+    // A listener that heard what was restored may have disposed the Junction, and its storage with it.
+    if (this.#state !== "STARTED") {
+      return "none";
+    }
+
     this.#createWriter(storage, parsed.revision);
     this.#finishHydration();
 
@@ -780,6 +795,11 @@ export class Junction<
   }
 
   #finishHydration() {
+    // So may one that heard the storage's status, and a disposed inbox never starts.
+    if (this.#state !== "STARTED") {
+      return;
+    }
+
     const staged = this.#staged ?? [];
 
     this.#staged = null;

@@ -3,7 +3,9 @@ import { intent } from "src/utils/intent";
 import { Junction } from "src/utils/Junction";
 import {
   ANNOUNCEMENT_URL,
+  authenticated,
   createJunction,
+  DOCUMENT_URL,
   tick,
 } from "src/utils/junction.fixture";
 import { expect, test, vi } from "vitest";
@@ -321,3 +323,53 @@ test("an intent a listener retries in the middle of a turn never drops out of th
     ["other:pending"],
   ]);
 });
+
+test.each([
+  {
+    listener: "switches the account",
+    code: "IDENTITY_CHANGED",
+    act: ({ identity }: ReturnType<typeof createJunction>) =>
+      identity.set(authenticated("account-4")),
+  },
+  {
+    listener: "disposes the Junction",
+    code: "",
+    act: ({ junction }: ReturnType<typeof createJunction>) =>
+      junction.dispose(),
+  },
+])(
+  "an event listener that $listener as an effect is about to run keeps the effect from running",
+  async ({ act, code }) => {
+    const app = createJunction();
+    const effect = vi.fn();
+    const errors: unknown[] = [];
+
+    app.junction.diagnostics.events.subscribe(({ type }) => {
+      if (type === "effect committed") {
+        act(app);
+      }
+    });
+    app.junction.subscribe("openDocument", (_payload, { commit }) => {
+      try {
+        commit(effect);
+      } catch (error) {
+        errors.push(error);
+      }
+    });
+    app.junction.start();
+    app.links.emit({ input: { url: DOCUMENT_URL } });
+    await tick();
+
+    expect(effect.mock.calls).toEqual([]);
+    expect(errors).toMatchObject([{ code: "STALE_EXECUTION" }]);
+    expect(
+      app.junction.inbox.get().flatMap((entry) => {
+        if (entry.state !== "interrupted") {
+          return [];
+        }
+
+        return [entry.error.code];
+      }),
+    ).toEqual(code === "" ? [] : [code]);
+  },
+);

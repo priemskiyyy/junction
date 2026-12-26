@@ -14,7 +14,8 @@ export const getPressObservation = (
   const input: NotificationPressInput = {
     notification: {
       id: request.identifier,
-      category: request.content.categoryIdentifier,
+      // Android leaves the field out where the SDK's types promise null.
+      category: request.content.categoryIdentifier ?? null,
     },
     action: { id: actionIdentifier, text: userText ?? null },
     data: request.content.data ?? {},

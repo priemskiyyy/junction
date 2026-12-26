@@ -46,10 +46,10 @@
       ]
     },
     "skill:packages/adapters/appsflyer/skills/appsflyer-source/SKILL.md": {
-      "fingerprint": "c5095f195ea21621ace63fa559e451dfc97f58142800dd3f8f3698301509b427",
+      "fingerprint": "920cd780ed0fd004642ba0f8c0cdbd63274fbb11cc70f404c3d1dbe31f2f7cb6",
       "snapshot": {
         "docs/sources/appsflyer.md": "76a14ea35819a3a2575fdffdad44aff706f2f1d2ada15292971351b4db2675d8",
-        "packages/adapters/appsflyer/README.md": "4da8877c6189138b00e56479a5a630f5d342084cbfc7ae90cad692db68d21ede",
+        "packages/adapters/appsflyer/README.md": "038e2dccaab5e068aec6498fa0f031c52f706f2f1e076cd23c46e86319231653",
         "packages/adapters/appsflyer/skills/appsflyer-source/SKILL.md": "8218057b856bf97d463030786e41a694b99be448a701a5147dea0bebbe4e3b6c",
         "packages/adapters/appsflyer/src/appsFlyer.test.ts": "8933c822dfea21dff08ffa596c64b84068dec9f6cb1ad617b67697c656b48224",
         "packages/adapters/appsflyer/src/appsFlyer.ts": "aac9492c5de4241f855901987f94ad29df2278d6061d6704a68d592064ebb621",
@@ -60,11 +60,11 @@
         "packages/adapters/appsflyer/src/types/AppsFlyerSourceOptions.ts": "9bd42660e015c20083bbb68bf2b6b3e54f214efd0adf57e1ac85806057256fb2",
         "packages/adapters/appsflyer/src/utils/constants/appsFlyer.ts": "61bdbe17ef5567f61e060d3dd3efbe18debd3fda0ae596876b2d9476cd5adbed"
       },
-      "head": "6e65bb619c5961cea50ae6243b478ece15fdd61d",
-      "outcome": "no-change",
-      "reason": "The order of imports, the notation of arrays and three equal expressions. Nothing that a skill describes changed.",
+      "head": "3970e3043a22bd53cdf4f3b52b23a2252638a835",
+      "outcome": "updated",
+      "reason": "Read each skill beside the changed code. bind-accounts names a status that Junction does not know, detour-source and expo-notifications-source name what is removed and that a missing category is null, linking-source names the link that Android keeps. The others already promised what the fixes now keep: a disposed Junction never starts again and refuses dispatches, and a commit fails once the identity changed.",
       "evidence": [
-        "Changed: packages/adapters/appsflyer/src/appsFlyer.test.ts, packages/adapters/appsflyer/src/appsFlyer.ts at 6e65bb619c5961cea50ae6243b478ece15fdd61d"
+        "Changed: packages/adapters/appsflyer/README.md at 3970e3043a22bd53cdf4f3b52b23a2252638a835"
       ]
     },
     "skill:packages/adapters/branch/skills/branch-source/SKILL.md": {
@@ -90,33 +90,33 @@
       ]
     },
     "skill:packages/adapters/detour/skills/detour-source/SKILL.md": {
-      "fingerprint": "ff97ce5b15cc5e2bfe67f3111637f4f8434e49c07781da42f95d62714f2816e3",
+      "fingerprint": "2e59a336e781387c9833a30bbf138faf9cd8e72d2a8ee425135db685860a8c22",
       "snapshot": {
         "docs/sources/detour.md": "e1ebcfb2f2e41f9940e156768f50a59d577abee70290c26d94cbe5298a3044a9",
-        "packages/adapters/detour/README.md": "8e2402406e70c2aff02193a2ce531fe373efa21fec08e66f0664216d6d0ce3d2",
-        "packages/adapters/detour/skills/detour-source/SKILL.md": "24419d182c4552b11a51b9e8eb08a450202d42d9112fde3668d38ecb0e527c94",
+        "packages/adapters/detour/README.md": "a4b50b11d843f136bf84215fe774e686c7ac7cc2059dcb18937492f601a27c5d",
+        "packages/adapters/detour/skills/detour-source/SKILL.md": "e3f13d5b8bc45ed12e04772d1224f5922e777823ee65921d5e3bff784892ef26",
         "packages/adapters/detour/src/detour.contracts.ts": "7b0b9a5f95bd360a9a51820bf70f7bc8fb68a903bd942568f68dd9b1b2d110c8",
         "packages/adapters/detour/src/detour.test.ts": "17bcc1928da6dccd20505c41958fd977ea10b734ef65b2dc793088c6f9120943",
         "packages/adapters/detour/src/detour.ts": "8763f6da4ecc5a0b7ef0fa994e6366fdd2ae4d00bb983a0d4916fa030461acb4",
         "packages/adapters/detour/src/fakeDetour.fixture.ts": "a401099ff5328a4f1dca8395361ab5a6eb5139378fe8725222f7c6197d61987c",
         "packages/adapters/detour/src/types/DetourInput.ts": "89d21627372a81b6dded630ed0c6b5ec5b5cdd505653568f0a9495860f72fab0",
         "packages/adapters/detour/src/types/DetourLike.ts": "991445d328948e6f07f2779776ee5107115e973b9465185328de9d8ba5a43195",
-        "packages/adapters/detour/src/utils/constants/detour.ts": "2b6031a01bd9d7454350e51e135d3e6fc7437e878f725c7f4c370fd8372294df",
-        "packages/adapters/detour/src/utils/getDetourObservation.ts": "105328ab65989c1b4d701a4bf1c219b3673a079ab82562c9e74c1aedeceb15b0"
+        "packages/adapters/detour/src/utils/constants/detour.ts": "6b25f7017251f2f796b880426a53c3d2b5879e6af3a2bf927dee7d42ef797623",
+        "packages/adapters/detour/src/utils/getDetourObservation.ts": "3665fdf33cc1a93cb664a4201fd86afd67cedb489a35f9b1db39eed262988ca2"
       },
-      "head": "6e65bb619c5961cea50ae6243b478ece15fdd61d",
-      "outcome": "no-change",
-      "reason": "The order of imports, the notation of arrays and three equal expressions. Nothing that a skill describes changed.",
+      "head": "3970e3043a22bd53cdf4f3b52b23a2252638a835",
+      "outcome": "updated",
+      "reason": "Read each skill beside the changed code. bind-accounts names a status that Junction does not know, detour-source and expo-notifications-source name what is removed and that a missing category is null, linking-source names the link that Android keeps. The others already promised what the fixes now keep: a disposed Junction never starts again and refuses dispatches, and a commit fails once the identity changed.",
       "evidence": [
-        "Changed: packages/adapters/detour/src/detour.test.ts, packages/adapters/detour/src/detour.ts, packages/adapters/detour/src/utils/getDetourObservation.ts at 6e65bb619c5961cea50ae6243b478ece15fdd61d"
+        "Changed: packages/adapters/detour/README.md, packages/adapters/detour/skills/detour-source/SKILL.md, packages/adapters/detour/src/utils/constants/detour.ts, packages/adapters/detour/src/utils/getDetourObservation.ts at 3970e3043a22bd53cdf4f3b52b23a2252638a835"
       ]
     },
     "skill:packages/adapters/expo-notifications/skills/expo-notifications-source/SKILL.md": {
-      "fingerprint": "882ad9f08a2fbf080600d970cd9f518e987efcaac5a8faebe5c2a7bdb86aa2ba",
+      "fingerprint": "f8c32a8244dea67d794fcec2b1d31b527196b0b08216cf277dd869d2edf9ef36",
       "snapshot": {
         "docs/sources/expo-notifications.md": "0822dfa9202985e094a5e17069690b9658c3d960e3ed01fd71562a9da14dc8dd",
         "packages/adapters/expo-notifications/README.md": "b83fb1546ff71e247e1ce4a52bdac187718ead236bfa77840732e0cb34becb69",
-        "packages/adapters/expo-notifications/skills/expo-notifications-source/SKILL.md": "cc33ff4d7c40950081fe4bdc2a9f3766b82c6ddb5985a11a4b39ab1ef19aaaec",
+        "packages/adapters/expo-notifications/skills/expo-notifications-source/SKILL.md": "f08079e8b8454a14f007403671b993446c7004bdc0232cc23c85263aa81254c1",
         "packages/adapters/expo-notifications/src/fakeNotifications.fixture.ts": "281599bde25cf74c8fe2cc3158f1427d889985a59536f22621c17a1bab7b976d",
         "packages/adapters/expo-notifications/src/notifications.contracts.ts": "91da8b66969559cda91165ae0782b9d53217ab24a0ab0179885de2906c397966",
         "packages/adapters/expo-notifications/src/notifications.test.ts": "d7c84495b631d0b3a3083379fe088c9f1c56981a25373e554ce9c5c2f79661b4",
@@ -126,13 +126,13 @@
         "packages/adapters/expo-notifications/src/types/NotificationsLike.ts": "3547ad12927941397b36bd1a289a471aab033926096c7b07eefc2c406790e435",
         "packages/adapters/expo-notifications/src/types/NotificationsSourceOptions.ts": "67fa4fef51e2edb918ea7f1f5649cdff1866e59ffa3faabcd0758908571af814",
         "packages/adapters/expo-notifications/src/utils/constants/notifications.ts": "e8610d787dc0dd18ac1ba26dbdd2459d503d8b3846bf5954d51e8db2d18488b8",
-        "packages/adapters/expo-notifications/src/utils/getPressObservation.ts": "b31f2d7d1d4f64d63ff6c62652e1676ef0fc866617e50d353c8a5f1360743f99"
+        "packages/adapters/expo-notifications/src/utils/getPressObservation.ts": "66c75d8d649571c4e5784333ac735cd3cc580362ec8fc6fc74eb02d49c94a3c9"
       },
-      "head": "6e65bb619c5961cea50ae6243b478ece15fdd61d",
-      "outcome": "no-change",
-      "reason": "The order of imports, the notation of arrays and three equal expressions. Nothing that a skill describes changed.",
+      "head": "3970e3043a22bd53cdf4f3b52b23a2252638a835",
+      "outcome": "updated",
+      "reason": "Read each skill beside the changed code. bind-accounts names a status that Junction does not know, detour-source and expo-notifications-source name what is removed and that a missing category is null, linking-source names the link that Android keeps. The others already promised what the fixes now keep: a disposed Junction never starts again and refuses dispatches, and a commit fails once the identity changed.",
       "evidence": [
-        "Changed: packages/adapters/expo-notifications/src/notifications.test.ts, packages/adapters/expo-notifications/src/notifications.ts, packages/adapters/expo-notifications/src/utils/getPressObservation.ts at 6e65bb619c5961cea50ae6243b478ece15fdd61d"
+        "Changed: packages/adapters/expo-notifications/skills/expo-notifications-source/SKILL.md, packages/adapters/expo-notifications/src/utils/getPressObservation.ts at 3970e3043a22bd53cdf4f3b52b23a2252638a835"
       ]
     },
     "skill:packages/adapters/expo-quick-actions/skills/expo-quick-actions-source/SKILL.md": {
@@ -158,11 +158,11 @@
       ]
     },
     "skill:packages/adapters/react-native/skills/linking-source/SKILL.md": {
-      "fingerprint": "e57117b5abedd86debcfd18d92e4d6f12a4a54a22ff2c710725e283a2acc0c58",
+      "fingerprint": "dd2a88fb4effe83dd50b56542efbd681e610ad0503f2b0b2661bed202b4ab214",
       "snapshot": {
         "docs/sources/linking.md": "058fbd21f6b432f05edcb256ac68f89ec8202d94e0081e631807e31eb25f614d",
-        "packages/adapters/react-native/README.md": "4c022618a02669f89f2470bf1253b7ca72c6e6613a728ca8b621cab85aee1433",
-        "packages/adapters/react-native/skills/linking-source/SKILL.md": "c4a1be16fcc9e59a69957e19ad10b5073a026c9f630c034e29782596171f707a",
+        "packages/adapters/react-native/README.md": "5e2204ff0d8ae72d6b707d206e2aeaca5b153c10a9e6d800c6e6d26d180bd4ec",
+        "packages/adapters/react-native/skills/linking-source/SKILL.md": "f7937091c88a101f7025fbcf920d3110d6435f1cdfbead0ba5dcb6d5a52114ce",
         "packages/adapters/react-native/src/fakeExpoLinking.fixture.ts": "c0429a4250dea561aea1faa4d341ce42382042a5b59d4304800063d22e0fee0e",
         "packages/adapters/react-native/src/linking.test.ts": "c12f203ce791a319ebe8892fdf6f6c737915742feb5386d0270145503b2dc23e",
         "packages/adapters/react-native/src/linking.ts": "f691180d0f201775021288a48133c5b1a1aaa6f53d46e8ac67234535d93a0be5",
@@ -171,34 +171,34 @@
         "packages/adapters/react-native/src/types/LinkingSourceOptions.ts": "c8b64f0ee7dafbabbb9579c1c3899f8c0f01399b6281b91a52715d8d29e512c1",
         "packages/adapters/react-native/src/utils/constants/linking.ts": "8c0f97e3ff9980afbf8b622f29afb24e06ecd36e91a196b250484bfde14e0bdd"
       },
-      "head": "6e65bb619c5961cea50ae6243b478ece15fdd61d",
-      "outcome": "no-change",
-      "reason": "The order of imports, the notation of arrays and three equal expressions. Nothing that a skill describes changed.",
+      "head": "3970e3043a22bd53cdf4f3b52b23a2252638a835",
+      "outcome": "updated",
+      "reason": "Read each skill beside the changed code. bind-accounts names a status that Junction does not know, detour-source and expo-notifications-source name what is removed and that a missing category is null, linking-source names the link that Android keeps. The others already promised what the fixes now keep: a disposed Junction never starts again and refuses dispatches, and a commit fails once the identity changed.",
       "evidence": [
-        "Changed: packages/adapters/react-native/src/linking.test.ts, packages/adapters/react-native/src/linking.ts at 6e65bb619c5961cea50ae6243b478ece15fdd61d"
+        "Changed: packages/adapters/react-native/README.md, packages/adapters/react-native/skills/linking-source/SKILL.md at 3970e3043a22bd53cdf4f3b52b23a2252638a835"
       ]
     },
     "skill:packages/core/skills/bind-accounts/SKILL.md": {
-      "fingerprint": "ea538b2d18f6fd210f4eb9cd9e4e13d67193c5145c6be1abece3b7b8c7ad44dc",
+      "fingerprint": "5273b1236c0bad7695a2ead2fe9b46f356805418e6a0d2b3eb4679e1694770c0",
       "snapshot": {
-        "docs/identity.md": "0091efd8fdec4c4bfd3523f382e286834cc790caf8017811ce9d2bc1e667d874",
+        "docs/identity.md": "8c1ea2eb48e2373a92b71dce8181c2e03f854af74378fdd27cc676b258185432",
         "docs/security.md": "7c7908a4d6279e6f0f334ff899e01c5bf120286fdd40678c4e64ab0617cf168c",
-        "packages/core/skills/bind-accounts/SKILL.md": "ae0650215c31968ea38ef810eadd6ed3af217c9883d706ea98fd4a4f0159319f",
+        "packages/core/skills/bind-accounts/SKILL.md": "be65528d7ea7cb0da97cb087bd0384d0aea28870414d2003b79d07b892c15557",
         "packages/core/src/types/IntentOptions.ts": "02a7f124e012d2a577194977333677a6f9182dd11693c95b61e57c1420e32fdf",
         "packages/core/src/types/JunctionIdentity.ts": "cae2713459fd9ef46b4677aee1d9f3ca16fbfafd7834887726c2c4021ebcd5aa",
-        "packages/core/src/utils/internal/identity/IdentityBinding.ts": "a287e45ef83faf860281522c8bed0f68e513b25f062af3ee52eb17387f03019c",
+        "packages/core/src/utils/internal/identity/IdentityBinding.ts": "330a6e11eb7279fbcd9c7ccde81394f30e80ba7e0a40430f3ba8cbe9268bfb3d",
         "packages/core/src/utils/internal/inbox/getBinding.ts": "a0d8f3bc64a8111c5f57acc32b968aa58e9eedac7725652013040404eab66028",
         "packages/core/src/utils/internal/routes/prepareIntent.ts": "6194e6afbc9b16ebfaae942e85f10880458f412d553441e312519b33c09f21c0"
       },
-      "head": "3d1a99583934d77ba46143007f7cf252b721aaac",
-      "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "head": "3970e3043a22bd53cdf4f3b52b23a2252638a835",
+      "outcome": "updated",
+      "reason": "Read each skill beside the changed code. bind-accounts names a status that Junction does not know, detour-source and expo-notifications-source name what is removed and that a missing category is null, linking-source names the link that Android keeps. The others already promised what the fixes now keep: a disposed Junction never starts again and refuses dispatches, and a commit fails once the identity changed.",
       "evidence": [
-        "Changed: packages/core/skills/bind-accounts/SKILL.md at ab6dff5b232d9052bf079bb5871c1e54c05dc53a"
+        "Changed: docs/identity.md, packages/core/skills/bind-accounts/SKILL.md, packages/core/src/utils/internal/identity/IdentityBinding.ts at 3970e3043a22bd53cdf4f3b52b23a2252638a835"
       ]
     },
     "skill:packages/core/skills/consume-intents/SKILL.md": {
-      "fingerprint": "e64309f16a8b82c265646d94f2d5ad7fb80b8feb952e595a6eb9205dddbdfbb4",
+      "fingerprint": "43480e6ccfd79b2610a2637ce5f75915c04a9a401f574c054d0027bfc7bf7fce",
       "snapshot": {
         "docs/consumers.md": "120c49159d2f33e796defcce4e8724cd5f7422c61d6c5a3f560a73d3634a742f",
         "docs/execution.md": "29fa2414abd1261a43c7f33df1e42b8609af4aed1b972a4a93a683ceb47bfdb1",
@@ -206,18 +206,18 @@
         "packages/core/skills/consume-intents/SKILL.md": "7d0ea68dfb39b7e085f41d8edca5f93c8e643f830d623c80b20c6d87858c3a60",
         "packages/core/src/types/ConsumerOptions.ts": "9dea27876bd2a1250e3f24b7932c1f152dd150967b2d05d1987fd99e62df74e0",
         "packages/core/src/types/IntentExecution.ts": "33271ee876dd2c54d0c47cf461ac09166777246ca981613af3ca03af139d07e3",
-        "packages/core/src/utils/Junction.ts": "a7f01d2020222d4a01bc4d2d11df366ac50dd0ba67c6d8d0bbb51465ca499138",
+        "packages/core/src/utils/Junction.ts": "6e604fd1064c13550a952ff844943923ce57f1233dcb4b484167dc30949dc191",
         "packages/core/src/utils/internal/consumers/getReadiness.ts": "b8ccc99613b01a5d371d2951dc019f18425ef09ff2c4bfc28622c8525eec4d13",
         "packages/core/src/utils/internal/consumers/selectOwner.ts": "5cbe2e0dd1d37834c702ab8d128020aef9bfbd4e171223b7d37b4437449db097",
-        "packages/core/src/utils/internal/execution/Attempt.ts": "5549f94693e88122e08f1284f17ba94a8b3d108e51d27d4fde40c9425c045f74",
+        "packages/core/src/utils/internal/execution/Attempt.ts": "2e67ee8db16230d65fd523c803afc8fc9e65687754f6f3243be7fd76ec1f0d76",
         "packages/core/src/utils/internal/execution/getSettlement.ts": "53116d5bbe792614cca5ce018f503ece704812f8c0af25d972afdc6e19155a02",
-        "packages/core/src/utils/internal/inbox/Inbox.ts": "83fd5e1112e54060ea341383ef396422bb8f8875f102dc95cadc27c73f58e4c2"
+        "packages/core/src/utils/internal/inbox/Inbox.ts": "2a8c4e7a88f7317f1fda21b357fe390a8e11b36f4a79f5c80f5e329a00c891dd"
       },
-      "head": "6e65bb619c5961cea50ae6243b478ece15fdd61d",
-      "outcome": "no-change",
-      "reason": "The order of imports, the notation of arrays and three equal expressions. Nothing that a skill describes changed.",
+      "head": "3970e3043a22bd53cdf4f3b52b23a2252638a835",
+      "outcome": "updated",
+      "reason": "Read each skill beside the changed code. bind-accounts names a status that Junction does not know, detour-source and expo-notifications-source name what is removed and that a missing category is null, linking-source names the link that Android keeps. The others already promised what the fixes now keep: a disposed Junction never starts again and refuses dispatches, and a commit fails once the identity changed.",
       "evidence": [
-        "Changed: packages/core/src/utils/Junction.ts, packages/core/src/utils/internal/inbox/Inbox.ts at 6e65bb619c5961cea50ae6243b478ece15fdd61d"
+        "Changed: packages/core/src/utils/Junction.ts, packages/core/src/utils/internal/execution/Attempt.ts, packages/core/src/utils/internal/inbox/Inbox.ts at 3970e3043a22bd53cdf4f3b52b23a2252638a835"
       ]
     },
     "skill:packages/core/skills/debug-intents/SKILL.md": {
@@ -265,7 +265,7 @@
       ]
     },
     "skill:packages/core/skills/junction-runtime/SKILL.md": {
-      "fingerprint": "1e8715808d996470bc277d02210318dc36a4ad0ec6f02e8715ff27b15fb6825f",
+      "fingerprint": "e691876c295ba6ab583ddad07fa2f49c9f92020e62007169f4c1446deb48d3b4",
       "snapshot": {
         "docs/delivery-and-recovery.md": "4968317d3086d824be83542d0a18e8a52c4aee1581bb254d4f31d4e9c030f784",
         "docs/mental-model.md": "f26045afc83329a1226386068e10a665f1788e36f46601703b4bf92aa6404016",
@@ -275,50 +275,50 @@
         "packages/core/src/types/JunctionOptions.ts": "70a19fd044ecac1ee226d0014228b722791e295a689eff62fc4f4e1ca8903d3d",
         "packages/core/src/types/ObservableValue.ts": "278ba375aadbdf9c01e83d07550c84eda00621d9ed944f50be3488c206fb55ab",
         "packages/core/src/types/RecoveryResult.ts": "6f21d952126450737d001ddce107244194cbfe67bee474be8f3b46e88343aea1",
-        "packages/core/src/utils/Junction.ts": "a7f01d2020222d4a01bc4d2d11df366ac50dd0ba67c6d8d0bbb51465ca499138",
+        "packages/core/src/utils/Junction.ts": "6e604fd1064c13550a952ff844943923ce57f1233dcb4b484167dc30949dc191",
         "packages/core/src/utils/common/ValueStore.ts": "8861cdf64ff4db43a9ffc440be46769c2f88d91b2e50c1b0170a582a6b6b2e8a"
       },
-      "head": "6e65bb619c5961cea50ae6243b478ece15fdd61d",
-      "outcome": "no-change",
-      "reason": "The order of imports, the notation of arrays and three equal expressions. Nothing that a skill describes changed.",
+      "head": "3970e3043a22bd53cdf4f3b52b23a2252638a835",
+      "outcome": "updated",
+      "reason": "Read each skill beside the changed code. bind-accounts names a status that Junction does not know, detour-source and expo-notifications-source name what is removed and that a missing category is null, linking-source names the link that Android keeps. The others already promised what the fixes now keep: a disposed Junction never starts again and refuses dispatches, and a commit fails once the identity changed.",
       "evidence": [
-        "Changed: packages/core/src/utils/Junction.ts at 6e65bb619c5961cea50ae6243b478ece15fdd61d"
+        "Changed: packages/core/src/utils/Junction.ts at 3970e3043a22bd53cdf4f3b52b23a2252638a835"
       ]
     },
     "skill:packages/core/skills/migrate-to-junction/SKILL.md": {
-      "fingerprint": "53f6ff939f18afc867fa9578a045cba5f0c2058514fffc3a7f18d3cb9d59d085",
+      "fingerprint": "55f80546ca6cd8030d4d848ca5cbe1c02324701180f26c843254d1d3c9936937",
       "snapshot": {
         "docs/getting-started.md": "3c6c4e04d8ff053a4ab3951d8f8f474b02e455d071800b0ed2b0fc2ae1eee5a8",
         "docs/react-native.md": "15410ac19f7e1e457e5c6700d230d9ef21104d37fb304ac1464ff20f79fc936b",
         "docs/routers.md": "a0d536ec3e50f32cb52c54eef626fe2c4759f0011b56ca6fc54bf55a9512a958",
         "docs/sources.md": "c907923a0333fac496241ee520d43d3dca7fe30af84e5a6a9464c384c1bebd39",
         "packages/core/skills/migrate-to-junction/SKILL.md": "10b8642903410c37a477add7f29151cc4b3bf5c3e9b8ff30e1f502c0cc89f09d",
-        "packages/core/src/utils/Junction.ts": "a7f01d2020222d4a01bc4d2d11df366ac50dd0ba67c6d8d0bbb51465ca499138"
+        "packages/core/src/utils/Junction.ts": "6e604fd1064c13550a952ff844943923ce57f1233dcb4b484167dc30949dc191"
       },
-      "head": "6e65bb619c5961cea50ae6243b478ece15fdd61d",
-      "outcome": "no-change",
-      "reason": "The order of imports, the notation of arrays and three equal expressions. Nothing that a skill describes changed.",
+      "head": "3970e3043a22bd53cdf4f3b52b23a2252638a835",
+      "outcome": "updated",
+      "reason": "Read each skill beside the changed code. bind-accounts names a status that Junction does not know, detour-source and expo-notifications-source name what is removed and that a missing category is null, linking-source names the link that Android keeps. The others already promised what the fixes now keep: a disposed Junction never starts again and refuses dispatches, and a commit fails once the identity changed.",
       "evidence": [
-        "Changed: packages/core/src/utils/Junction.ts at 6e65bb619c5961cea50ae6243b478ece15fdd61d"
+        "Changed: packages/core/src/utils/Junction.ts at 3970e3043a22bd53cdf4f3b52b23a2252638a835"
       ]
     },
     "skill:packages/core/skills/persist-intents/SKILL.md": {
-      "fingerprint": "b952350f45e371f3201744423db223eb451749e27fc8d5ef05691438e9d7e692",
+      "fingerprint": "406ce8ab5aef8b6c58711f9b132205c4606172b71d81af804f4eace431fde0e3",
       "snapshot": {
         "docs/persistence.md": "39ac63b9c61d9d775fd7e91a43ca7b957f02b7ac67aa9720d474cbf822b583fc",
         "docs/writing-a-storage.md": "d60e9ab92bf429556cbe0d407188d4e00c984418eec609a409828ab58c373504",
         "packages/core/skills/persist-intents/SKILL.md": "27e8a9c4661e0631e7dd5de723d12db37c7cd32a79418b4d43796bcaf67d050e",
-        "packages/core/src/testing/testInboxStorage.ts": "8f8227203831de3648453086b6c3e397e1f2306842833af04314ad14db512939",
+        "packages/core/src/testing/testInboxStorage.ts": "cb6f4981995ef24b7a59d8df3edd84d0fd5de468bd8e27dfc2d54df07817325f",
         "packages/core/src/types/InboxStorage.ts": "ab3f1a9f940cbca33ac4530870115495a41045d810f0af2cef613edf06be2414",
         "packages/core/src/types/StorageStatus.ts": "cd0c4485a35fbd4b5606e26bf6dd7bcde2be39cf0f1c5a4cf659be054e2bcb85",
-        "packages/core/src/utils/Junction.ts": "a7f01d2020222d4a01bc4d2d11df366ac50dd0ba67c6d8d0bbb51465ca499138",
+        "packages/core/src/utils/Junction.ts": "6e604fd1064c13550a952ff844943923ce57f1233dcb4b484167dc30949dc191",
         "packages/core/src/utils/internal/storage/StorageWriter.ts": "24bb9b6f6fb78662fb28d3b2dfb371c329ff6d9e5a37d269fb25e5b2235626f1"
       },
-      "head": "6e65bb619c5961cea50ae6243b478ece15fdd61d",
-      "outcome": "no-change",
-      "reason": "The order of imports, the notation of arrays and three equal expressions. Nothing that a skill describes changed.",
+      "head": "3970e3043a22bd53cdf4f3b52b23a2252638a835",
+      "outcome": "updated",
+      "reason": "Read each skill beside the changed code. bind-accounts names a status that Junction does not know, detour-source and expo-notifications-source name what is removed and that a missing category is null, linking-source names the link that Android keeps. The others already promised what the fixes now keep: a disposed Junction never starts again and refuses dispatches, and a commit fails once the identity changed.",
       "evidence": [
-        "Changed: packages/core/src/testing/testInboxStorage.ts, packages/core/src/utils/Junction.ts at 6e65bb619c5961cea50ae6243b478ece15fdd61d"
+        "Changed: packages/core/src/testing/testInboxStorage.ts, packages/core/src/utils/Junction.ts at 3970e3043a22bd53cdf4f3b52b23a2252638a835"
       ]
     },
     "skill:packages/core/skills/test-intents/SKILL.md": {
@@ -341,7 +341,7 @@
       ]
     },
     "skill:packages/core/skills/write-source/SKILL.md": {
-      "fingerprint": "19aca7875d81555dc97ab6f3c5f719dcb5c257c60142a30ad0365cb3d8a4f189",
+      "fingerprint": "3f138bdcc7071bdf1dd5b78a14c627076d43317ae4c0261aca2159009e533517",
       "snapshot": {
         "docs/writing-a-source.md": "9721e5878adc272dde80a3d5053c6e39952157efbe2b465479b3761f73cd0e90",
         "packages/core/skills/write-source/SKILL.md": "13a3e5f7a30493042f8dedddc364b060b40bfe125295008042f29b98d1fdec06",
@@ -351,13 +351,13 @@
         "packages/core/src/types/SourceAttachment.ts": "9a9a97f19657742684c31fa54e63db29e902e6babb1181cb99454ff617d2c3c8",
         "packages/core/src/types/SourceObservation.ts": "e388f370efcf81b4951766501fa498f2e0a99c3e7ced0eb8ff90c7d553f5fddd",
         "packages/core/src/types/SourceSink.ts": "3456f832f42f083f6fc397f7853522f02c1113fb0dfe4109c0983be8840801e7",
-        "packages/core/src/utils/internal/sources/SourceLifetime.ts": "9dce476e60c1a557b6c3866363bec8cd90750f7192369045a725432a7eace947"
+        "packages/core/src/utils/internal/sources/SourceLifetime.ts": "faf03c24e7743b7d98a0826234222b6c629276e9b4c1d80a758e6a7151aa10d7"
       },
-      "head": "6e65bb619c5961cea50ae6243b478ece15fdd61d",
-      "outcome": "no-change",
-      "reason": "The order of imports, the notation of arrays and three equal expressions. Nothing that a skill describes changed.",
+      "head": "3970e3043a22bd53cdf4f3b52b23a2252638a835",
+      "outcome": "updated",
+      "reason": "Read each skill beside the changed code. bind-accounts names a status that Junction does not know, detour-source and expo-notifications-source name what is removed and that a missing category is null, linking-source names the link that Android keeps. The others already promised what the fixes now keep: a disposed Junction never starts again and refuses dispatches, and a commit fails once the identity changed.",
       "evidence": [
-        "Changed: packages/core/src/testing/testIncomingSource.ts, packages/core/src/utils/internal/sources/SourceLifetime.ts at 6e65bb619c5961cea50ae6243b478ece15fdd61d"
+        "Changed: packages/core/src/utils/internal/sources/SourceLifetime.ts at 3970e3043a22bd53cdf4f3b52b23a2252638a835"
       ]
     },
     "skill:packages/react/skills/react-intents/SKILL.md": {
@@ -381,7 +381,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "e1979b19fe742ecfc7b63ddb1b8b7c336f562794e83be9ddadcba46bac09440b",
+      "fingerprint": "75403ed719e55bfbec1288374cdad978a17c7112982090e98cb941442fa212c8",
       "snapshot": {
         "_artifacts/domain_map.yaml": "061086daed9f23dd40ea5585fe4b10c67c17587f0be1ab2a035895b24f7241e4",
         "_artifacts/skill_spec.md": "45da4266bf02f9ce36f74f9fae295cdefba1cdd675685e2c46ca8ef324c44867",
@@ -391,7 +391,7 @@
         "docs/diagnostics.md": "05d61b0e61480a629c19a07fc918a9edb2de87a0fa6f24532aa5d7e77e141439",
         "docs/execution.md": "29fa2414abd1261a43c7f33df1e42b8609af4aed1b972a4a93a683ceb47bfdb1",
         "docs/getting-started.md": "3c6c4e04d8ff053a4ab3951d8f8f474b02e455d071800b0ed2b0fc2ae1eee5a8",
-        "docs/identity.md": "0091efd8fdec4c4bfd3523f382e286834cc790caf8017811ce9d2bc1e667d874",
+        "docs/identity.md": "8c1ea2eb48e2373a92b71dce8181c2e03f854af74378fdd27cc676b258185432",
         "docs/intents.md": "b9070ed80c78ec35d620f14bb9d6bf43ee2ae793b6ad6f979a4f91c24e0f339b",
         "docs/mental-model.md": "f26045afc83329a1226386068e10a665f1788e36f46601703b4bf92aa6404016",
         "docs/native-configuration.md": "7ccf5adb4c7a0d2805a498cd9b6b15b7533dbc59729ed4f4d37fc6bc0648ed4f",
@@ -433,7 +433,7 @@
         "packages/adapters/appsflyer-v6/src/types/AppsFlyerLike.ts": "6f931b87c8c3b0171b55292f2b0da76fd9e2167452a3c8d9dca6b00ff2e5dcc2",
         "packages/adapters/appsflyer-v6/src/types/AppsFlyerSourceOptions.ts": "a961fb36222fc3ed2efc99c28b043a8f797609c43221491532ef9fe082bd9473",
         "packages/adapters/appsflyer-v6/src/utils/constants/appsFlyer.ts": "63e04c6f7e1f1cec2372c61bbd105abe37e822068a38b320ab85b887e309a6e3",
-        "packages/adapters/appsflyer/README.md": "4da8877c6189138b00e56479a5a630f5d342084cbfc7ae90cad692db68d21ede",
+        "packages/adapters/appsflyer/README.md": "038e2dccaab5e068aec6498fa0f031c52f706f2f1e076cd23c46e86319231653",
         "packages/adapters/appsflyer/skills/appsflyer-source/SKILL.md": "8218057b856bf97d463030786e41a694b99be448a701a5147dea0bebbe4e3b6c",
         "packages/adapters/appsflyer/src/appsFlyer.test.ts": "8933c822dfea21dff08ffa596c64b84068dec9f6cb1ad617b67697c656b48224",
         "packages/adapters/appsflyer/src/appsFlyer.ts": "aac9492c5de4241f855901987f94ad29df2278d6061d6704a68d592064ebb621",
@@ -453,18 +453,18 @@
         "packages/adapters/branch/src/types/BranchOpenEventLike.ts": "37ff30cf5d58b071c6e8ffe06b36de3951504a55452b38e4500fbe98d7979162",
         "packages/adapters/branch/src/types/BranchSourceOptions.ts": "6be7ad1130a11dc661e7081426c3b9da65537a83028a8f18e7ecf7713919d541",
         "packages/adapters/branch/src/utils/constants/branch.ts": "f7a21a5177fd86b54f20464a1658a0c282c86f80ea2ac3f22681e2e361b54f06",
-        "packages/adapters/detour/README.md": "8e2402406e70c2aff02193a2ce531fe373efa21fec08e66f0664216d6d0ce3d2",
-        "packages/adapters/detour/skills/detour-source/SKILL.md": "24419d182c4552b11a51b9e8eb08a450202d42d9112fde3668d38ecb0e527c94",
+        "packages/adapters/detour/README.md": "a4b50b11d843f136bf84215fe774e686c7ac7cc2059dcb18937492f601a27c5d",
+        "packages/adapters/detour/skills/detour-source/SKILL.md": "e3f13d5b8bc45ed12e04772d1224f5922e777823ee65921d5e3bff784892ef26",
         "packages/adapters/detour/src/detour.contracts.ts": "7b0b9a5f95bd360a9a51820bf70f7bc8fb68a903bd942568f68dd9b1b2d110c8",
         "packages/adapters/detour/src/detour.test.ts": "17bcc1928da6dccd20505c41958fd977ea10b734ef65b2dc793088c6f9120943",
         "packages/adapters/detour/src/detour.ts": "8763f6da4ecc5a0b7ef0fa994e6366fdd2ae4d00bb983a0d4916fa030461acb4",
         "packages/adapters/detour/src/fakeDetour.fixture.ts": "a401099ff5328a4f1dca8395361ab5a6eb5139378fe8725222f7c6197d61987c",
         "packages/adapters/detour/src/types/DetourInput.ts": "89d21627372a81b6dded630ed0c6b5ec5b5cdd505653568f0a9495860f72fab0",
         "packages/adapters/detour/src/types/DetourLike.ts": "991445d328948e6f07f2779776ee5107115e973b9465185328de9d8ba5a43195",
-        "packages/adapters/detour/src/utils/constants/detour.ts": "2b6031a01bd9d7454350e51e135d3e6fc7437e878f725c7f4c370fd8372294df",
-        "packages/adapters/detour/src/utils/getDetourObservation.ts": "105328ab65989c1b4d701a4bf1c219b3673a079ab82562c9e74c1aedeceb15b0",
+        "packages/adapters/detour/src/utils/constants/detour.ts": "6b25f7017251f2f796b880426a53c3d2b5879e6af3a2bf927dee7d42ef797623",
+        "packages/adapters/detour/src/utils/getDetourObservation.ts": "3665fdf33cc1a93cb664a4201fd86afd67cedb489a35f9b1db39eed262988ca2",
         "packages/adapters/expo-notifications/README.md": "b83fb1546ff71e247e1ce4a52bdac187718ead236bfa77840732e0cb34becb69",
-        "packages/adapters/expo-notifications/skills/expo-notifications-source/SKILL.md": "cc33ff4d7c40950081fe4bdc2a9f3766b82c6ddb5985a11a4b39ab1ef19aaaec",
+        "packages/adapters/expo-notifications/skills/expo-notifications-source/SKILL.md": "f08079e8b8454a14f007403671b993446c7004bdc0232cc23c85263aa81254c1",
         "packages/adapters/expo-notifications/src/fakeNotifications.fixture.ts": "281599bde25cf74c8fe2cc3158f1427d889985a59536f22621c17a1bab7b976d",
         "packages/adapters/expo-notifications/src/notifications.contracts.ts": "91da8b66969559cda91165ae0782b9d53217ab24a0ab0179885de2906c397966",
         "packages/adapters/expo-notifications/src/notifications.test.ts": "d7c84495b631d0b3a3083379fe088c9f1c56981a25373e554ce9c5c2f79661b4",
@@ -474,7 +474,7 @@
         "packages/adapters/expo-notifications/src/types/NotificationsLike.ts": "3547ad12927941397b36bd1a289a471aab033926096c7b07eefc2c406790e435",
         "packages/adapters/expo-notifications/src/types/NotificationsSourceOptions.ts": "67fa4fef51e2edb918ea7f1f5649cdff1866e59ffa3faabcd0758908571af814",
         "packages/adapters/expo-notifications/src/utils/constants/notifications.ts": "e8610d787dc0dd18ac1ba26dbdd2459d503d8b3846bf5954d51e8db2d18488b8",
-        "packages/adapters/expo-notifications/src/utils/getPressObservation.ts": "b31f2d7d1d4f64d63ff6c62652e1676ef0fc866617e50d353c8a5f1360743f99",
+        "packages/adapters/expo-notifications/src/utils/getPressObservation.ts": "66c75d8d649571c4e5784333ac735cd3cc580362ec8fc6fc74eb02d49c94a3c9",
         "packages/adapters/expo-quick-actions/README.md": "eb0b3c15bfd557c8e3009eaa361ef571191a86c1b42940f2fa2aad07e3e6e643",
         "packages/adapters/expo-quick-actions/skills/expo-quick-actions-source/SKILL.md": "9df8fac80cac155767c2adb9d95252f1f21586066e7a58fe6ea2859b285c0563",
         "packages/adapters/expo-quick-actions/src/fakeQuickActions.fixture.ts": "29224aeca21a2efcb5c518c5d5fbc7d891997e8468e9fda91322e33d4451a917",
@@ -485,8 +485,8 @@
         "packages/adapters/expo-quick-actions/src/types/QuickActionLike.ts": "3d2047675637db1b01e569dd88e7c98af2239b6e2494b9c06abbb51e0491548f",
         "packages/adapters/expo-quick-actions/src/types/QuickActionsLike.ts": "38fa4f51cf71b81444937adff6596b8b748135aa444a16b953160563f31d5e8f",
         "packages/adapters/expo-quick-actions/src/utils/getActionObservation.ts": "bcdc13b8c8c16f3a557793b76bd9a3b3cd6cc67e72163bff9d0d63828b01dd5f",
-        "packages/adapters/react-native/README.md": "4c022618a02669f89f2470bf1253b7ca72c6e6613a728ca8b621cab85aee1433",
-        "packages/adapters/react-native/skills/linking-source/SKILL.md": "c4a1be16fcc9e59a69957e19ad10b5073a026c9f630c034e29782596171f707a",
+        "packages/adapters/react-native/README.md": "5e2204ff0d8ae72d6b707d206e2aeaca5b153c10a9e6d800c6e6d26d180bd4ec",
+        "packages/adapters/react-native/skills/linking-source/SKILL.md": "f7937091c88a101f7025fbcf920d3110d6435f1cdfbead0ba5dcb6d5a52114ce",
         "packages/adapters/react-native/src/fakeExpoLinking.fixture.ts": "c0429a4250dea561aea1faa4d341ce42382042a5b59d4304800063d22e0fee0e",
         "packages/adapters/react-native/src/linking.test.ts": "c12f203ce791a319ebe8892fdf6f6c737915742feb5386d0270145503b2dc23e",
         "packages/adapters/react-native/src/linking.ts": "f691180d0f201775021288a48133c5b1a1aaa6f53d46e8ac67234535d93a0be5",
@@ -494,7 +494,7 @@
         "packages/adapters/react-native/src/types/LinkingLike.ts": "ff47f8f73975b1f9c9873234849ae96eb3ccb0f800eadc55496cb00037dea05b",
         "packages/adapters/react-native/src/types/LinkingSourceOptions.ts": "c8b64f0ee7dafbabbb9579c1c3899f8c0f01399b6281b91a52715d8d29e512c1",
         "packages/adapters/react-native/src/utils/constants/linking.ts": "8c0f97e3ff9980afbf8b622f29afb24e06ecd36e91a196b250484bfde14e0bdd",
-        "packages/core/skills/bind-accounts/SKILL.md": "ae0650215c31968ea38ef810eadd6ed3af217c9883d706ea98fd4a4f0159319f",
+        "packages/core/skills/bind-accounts/SKILL.md": "be65528d7ea7cb0da97cb087bd0384d0aea28870414d2003b79d07b892c15557",
         "packages/core/skills/consume-intents/SKILL.md": "7d0ea68dfb39b7e085f41d8edca5f93c8e643f830d623c80b20c6d87858c3a60",
         "packages/core/skills/debug-intents/SKILL.md": "52c835b310b45de63aef083c15017a41da6064e1e09370a18fbebec8c30dafae",
         "packages/core/skills/debug-intents/references/events.md": "689bebb568dd766ac09b181ac5972d15f514c27bebfe96cf015554e495e8c244",
@@ -511,7 +511,7 @@
         "packages/core/src/mock/types/MockSourceOptions.ts": "242831c2b32379544b1c85b5e37bf8fd418a893ae444f1e1a405c9e9388b1e70",
         "packages/core/src/mock/types/MockStorage.ts": "8ae281cec0166ee367352faecf1f05bf498e7b6a68e481be613d1aaa743079b5",
         "packages/core/src/mock/types/MockWrite.ts": "a237fe899a9c174049741afd6b6b5d1a97e359155f0c15967cf2d247189da628",
-        "packages/core/src/testing/testInboxStorage.ts": "8f8227203831de3648453086b6c3e397e1f2306842833af04314ad14db512939",
+        "packages/core/src/testing/testInboxStorage.ts": "cb6f4981995ef24b7a59d8df3edd84d0fd5de468bd8e27dfc2d54df07817325f",
         "packages/core/src/testing/testIncomingSource.ts": "be1da3f18b9fbce666f1ad2374d65510569fbf21154298b4b4b3d2cea0e9b707",
         "packages/core/src/testing/types/IncomingSourceFixture.ts": "a0ca9237261ef9281f116836b938b252f66a41d3b9833946f65722e3ce2e7bd7",
         "packages/core/src/types/Admission.ts": "9d8b6632ac61b42bd70c0c5872597a0377ffd285a7d52aa560e6ae87dd43f26e",
@@ -535,21 +535,21 @@
         "packages/core/src/types/StorageStatus.ts": "cd0c4485a35fbd4b5606e26bf6dd7bcde2be39cf0f1c5a4cf659be054e2bcb85",
         "packages/core/src/types/UrlRouteOptions.ts": "fbf2257a1e525585e014e2e31f6f31416242e9eeec4c909621bdf330541dfc24",
         "packages/core/src/types/WaitingReason.ts": "b732a54bdc964010e0a4a21ffa9e647b8fa7c5ee3d1bde7b5397930045736d75",
-        "packages/core/src/utils/Junction.ts": "a7f01d2020222d4a01bc4d2d11df366ac50dd0ba67c6d8d0bbb51465ca499138",
+        "packages/core/src/utils/Junction.ts": "6e604fd1064c13550a952ff844943923ce57f1233dcb4b484167dc30949dc191",
         "packages/core/src/utils/common/ValueStore.ts": "8861cdf64ff4db43a9ffc440be46769c2f88d91b2e50c1b0170a582a6b6b2e8a",
         "packages/core/src/utils/constants/diagnostics.ts": "3d4da6d3015a83137f65d005fe5be192a408484839cd58b0941125db07bb7d8a",
         "packages/core/src/utils/intent.ts": "4b7e1ece27d87d72ac1f29579e5b27bbff4749cd9031d8cb6bf37fc4b69d721e",
         "packages/core/src/utils/internal/consumers/getReadiness.ts": "b8ccc99613b01a5d371d2951dc019f18425ef09ff2c4bfc28622c8525eec4d13",
         "packages/core/src/utils/internal/consumers/selectOwner.ts": "5cbe2e0dd1d37834c702ab8d128020aef9bfbd4e171223b7d37b4437449db097",
         "packages/core/src/utils/internal/diagnostics/Diagnostics.ts": "7035e1b65d45b152e80bc662c5c406f26da35caf96e5283bf06b2e2b717a5af5",
-        "packages/core/src/utils/internal/execution/Attempt.ts": "5549f94693e88122e08f1284f17ba94a8b3d108e51d27d4fde40c9425c045f74",
+        "packages/core/src/utils/internal/execution/Attempt.ts": "2e67ee8db16230d65fd523c803afc8fc9e65687754f6f3243be7fd76ec1f0d76",
         "packages/core/src/utils/internal/execution/getSettlement.ts": "53116d5bbe792614cca5ce018f503ece704812f8c0af25d972afdc6e19155a02",
-        "packages/core/src/utils/internal/identity/IdentityBinding.ts": "a287e45ef83faf860281522c8bed0f68e513b25f062af3ee52eb17387f03019c",
-        "packages/core/src/utils/internal/inbox/Inbox.ts": "83fd5e1112e54060ea341383ef396422bb8f8875f102dc95cadc27c73f58e4c2",
+        "packages/core/src/utils/internal/identity/IdentityBinding.ts": "330a6e11eb7279fbcd9c7ccde81394f30e80ba7e0a40430f3ba8cbe9268bfb3d",
+        "packages/core/src/utils/internal/inbox/Inbox.ts": "2a8c4e7a88f7317f1fda21b357fe390a8e11b36f4a79f5c80f5e329a00c891dd",
         "packages/core/src/utils/internal/inbox/getBinding.ts": "a0d8f3bc64a8111c5f57acc32b968aa58e9eedac7725652013040404eab66028",
         "packages/core/src/utils/internal/routes/RouteTable.ts": "289fd09cd53ada71ba6ad7f9bbd912fa3ab49d8deb5d6b9cd729b2f740c128eb",
         "packages/core/src/utils/internal/routes/prepareIntent.ts": "6194e6afbc9b16ebfaae942e85f10880458f412d553441e312519b33c09f21c0",
-        "packages/core/src/utils/internal/sources/SourceLifetime.ts": "9dce476e60c1a557b6c3866363bec8cd90750f7192369045a725432a7eace947",
+        "packages/core/src/utils/internal/sources/SourceLifetime.ts": "faf03c24e7743b7d98a0826234222b6c629276e9b4c1d80a758e6a7151aa10d7",
         "packages/core/src/utils/internal/storage/StorageWriter.ts": "24bb9b6f6fb78662fb28d3b2dfb371c329ff6d9e5a37d269fb25e5b2235626f1",
         "packages/react/README.md": "36323ecf3045899ea24a25809feee20fd22f151cf6a8dd95c69b73cbd5e3a7d0",
         "packages/react/skills/react-intents/SKILL.md": "40a43b561b09272612cc4afa949de19308df127fc69105d961bf114fe9ab3de7",
@@ -561,11 +561,11 @@
         "packages/react/src/hooks/useSourceStatus.ts": "bb7a8b83f2227d2ae492be450acee864539a0716616b645c9eff1ef394dc6000",
         "packages/react/src/types/Register.ts": "e4de0a23a71cfbe262bba0e2311e0bbb28d52d8e5913969a5b6a4cddf1824d15"
       },
-      "head": "6e65bb619c5961cea50ae6243b478ece15fdd61d",
-      "outcome": "no-change",
-      "reason": "The order of imports, the notation of arrays and three equal expressions. Nothing that a skill describes changed.",
+      "head": "3970e3043a22bd53cdf4f3b52b23a2252638a835",
+      "outcome": "updated",
+      "reason": "Read each skill beside the changed code. bind-accounts names a status that Junction does not know, detour-source and expo-notifications-source name what is removed and that a missing category is null, linking-source names the link that Android keeps. The others already promised what the fixes now keep: a disposed Junction never starts again and refuses dispatches, and a commit fails once the identity changed.",
       "evidence": [
-        "Changed: packages/adapters/adjust/src/adjust.test.ts, packages/adapters/adjust/src/adjust.ts, packages/adapters/appsflyer-v6/src/appsFlyer.test.ts, packages/adapters/appsflyer-v6/src/appsFlyer.ts, packages/adapters/appsflyer/src/appsFlyer.test.ts, packages/adapters/appsflyer/src/appsFlyer.ts, packages/adapters/branch/src/branch.test.ts, packages/adapters/branch/src/branch.ts, packages/adapters/detour/src/detour.test.ts, packages/adapters/detour/src/detour.ts, packages/adapters/detour/src/utils/getDetourObservation.ts, packages/adapters/expo-notifications/src/notifications.test.ts, packages/adapters/expo-notifications/src/notifications.ts, packages/adapters/expo-notifications/src/utils/getPressObservation.ts, packages/adapters/expo-quick-actions/src/quickActions.test.ts, packages/adapters/expo-quick-actions/src/quickActions.ts, packages/adapters/expo-quick-actions/src/utils/getActionObservation.ts, packages/adapters/react-native/src/linking.test.ts, packages/adapters/react-native/src/linking.ts, packages/core/src/mock/createMockStorage.ts, packages/core/src/testing/testInboxStorage.ts, packages/core/src/testing/testIncomingSource.ts, packages/core/src/utils/Junction.ts, packages/core/src/utils/internal/inbox/Inbox.ts, packages/core/src/utils/internal/sources/SourceLifetime.ts, packages/react/src/context/JunctionProvider.tsx, packages/react/src/hooks/internal/useObservableValue.ts, packages/react/src/hooks/useIntent.ts, packages/react/src/hooks/useJunction.ts, packages/react/src/hooks/useSourceStatus.ts at 6e65bb619c5961cea50ae6243b478ece15fdd61d"
+        "Changed: docs/identity.md, packages/adapters/appsflyer/README.md, packages/adapters/detour/README.md, packages/adapters/detour/skills/detour-source/SKILL.md, packages/adapters/detour/src/utils/constants/detour.ts, packages/adapters/detour/src/utils/getDetourObservation.ts, packages/adapters/expo-notifications/skills/expo-notifications-source/SKILL.md, packages/adapters/expo-notifications/src/utils/getPressObservation.ts, packages/adapters/react-native/README.md, packages/adapters/react-native/skills/linking-source/SKILL.md, packages/core/skills/bind-accounts/SKILL.md, packages/core/src/testing/testInboxStorage.ts, packages/core/src/utils/Junction.ts, packages/core/src/utils/internal/execution/Attempt.ts, packages/core/src/utils/internal/identity/IdentityBinding.ts, packages/core/src/utils/internal/inbox/Inbox.ts, packages/core/src/utils/internal/sources/SourceLifetime.ts at 3970e3043a22bd53cdf4f3b52b23a2252638a835"
       ]
     },
     "source:CONTRIBUTING.md": {
@@ -715,15 +715,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "f16eb5ceae226c72a58d54916d5813147b80e515e24c1aa709f8795eac386c68",
+      "fingerprint": "6d580e5ba47474efdfdb163fa221ff04cf9e5b7079a7a726c0fc68c1969be8f2",
       "snapshot": {
-        "CHANGELOG.md": "40a1201ce1b3ee56e6cb25c9a65e619ea1bf9d0ade8a2b690753df1be93d9074"
+        "CHANGELOG.md": "97e1e99370f10b48ab63f30265ac12e2140a74b12f0fc72c7ea55aa4a8449dec"
       },
-      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
-      "outcome": "no-change",
-      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
+      "head": "3970e3043a22bd53cdf4f3b52b23a2252638a835",
+      "outcome": "updated",
+      "reason": "Read each skill beside the changed code. bind-accounts names a status that Junction does not know, detour-source and expo-notifications-source name what is removed and that a missing category is null, linking-source names the link that Android keeps. The others already promised what the fixes now keep: a disposed Junction never starts again and refuses dispatches, and a commit fails once the identity changed.",
       "evidence": [
-        "Changed: CHANGELOG.md at c0f03963f58b50412710f0d3f1544e210ab6e17b"
+        "Changed: CHANGELOG.md at 3970e3043a22bd53cdf4f3b52b23a2252638a835"
       ]
     },
     "source:README.md": {
@@ -751,15 +751,15 @@
       ]
     },
     "source:packages/integrations/silo/README.md": {
-      "fingerprint": "ae0dab328aa995eab7c55e4d388a28d411c94874d05ab9163b6b55dd394c1564",
+      "fingerprint": "9265dccaa07285cf39d27efa20c3029a2d3d5c13ceeb03c058b5955406eb90fb",
       "snapshot": {
-        "packages/integrations/silo/README.md": "5efc616084dc5979031b1676758b275571125ae0ebef9f06c42f5f813e875ff1"
+        "packages/integrations/silo/README.md": "a736a115967ad8b710eceb6fc82fd96fbce807a11656edb8860c9c5ef1ad422d"
       },
-      "head": "dff7da28f58cda1202e9c8995fcb1313bfbf4638",
-      "outcome": "no-change",
-      "reason": "Install wording only: the packages install from the default dist-tag",
+      "head": "3970e3043a22bd53cdf4f3b52b23a2252638a835",
+      "outcome": "updated",
+      "reason": "Read each skill beside the changed code. bind-accounts names a status that Junction does not know, detour-source and expo-notifications-source name what is removed and that a missing category is null, linking-source names the link that Android keeps. The others already promised what the fixes now keep: a disposed Junction never starts again and refuses dispatches, and a commit fails once the identity changed.",
       "evidence": [
-        "Changed: packages/integrations/silo/README.md at dad64beb9c639d38371d65cac733b457c749eb6f"
+        "Changed: packages/integrations/silo/README.md at 3970e3043a22bd53cdf4f3b52b23a2252638a835"
       ]
     },
     "source:scripts/verify-release.mjs": {
@@ -1051,15 +1051,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "41247f3b33c7f9ef812dae800d14d584ab20a36df0841b324a4100fd6147d39e",
+      "fingerprint": "67f9c7cae6df9b207c3ba04059a41b2390bd80f06350c210f34591ed25083e79",
       "snapshot": {
-        "scripts/mutants.mjs": "721587aadaa7e5b77ce3ba37401551b899b8f0d64c9ed0b6a523935b07157b06"
+        "scripts/mutants.mjs": "a15d5b6620ba4142ac6b9039be9fca7beca19178abdc7ec83a4de50b2b6362b1"
       },
-      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
-      "outcome": "no-change",
-      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
+      "head": "3970e3043a22bd53cdf4f3b52b23a2252638a835",
+      "outcome": "updated",
+      "reason": "Read each skill beside the changed code. bind-accounts names a status that Junction does not know, detour-source and expo-notifications-source name what is removed and that a missing category is null, linking-source names the link that Android keeps. The others already promised what the fixes now keep: a disposed Junction never starts again and refuses dispatches, and a commit fails once the identity changed.",
       "evidence": [
-        "Changed: scripts/mutants.mjs at c0f03963f58b50412710f0d3f1544e210ab6e17b"
+        "Changed: scripts/mutants.mjs at 3970e3043a22bd53cdf4f3b52b23a2252638a835"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -2839,15 +2839,15 @@
       ]
     },
     "source:packages/adapters/detour/src/utils/getDetourObservation.test.ts": {
-      "fingerprint": "6e370868ca3e59eb8f509569229669166ead758b50d043a524f63dca3b24302d",
+      "fingerprint": "5661159e068e4bab6d77b26110c53821bcb6853ccfed1f9805f345c9f22d7605",
       "snapshot": {
-        "packages/adapters/detour/src/utils/getDetourObservation.test.ts": "080729303432a3f970a6e1863216395060deab6833e8c92f54d5141ba353590e"
+        "packages/adapters/detour/src/utils/getDetourObservation.test.ts": "47987e1934bb6ba9940279dc8b47fd4846767338d72b06a65bb2e3d91b1b964d"
       },
-      "head": "6e65bb619c5961cea50ae6243b478ece15fdd61d",
-      "outcome": "no-change",
-      "reason": "The order of imports, the notation of arrays and three equal expressions. Nothing that a skill describes changed.",
+      "head": "3970e3043a22bd53cdf4f3b52b23a2252638a835",
+      "outcome": "updated",
+      "reason": "Read each skill beside the changed code. bind-accounts names a status that Junction does not know, detour-source and expo-notifications-source name what is removed and that a missing category is null, linking-source names the link that Android keeps. The others already promised what the fixes now keep: a disposed Junction never starts again and refuses dispatches, and a commit fails once the identity changed.",
       "evidence": [
-        "Changed: packages/adapters/detour/src/utils/getDetourObservation.test.ts at 6e65bb619c5961cea50ae6243b478ece15fdd61d"
+        "Changed: packages/adapters/detour/src/utils/getDetourObservation.test.ts at 3970e3043a22bd53cdf4f3b52b23a2252638a835"
       ]
     },
     "source:packages/adapters/expo-notifications/src/conformance.test.ts": {
@@ -2875,15 +2875,15 @@
       ]
     },
     "source:packages/adapters/expo-notifications/src/utils/getPressObservation.test.ts": {
-      "fingerprint": "25d26201f9f624c3bcc545bbbc17ec7d2449eefc3de2dd2850f4fe85581850c9",
+      "fingerprint": "28592d169a153b9d8c693eee8d3c2de42d79c2893cf02ff9b920800128d2d1ef",
       "snapshot": {
-        "packages/adapters/expo-notifications/src/utils/getPressObservation.test.ts": "c1ab5bead04e964629363a1802d49edbc5cd08ace50d5b028f9316d3363e9bbc"
+        "packages/adapters/expo-notifications/src/utils/getPressObservation.test.ts": "8ac79b535d689174a9831ae34ede765cbd644ce2818c79e20b0940a51d5efab0"
       },
-      "head": "6e65bb619c5961cea50ae6243b478ece15fdd61d",
-      "outcome": "no-change",
-      "reason": "The order of imports, the notation of arrays and three equal expressions. Nothing that a skill describes changed.",
+      "head": "3970e3043a22bd53cdf4f3b52b23a2252638a835",
+      "outcome": "updated",
+      "reason": "Read each skill beside the changed code. bind-accounts names a status that Junction does not know, detour-source and expo-notifications-source name what is removed and that a missing category is null, linking-source names the link that Android keeps. The others already promised what the fixes now keep: a disposed Junction never starts again and refuses dispatches, and a commit fails once the identity changed.",
       "evidence": [
-        "Changed: packages/adapters/expo-notifications/src/utils/getPressObservation.test.ts at 6e65bb619c5961cea50ae6243b478ece15fdd61d"
+        "Changed: packages/adapters/expo-notifications/src/utils/getPressObservation.test.ts at 3970e3043a22bd53cdf4f3b52b23a2252638a835"
       ]
     },
     "source:packages/adapters/expo-quick-actions/src/conformance.test.ts": {
@@ -3139,27 +3139,27 @@
       ]
     },
     "source:packages/core/src/utils/expiry.test.ts": {
-      "fingerprint": "3d91e167f9e52d115828312cae49f002347e682f7cc24e6ffcad96833c19f5db",
+      "fingerprint": "fc25b4bac78f1fe5c33361836499ab5ca58775f38277a92c4825163386988bdb",
       "snapshot": {
-        "packages/core/src/utils/expiry.test.ts": "7b5db79efa1bfef7d06daa4d2a6d166b002f388d2544dd685cbc6c5b08b639c1"
+        "packages/core/src/utils/expiry.test.ts": "2c2913b8e5119e77c17e5bbdaec606c9b88ecec43c37cd8af75b3e19fe2c412c"
       },
-      "head": "6e65bb619c5961cea50ae6243b478ece15fdd61d",
-      "outcome": "no-change",
-      "reason": "The order of imports, the notation of arrays and three equal expressions. Nothing that a skill describes changed.",
+      "head": "3970e3043a22bd53cdf4f3b52b23a2252638a835",
+      "outcome": "updated",
+      "reason": "Read each skill beside the changed code. bind-accounts names a status that Junction does not know, detour-source and expo-notifications-source name what is removed and that a missing category is null, linking-source names the link that Android keeps. The others already promised what the fixes now keep: a disposed Junction never starts again and refuses dispatches, and a commit fails once the identity changed.",
       "evidence": [
-        "Changed: packages/core/src/utils/expiry.test.ts at 6e65bb619c5961cea50ae6243b478ece15fdd61d"
+        "Changed: packages/core/src/utils/expiry.test.ts at 3970e3043a22bd53cdf4f3b52b23a2252638a835"
       ]
     },
     "source:packages/core/src/utils/identity.test.ts": {
-      "fingerprint": "21e1fe6a83596448b99fc81248102b8b8722c76ec9768661382ea8d2b8df83ce",
+      "fingerprint": "e4304f660fa392df99a7bdb07d46ec7946c44fc8008264fc8d4cb7a2693cac64",
       "snapshot": {
-        "packages/core/src/utils/identity.test.ts": "90e8d812dac51bd66563642a6610635a12627e0e92b8e661eca5334f2b4f769c"
+        "packages/core/src/utils/identity.test.ts": "f84ca90b522705b53fd51ce4d8bebe10c6106ca1000b27ea0233bd8dae569af5"
       },
-      "head": "6e65bb619c5961cea50ae6243b478ece15fdd61d",
-      "outcome": "no-change",
-      "reason": "The order of imports, the notation of arrays and three equal expressions. Nothing that a skill describes changed.",
+      "head": "3970e3043a22bd53cdf4f3b52b23a2252638a835",
+      "outcome": "updated",
+      "reason": "Read each skill beside the changed code. bind-accounts names a status that Junction does not know, detour-source and expo-notifications-source name what is removed and that a missing category is null, linking-source names the link that Android keeps. The others already promised what the fixes now keep: a disposed Junction never starts again and refuses dispatches, and a commit fails once the identity changed.",
       "evidence": [
-        "Changed: packages/core/src/utils/identity.test.ts at 6e65bb619c5961cea50ae6243b478ece15fdd61d"
+        "Changed: packages/core/src/utils/identity.test.ts at 3970e3043a22bd53cdf4f3b52b23a2252638a835"
       ]
     },
     "source:packages/core/src/utils/intent.test.ts": {
@@ -3475,15 +3475,15 @@
       ]
     },
     "source:packages/core/src/utils/lifecycle.test.ts": {
-      "fingerprint": "a23ecd7d5246cb7065587e9dc99cdffc6578442042f8883e2cce208a72121f8a",
+      "fingerprint": "e5f3978d5d43bec03dc6ef5614aa71e03d04bc24e49437aef0509366df465433",
       "snapshot": {
-        "packages/core/src/utils/lifecycle.test.ts": "d449db764959ffbe23e315331a7037446a3038530692abc3bcbb2f2566a2566b"
+        "packages/core/src/utils/lifecycle.test.ts": "12710da931123418d94efaf2d72535b35dce12f2accd331b627107abc0e5e2cf"
       },
-      "head": "6e65bb619c5961cea50ae6243b478ece15fdd61d",
-      "outcome": "no-change",
-      "reason": "The order of imports, the notation of arrays and three equal expressions. Nothing that a skill describes changed.",
+      "head": "3970e3043a22bd53cdf4f3b52b23a2252638a835",
+      "outcome": "updated",
+      "reason": "Read each skill beside the changed code. bind-accounts names a status that Junction does not know, detour-source and expo-notifications-source name what is removed and that a missing category is null, linking-source names the link that Android keeps. The others already promised what the fixes now keep: a disposed Junction never starts again and refuses dispatches, and a commit fails once the identity changed.",
       "evidence": [
-        "Changed: packages/core/src/utils/lifecycle.test.ts at 6e65bb619c5961cea50ae6243b478ece15fdd61d"
+        "Changed: packages/core/src/utils/lifecycle.test.ts at 3970e3043a22bd53cdf4f3b52b23a2252638a835"
       ]
     },
     "source:packages/core/src/utils/ownership.test.ts": {
@@ -3499,27 +3499,27 @@
       ]
     },
     "source:packages/core/src/utils/persistence.test.ts": {
-      "fingerprint": "1f30e5765bc78a45b36d8fba486236a6507ffec9b3354abfc2b5afece8d4556f",
+      "fingerprint": "e18c8cecf786967dfa2840cfdabe27cebe80ed02d0ccc4bea0cdffc977e4d0ed",
       "snapshot": {
-        "packages/core/src/utils/persistence.test.ts": "01ea0092d0be6f8b948be874d796b6c8f136b5291a26ce39642aa0f9ff90ffe0"
+        "packages/core/src/utils/persistence.test.ts": "0cb9cc908ba8f15fdda2f90b0027fae3a86dd3a5927317e2f5216aac610cb833"
       },
-      "head": "6e65bb619c5961cea50ae6243b478ece15fdd61d",
-      "outcome": "no-change",
-      "reason": "The order of imports, the notation of arrays and three equal expressions. Nothing that a skill describes changed.",
+      "head": "3970e3043a22bd53cdf4f3b52b23a2252638a835",
+      "outcome": "updated",
+      "reason": "Read each skill beside the changed code. bind-accounts names a status that Junction does not know, detour-source and expo-notifications-source name what is removed and that a missing category is null, linking-source names the link that Android keeps. The others already promised what the fixes now keep: a disposed Junction never starts again and refuses dispatches, and a commit fails once the identity changed.",
       "evidence": [
-        "Changed: packages/core/src/utils/persistence.test.ts at 6e65bb619c5961cea50ae6243b478ece15fdd61d"
+        "Changed: packages/core/src/utils/persistence.test.ts at 3970e3043a22bd53cdf4f3b52b23a2252638a835"
       ]
     },
     "source:packages/core/src/utils/races.test.ts": {
-      "fingerprint": "4dda894052d2a0986cdb3386c6d9ba2ba808d5a378b11ff9d56724ac27312f27",
+      "fingerprint": "f5bcaefa6c2d90f110d8a24b7c88701932ab9786c23522f2588a54d15cfd2c8a",
       "snapshot": {
-        "packages/core/src/utils/races.test.ts": "6d2637cc266bb1d5eb2a1c5b41a4419f32d403840a6fb50a6aebaced558c5d4d"
+        "packages/core/src/utils/races.test.ts": "a90c71e2dad17232f81969a073f5540f9076465af71d3ad7cd4405a807399d67"
       },
-      "head": "6e65bb619c5961cea50ae6243b478ece15fdd61d",
-      "outcome": "no-change",
-      "reason": "The order of imports, the notation of arrays and three equal expressions. Nothing that a skill describes changed.",
+      "head": "3970e3043a22bd53cdf4f3b52b23a2252638a835",
+      "outcome": "updated",
+      "reason": "Read each skill beside the changed code. bind-accounts names a status that Junction does not know, detour-source and expo-notifications-source name what is removed and that a missing category is null, linking-source names the link that Android keeps. The others already promised what the fixes now keep: a disposed Junction never starts again and refuses dispatches, and a commit fails once the identity changed.",
       "evidence": [
-        "Changed: packages/core/src/utils/races.test.ts at 6e65bb619c5961cea50ae6243b478ece15fdd61d"
+        "Changed: packages/core/src/utils/races.test.ts at 3970e3043a22bd53cdf4f3b52b23a2252638a835"
       ]
     },
     "source:packages/core/src/utils/recovery.test.ts": {
@@ -3676,6 +3676,30 @@
       "reason": "The order of imports, the notation of arrays and three equal expressions. Nothing that a skill describes changed.",
       "evidence": [
         "Changed: scripts/verify-docs.mjs at 6e65bb619c5961cea50ae6243b478ece15fdd61d"
+      ]
+    },
+    "source:packages/core/src/testing/storageConformance.test.ts": {
+      "fingerprint": "8e56513133d1536c82741329489799189879ebcb1ce88f48f79ab5e4fd1e033a",
+      "snapshot": {
+        "packages/core/src/testing/storageConformance.test.ts": "cf828f215b0e7e32d99d8b7634f9cf69663374c8406cecef775e7814df34dd9f"
+      },
+      "head": "3970e3043a22bd53cdf4f3b52b23a2252638a835",
+      "outcome": "updated",
+      "reason": "Read each skill beside the changed code. bind-accounts names a status that Junction does not know, detour-source and expo-notifications-source name what is removed and that a missing category is null, linking-source names the link that Android keeps. The others already promised what the fixes now keep: a disposed Junction never starts again and refuses dispatches, and a commit fails once the identity changed.",
+      "evidence": [
+        "Changed: packages/core/src/testing/storageConformance.test.ts at 3970e3043a22bd53cdf4f3b52b23a2252638a835"
+      ]
+    },
+    "source:packages/core/src/utils/internal/identity/getOwnIdentity.ts": {
+      "fingerprint": "7287e0b79a08eb91ddfd356913d864b14937ac1b4f6161b69da5b33f911d1ab0",
+      "snapshot": {
+        "packages/core/src/utils/internal/identity/getOwnIdentity.ts": "de3361eba715b523d382f65effb6eaadc01a6dfdc2c9c266c8796c66ee5e8ee0"
+      },
+      "head": "3970e3043a22bd53cdf4f3b52b23a2252638a835",
+      "outcome": "updated",
+      "reason": "Read each skill beside the changed code. bind-accounts names a status that Junction does not know, detour-source and expo-notifications-source name what is removed and that a missing category is null, linking-source names the link that Android keeps. The others already promised what the fixes now keep: a disposed Junction never starts again and refuses dispatches, and a commit fails once the identity changed.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/identity/getOwnIdentity.ts at 3970e3043a22bd53cdf4f3b52b23a2252638a835"
       ]
     }
   }

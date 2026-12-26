@@ -101,6 +101,13 @@ export class Attempt {
     this.#latch = "UNCERTAIN";
     this.#onCommit(this);
 
+    // A listener that heard it may have signed the person out or disposed the Junction, and then the effect never begins.
+    if (this.#invalidation !== null) {
+      this.#latch = null;
+
+      throw getStaleError(this.#invalidation);
+    }
+
     try {
       effect();
     } catch (error) {

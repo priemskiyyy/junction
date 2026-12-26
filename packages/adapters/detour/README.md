@@ -65,10 +65,10 @@ export const App = () => (
 | -------------------------------------------------------- | ----------------------------------------------------------------- |
 | `detour://<route>?…&fromDeepLink=true&linkType=deferred` | pushes `{ input: { url: "detour://<route>?…" }, deferred: true }` |
 | the same with `linkType=verified` or `linkType=scheme`   | pushes it with `deferred: false`                                  |
-| a URL without those two parameters at its end            | pushes it whole, with no claim about deferral                     |
+| a URL without those two parameters                       | pushes it whole, with no claim about deferral                     |
 | `undefined` from `getInitialURL()`                       | an empty launch                                                   |
 
-Detour hands every link on as `detour://` and the link's route in your app, so URL routes use that scheme: `detour://documents/:documentId`. The source removes only the pair Detour appends last, so a link's own query, parameters of the same names included, reaches the route as Detour serialized it. A value the link did not carry is missing, and a required schema field refuses the intent.
+Detour hands every link on as `detour://` and the link's route in your app, so URL routes use that scheme: `detour://documents/:documentId`. The source removes only the last value of each of those two names, which is the one Detour appended, so a link's own query, parameters of the same names included, reaches the route as Detour serialized it. A value the link did not carry is missing, and a required schema field refuses the intent.
 
 ## Native configuration
 

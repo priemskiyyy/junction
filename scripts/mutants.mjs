@@ -138,6 +138,12 @@ export const mutants = [
     describes: "every notification press deduplicated without the opt-in",
   },
   {
+    file: "packages/adapters/expo-notifications/src/utils/getPressObservation.ts",
+    find: "request.content.categoryIdentifier ?? null",
+    replace: "request.content.categoryIdentifier",
+    describes: "a press on Android without a category, told as undefined",
+  },
+  {
     file: "packages/adapters/expo-quick-actions/src/quickActions.ts",
     find: "        const action = sdk.initial ?? null;",
     replace: "        const action = sdk.initial;",
@@ -153,6 +159,12 @@ export const mutants = [
     file: "packages/adapters/detour/src/utils/constants/detour.ts",
     find: "(deferred|verified|scheme)$/;",
     replace: "(deferred|verified|scheme)/;",
+    describes: "a value that begins like Detour's taken for Detour's",
+  },
+  {
+    file: "packages/adapters/detour/src/utils/getDetourObservation.ts",
+    find: "types[types.length - 1]",
+    replace: "types[0]",
     describes:
       "a link's own linkType parameter taken for the one Detour appends",
   },

@@ -80,7 +80,7 @@ Junction configures nothing. AppsFlyer resolves deep links only once the app is 
 - Creating the source registers nothing.
 - `start()` sets the deep link callback synchronously; AppsFlyer's native registration settles later, and a rejection is reported on the source's status.
 - It claims the `appsflyer` feed, so a second AppsFlyer source in the same Junction is misconfiguration.
-- `dispose()` calls `unregisterDeepLinkListener()`, which AppsFlyer supports on Android only; on iOS it rejects in JavaScript before reaching native code, and the rejection is contained.
+- `dispose()` calls `unregisterDeepLinkListener()`, which AppsFlyer supports on Android only; on iOS it rejects in JavaScript before reaching native code, and the rejection is contained. It takes away whichever deep link listener AppsFlyer holds by then, so dispose a Junction before you start the next one.
 
 ## Tests
 
