@@ -75,7 +75,8 @@ For any other adapter, run `testInboxStorage` from `@priemskiyyy/junction/testin
 ## Tests
 
 - **Ran**: the storage against an in-process fake modelled on Silo 0.1.0's value record and write queue over an asynchronous adapter, both alone and through real Junctions and restarts in the storage conformance suite, and type contracts against Silo 0.1.0's `SiloValue` declaration, copied from its source.
-- **Did not run**: a real Silo or any backend's own crash behavior.
+- **Ran by hand, once**: Silo's own core, from its `main` of 26 December 2026, over a synchronous and an asynchronous adapter in memory: a full disk, a retry, a restart and a corrupt value.
+- **Did not run**: any real backend, or its own crash behavior.
 
 ## License
 
