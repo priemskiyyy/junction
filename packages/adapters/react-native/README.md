@@ -88,6 +88,8 @@ Junction reads what the operating system delivers and configures nothing. Links 
 - It never reads Expo's cached linking URL (`getLinkingURL()`, `useLinkingURL()`) and never calls `clearInitialURL()`, which belong to your app. The launch read is React Native's, the same feed as the listener, so one link is never delivered twice.
 - Two taps on the same link are two intents: Linking reports no occurrence id to deduplicate by.
 - A JavaScript reload, a development reload or `Updates.reloadAsync()` applying an update, starts a new runtime whose `getInitialURL()` answers the launch URL again, so the launch link becomes an intent again.
+- On Android a link can open a new activity while JavaScript goes on running, for example when the system took the old activity away or the back button closed it. React Native emits no `url` event then, and only a new call of `getInitialURL()` answers that link. Junction reads the launch once, so it does not see it. This is from React Native 0.86.3's source, and was not run on a device.
+- On Android a launch read that starts without an activity, as in a background task that loads your bundle, waits until there is one. The intent counts from the start of that read, so a link opened more than its `expires.in` later is refused as `expired`, which the timeline tells.
 - On web the URL belongs to your router. There `getInitialURL()` answers the page's own address, so every page load would become an intent, and expo-linking also reports every `window` message, from an embedded widget or a browser extension, as a `url` event with that address. Leave the source out of a web build.
 
 ## Behavior
