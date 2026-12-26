@@ -4,6 +4,8 @@ export const DETOUR_ADAPTER = "detour";
 /** The links Detour's facade hands on, which one source of a Junction may claim. */
 export const DETOUR_RESOURCE = "detour";
 
-/** The two parameters Detour appends, last and in this order, to every URL it hands on. */
-export const DETOUR_PARAMETERS =
-  /[?&]fromDeepLink=true&linkType=(deferred|verified|scheme)$/;
+/** The first parameter Detour appends to every URL it hands on, always with this value. */
+export const DETOUR_MARKER = "fromDeepLink=true";
+
+/** The second one, which says how Detour came to the link. */
+export const DETOUR_LINK_TYPE = /^linkType=(deferred|verified|scheme)$/;

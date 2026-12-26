@@ -122,7 +122,7 @@ if (
 
 - Detour hands every link on as `detour://` and the route inside your app: the path of a Universal Link or App Link after its first segment, or the host and path of a scheme link.
 - URL routes use that scheme, so `detour://documents/:documentId` has the origin `detour://documents`, which only the Detour source declares.
-- The source removes only the `fromDeepLink=true&linkType=...` pair Detour appends last. A link's own query, parameters named `linkType` or `fromDeepLink` included, reaches the route as Detour serialized it with `URLSearchParams`. `query` decodes it as for any URL.
+- The source removes only the last `fromDeepLink` and the last `linkType`, which are the ones Detour appends. A link's own query, parameters named `linkType` or `fromDeepLink` included, reaches the route as Detour serialized it with `URLSearchParams`. `query` decodes it as for any URL.
 - `inspect()` takes the input the source pushes, so check a link written without Detour's pair.
 
 ### Read the launch and deferral as Detour reports them
