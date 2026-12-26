@@ -1,3 +1,4 @@
+import type { NotificationResponseLike } from "src/types/NotificationResponseLike";
 import { getPressObservation } from "src/utils/getPressObservation";
 import { expect, test } from "vitest";
 
@@ -32,4 +33,17 @@ test("identifiers too long for an interaction key are delivered without one", ()
   expect(
     getPressObservation(response("n".repeat(200)), true),
   ).not.toHaveProperty("interaction");
+});
+
+test("a notification without a category has the category null, also on Android, which leaves the field out", () => {
+  // As Android's NotificationSerializer writes it in expo-notifications 57.0.21, whatever its types say.
+  const press: NotificationResponseLike = JSON.parse(
+    '{"notification":{"request":{"identifier":"n-1","content":{"data":{"documentId":"42"}}}},"actionIdentifier":"open"}',
+  );
+
+  expect(getPressObservation(press, false).input).toStrictEqual({
+    notification: { id: "n-1", category: null },
+    action: { id: "open", text: null },
+    data: { documentId: "42" },
+  });
 });

@@ -94,13 +94,13 @@ junction.start();
 
 Routes read `NotificationPressInput`:
 
-| Field                   | From the `NotificationResponse`                                                                     |
-| ----------------------- | --------------------------------------------------------------------------------------------------- |
-| `notification.id`       | `notification.request.identifier`                                                                   |
-| `notification.category` | `request.content.categoryIdentifier`: `null` when it has none, or absent on Android, which omits it |
-| `action.id`             | `actionIdentifier`: `Notifications.DEFAULT_ACTION_IDENTIFIER` for a tap on the notification itself  |
-| `action.text`           | `userText`, what the user typed into a text input action, `null` otherwise                          |
-| `data`                  | `request.content.data`, `{}` when absent; its values are `unknown` until the schema proves them     |
+| Field                   | From the `NotificationResponse`                                                                    |
+| ----------------------- | -------------------------------------------------------------------------------------------------- |
+| `notification.id`       | `notification.request.identifier`                                                                  |
+| `notification.category` | `request.content.categoryIdentifier`: `null` when it has none                                      |
+| `action.id`             | `actionIdentifier`: `Notifications.DEFAULT_ACTION_IDENTIFIER` for a tap on the notification itself |
+| `action.text`           | `userText`, what the user typed into a text input action, `null` otherwise                         |
+| `data`                  | `request.content.data`, `{}` when absent; its values are `unknown` until the schema proves them    |
 
 ## Core Patterns
 

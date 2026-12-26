@@ -138,6 +138,12 @@ export const mutants = [
     describes: "every notification press deduplicated without the opt-in",
   },
   {
+    file: "packages/adapters/expo-notifications/src/utils/getPressObservation.ts",
+    find: "request.content.categoryIdentifier ?? null",
+    replace: "request.content.categoryIdentifier",
+    describes: "a press on Android without a category, told as undefined",
+  },
+  {
     file: "packages/adapters/expo-quick-actions/src/quickActions.ts",
     find: "        const action = sdk.initial ?? null;",
     replace: "        const action = sdk.initial;",
