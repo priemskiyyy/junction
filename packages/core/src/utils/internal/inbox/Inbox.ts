@@ -55,6 +55,8 @@ type Running = {
   timer: ReturnType<typeof setTimeout> | null;
   blocked: boolean;
   unleased: IntentRecord["binding"];
+  /** The revision of the identity that the attempt started under. */
+  identity: number;
 };
 
 type Lease = { running: Running; write: Promise<WriteResult> | null };
@@ -757,6 +759,7 @@ export class Inbox {
       timer: null,
       blocked: false,
       unleased,
+      identity: this.#identity.revision(),
     };
 
     this.#running = running;
@@ -1026,6 +1029,21 @@ export class Inbox {
       record.current.attempt !== attempt
     ) {
       attempt.invalidate({ kind: "SETTLED" });
+
+      return attempt.invalidation();
+    }
+
+    const running = this.#running;
+
+    // The timeline tells of a change before identityChanged() is called, and a listener of it can commit.
+    if (
+      running?.attempt === attempt &&
+      running.identity !== this.#identity.revision()
+    ) {
+      this.#invalidate(attempt, {
+        kind: "INTERRUPTED",
+        code: "IDENTITY_CHANGED",
+      });
 
       return attempt.invalidation();
     }

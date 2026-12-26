@@ -10,6 +10,7 @@ import { isSameIdentity } from "src/utils/internal/identity/isSameIdentity";
 export class IdentityBinding {
   #store: ObservableValue<JunctionIdentity> | null;
   #current: JunctionIdentity;
+  #revision = 0;
   #release: () => void = () => {};
 
   constructor(store: ObservableValue<JunctionIdentity> | undefined) {
@@ -19,6 +20,9 @@ export class IdentityBinding {
   }
 
   current = () => this.#current;
+
+  // Another number after each change, so ada, grace and ada again are three.
+  revision = () => this.#revision;
 
   // Subscribing before the first read means no change can fall between the two.
   start = (onChange: (previous: JunctionIdentity) => void) => {
@@ -73,6 +77,7 @@ export class IdentityBinding {
     }
 
     this.#current = next;
+    this.#revision += 1;
 
     return true;
   }

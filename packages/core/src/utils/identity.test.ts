@@ -387,3 +387,39 @@ test("an identity store whose unsubscribe throws is contained when the Junction 
   expect(() => junction.dispose()).not.toThrow();
   await tick();
 });
+
+test("a listener that hears of the change before anybody else finds the guard failing already, so nothing is committed for the account that left", async () => {
+  const { junction, identity } = createJunction();
+  const effect = vi.fn();
+  const errors: unknown[] = [];
+  const running: { commit: () => void }[] = [];
+
+  junction.subscribe(
+    "openDocument",
+    (_payload, { commit }) =>
+      new Promise(() => {
+        running.push({ commit: () => commit(effect) });
+      }),
+  );
+  junction.start();
+  await junction.dispatch("openDocument", {
+    workspaceId: "w",
+    documentId: "d",
+  });
+  await tick();
+  junction.diagnostics.events.subscribe(({ type }) => {
+    if (type !== "identity changed") {
+      return;
+    }
+
+    try {
+      running[0]?.commit();
+    } catch (error) {
+      errors.push(error);
+    }
+  });
+  identity.set(authenticated("account-4"));
+
+  expect(effect.mock.calls).toEqual([]);
+  expect(errors).toMatchObject([{ code: "STALE_EXECUTION" }]);
+});
