@@ -752,6 +752,12 @@ export class Junction<
         quarantined: restored.quarantined.length,
       },
     });
+
+    // A listener that heard what was restored may have disposed the Junction, and its storage with it.
+    if (this.#state !== "STARTED") {
+      return "none";
+    }
+
     this.#createWriter(storage, parsed.revision);
     this.#finishHydration();
 
@@ -780,6 +786,11 @@ export class Junction<
   }
 
   #finishHydration() {
+    // So may one that heard the storage's status, and a disposed inbox never starts.
+    if (this.#state !== "STARTED") {
+      return;
+    }
+
     const staged = this.#staged ?? [];
 
     this.#staged = null;

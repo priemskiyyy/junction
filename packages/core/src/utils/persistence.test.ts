@@ -1258,3 +1258,70 @@ test("a restart from a checkpoint a year ahead of the wall clock keeps Junction 
 
   expect(restarted.junction.inbox.get()).toEqual([]);
 });
+
+test.each([
+  { moment: "an empty storage is ready", stored: undefined },
+  { moment: "the storage is blocked", stored: "not a snapshot" },
+])(
+  "a status listener that disposes the Junction as $moment ends it: later work is refused and no handler runs",
+  async ({ stored }) => {
+    const storage = createMockStorage({ stored });
+    const { junction } = createPersistentJunction({ storage });
+    const handler = vi.fn();
+
+    junction.storage.status.subscribe(() => {
+      if (junction.storage.status.get().state !== "hydrating") {
+        junction.dispose();
+      }
+    });
+
+    const report = await junction.start();
+
+    junction.subscribe("showAnnouncement", handler);
+
+    const admission = await junction.dispatch("showAnnouncement", {
+      announcementId: "after-the-end",
+    });
+
+    await tick();
+
+    expect(report.state).toBe("disposed");
+    expect(admission).toMatchObject({ status: "rejected", reason: "disposed" });
+    expect(junction.inbox.get()).toEqual([]);
+    expect(handler.mock.calls).toEqual([]);
+  },
+);
+
+test("an event listener that disposes the Junction as the stored inbox is restored ends it: nothing is published, no timer stays and the storage is not written", async () => {
+  const first = createPersistentJunction();
+
+  await first.junction.start();
+  await first.junction.dispatch("openDocument", { documentId: "stored" });
+  first.junction.dispose();
+
+  const { junction, control } = restart(first.control);
+  const handler = vi.fn();
+
+  junction.subscribe("openDocument", handler);
+  junction.diagnostics.events.subscribe(({ type }) => {
+    if (type === "storage hydrated") {
+      junction.dispose();
+    }
+  });
+  vi.useFakeTimers();
+
+  const report = await junction.start();
+
+  await vi.advanceTimersByTimeAsync(0);
+
+  expect(report).toEqual({
+    state: "disposed",
+    storage: "none",
+    sources: [{ name: "links", initial: "none" }],
+  });
+  expect(junction.inbox.get()).toEqual([]);
+  expect(junction.storage.status.get()).toEqual({ state: "disposed" });
+  expect(handler.mock.calls).toEqual([]);
+  expect(control.writes).toEqual([]);
+  expect(vi.getTimerCount()).toBe(0);
+});
