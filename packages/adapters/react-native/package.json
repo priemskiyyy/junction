@@ -33,7 +33,7 @@
   },
   "scripts": {
     "build": "tsdown",
-    "lint:typescript": "tsc --noEmit -p . && tsc --noEmit -p tsconfig.strict.json",
+    "lint:typescript": "tsc --noEmit -p . && tsc --noEmit -p tsconfig.strict.json && ../../../tools/typescript-7/node_modules/.bin/tsc --noEmit -p . && ../../../tools/typescript-7/node_modules/.bin/tsc --noEmit -p tsconfig.strict.json",
     "lint:eslint": "eslint src",
     "test:unit": "vitest run --root ../../.. --project react-native"
   },

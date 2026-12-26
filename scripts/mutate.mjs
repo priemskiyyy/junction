@@ -1,327 +1,228 @@
-// Mutation checks require a green baseline and restore every changed file.
-import { spawnSync } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
+import { spawn } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { availableParallelism, tmpdir } from "node:os";
+import path from "node:path";
+import { mutants } from "./mutants.mjs";
+import { workspace } from "./packages.mjs";
 
-const root = fileURLToPath(new URL("..", import.meta.url));
+// `pnpm test:mutation expiry` runs only the mistakes that say so, or that are in a file with that name.
+const [, , wanted = ""] = process.argv;
 
-// Each mutant is a wrong answer that no crash would reveal: a guard quietly
-// removed, a boundary widened. A caught mutant proves a test watches it.
-const MUTANTS = [
-  {
-    file: "packages/core/src/utils/internal/consumers/selectOwner.ts",
-    find: "  const candidates = primaries.length > 0 ? primaries : fallbacks;",
-    replace: "  const candidates = [...primaries, ...fallbacks];",
-    describes: "a fallback competing with the primary that owns an intent",
-  },
-  {
-    file: "packages/core/src/utils/internal/consumers/selectOwner.ts",
-    find: "  if (others.length > 0) {",
-    replace: "  if (false) {",
-    describes: "two owners settled by registration order instead of waiting",
-  },
-  {
-    file: "packages/core/src/utils/internal/inbox/Inbox.ts",
-    find: '    if (readiness !== "READY") {',
-    replace: "    if (false) {",
-    describes: "an owner that is not ready running its intent anyway",
-  },
-  {
-    file: "packages/core/src/utils/internal/inbox/Inbox.ts",
-    find: "      record.binding.account.id !== identity.account.id",
-    replace: "      false",
-    describes: "an account-bound intent running for another account",
-  },
-  {
-    file: "packages/core/src/utils/internal/inbox/Inbox.ts",
-    find: '      this.#storage?.durability() === "unconfirmed"',
-    replace: "      false",
-    describes:
-      "a persistent handler running on a lease storage did not confirm",
-  },
-  {
-    file: "packages/core/src/utils/internal/inbox/Inbox.ts",
-    find: "      this.#isSelected(attempt) &&\n      this.#invalidateIfStale(attempt) === null",
-    replace: "      this.#invalidateIfStale(attempt) === null",
-    describes: "an owner made ambiguous during the lease write running anyway",
-  },
-  {
-    file: "packages/core/src/utils/internal/inbox/Inbox.ts",
-    find: "      if (record.expiresAt > now) {\n        continue;\n      }",
-    replace: "      if (true) {\n        continue;\n      }",
-    describes: "an intent past its deadline kept waiting to run",
-  },
-  {
-    file: "packages/core/src/utils/internal/inbox/Inbox.ts",
-    find: "    if (known !== undefined) {\n      if (known.fingerprint",
-    replace: "    if (false) {\n      if (known.fingerprint",
-    describes: "a repeated occurrence admitted as a second intent",
-  },
-  {
-    file: "packages/core/src/utils/internal/inbox/Inbox.ts",
-    find: "      if (known.fingerprint !== fingerprint) {",
-    replace: "      if (false) {",
-    describes:
-      "an occurrence reused for another payload taken as its duplicate",
-  },
-  {
-    file: "packages/core/src/utils/internal/execution/Attempt.ts",
-    find: "    if (invalidation !== null) {\n      throw getStaleError(invalidation);",
-    replace: "    if (false) {\n      throw getStaleError(invalidation);",
-    describes: "an invalidated attempt committing its effect",
-  },
-  {
-    file: "packages/core/src/utils/internal/sources/SourceLifetime.ts",
-    find: '      if (this.#state !== "ATTACHED") {\n        this.#record(CALLBACK_IGNORED);\n\n        return Promise.resolve(SILENCED);',
-    replace:
-      "      if (false) {\n        this.#record(CALLBACK_IGNORED);\n\n        return Promise.resolve(SILENCED);",
-    describes: "a provider callback after dispose admitted as an intent",
-  },
-  {
-    file: "packages/core/src/utils/internal/url/parseUrl.ts",
-    find: '    if (segment === "." || segment === "..") {',
-    replace: "    if (false) {",
-    describes: "a dot segment moving a route's path",
-  },
-  {
-    file: "packages/core/src/utils/internal/url/parseUrl.ts",
-    find: "    if (hasCharacter(segment, isSeparatorCharacter)) {",
-    replace: "    if (false) {",
-    describes: "an encoded separator smuggled into a route parameter",
-  },
-  {
-    file: "packages/core/src/utils/internal/payload/getCanonicalValue.ts",
-    find: "  if (!Array.isArray(value) && !isPlainObject(value)) {",
-    replace: "  if (false) {",
-    describes: "a class instance accepted as payload data",
-  },
-  {
-    file: "packages/core/src/utils/internal/storage/getRestoredInbox.ts",
-    find: '  if (state.state === "leased") {\n    return {',
-    replace:
-      '  if (state.state === "leased") {\n    return { state: "ADMITTED" };\n    return {',
-    describes: "an intent that was running at a restart replayed as unhandled",
-  },
-  {
-    file: "packages/core/src/utils/Junction.ts",
-    find: "      timestamp: Math.max(candidate.timestamp, this.#checkpoint),",
-    replace: "      timestamp: candidate.timestamp,",
-    describes:
-      "an observation staged during hydration dated before the stored clock",
-  },
-  {
-    file: "packages/react/src/hooks/useIntent.ts",
-    find: "  useLayoutEffect(() => {\n    junction.refresh();\n  });",
-    replace: "",
-    describes: "a consumer's changed match or ready never evaluated again",
-  },
-  {
-    file: "packages/adapters/react-native/src/linking.ts",
-    find: "        const url = (await sdk.getInitialURL()) ?? null;",
-    replace: "        const url = await sdk.getInitialURL();",
-    describes: "an undefined launch URL read as a link",
-  },
-  {
-    file: "packages/adapters/branch/src/branch.ts",
-    find: "      if (event.params[CLICKED_BRANCH_LINK] !== true) {",
-    replace: "      if (false) {",
-    describes: "an organic open pushed as a clicked Branch link",
-  },
-  {
-    file: "packages/adapters/appsflyer/src/appsFlyer.ts",
-    find: '      if (status !== "FOUND") {',
-    replace: "      if (false) {",
-    describes: "a NOT_FOUND result pushed as a deep link",
-  },
-  {
-    file: "packages/adapters/appsflyer-v6/src/appsFlyer.ts",
-    find: '      if (result.deepLinkStatus !== "FOUND") {',
-    replace: "      if (false) {",
-    describes: "a NOT_FOUND result pushed as a deep link on AppsFlyer 6",
-  },
-  {
-    file: "packages/adapters/expo-notifications/src/utils/getPressObservation.ts",
-    find: "  if (!perAction || key.length > INTERACTION_KEY_LENGTH) {",
-    replace: "  if (key.length > INTERACTION_KEY_LENGTH) {",
-    describes: "every notification press deduplicated without the opt-in",
-  },
-  {
-    file: "packages/adapters/expo-quick-actions/src/quickActions.ts",
-    find: "        const action = sdk.initial ?? null;",
-    replace: "        const action = sdk.initial;",
-    describes: "an undefined launch shortcut read as an action",
-  },
-  {
-    file: "packages/adapters/adjust/src/adjust.ts",
-    find: "      sink.push({ input: { url: deeplink }, deferred: true });",
-    replace: "      sink.push({ input: { url: deeplink } });",
-    describes: "an Adjust deferred link not claimed as deferred",
-  },
-  {
-    file: "packages/adapters/detour/src/utils/constants/detour.ts",
-    find: "(deferred|verified|scheme)$/;",
-    replace: "(deferred|verified|scheme)/;",
-    describes:
-      "a link's own linkType parameter taken for the one Detour appends",
-  },
-  {
-    file: "packages/integrations/silo/src/silo.ts",
-    find: '    if (status.state === "error") {',
-    replace: "    if (false) {",
-    describes: "a Silo value that failed to hydrate read as an empty inbox",
-  },
-];
+// Runs that share the machine are slow, so one that is not over by then proves nothing yet. It runs again on a quiet one, where a whole package takes a few seconds.
+const PATIENCE = 60_000;
+const PATIENCE_ALONE = 90_000;
 
-// The package manager prints its own banner to stdout before the reporter
-// does, so the report starts at the first brace rather than at the first byte.
-const countFailures = (text) => {
-  const start = text.indexOf('{"numTotalTestSuites"');
+for (const { file, find, describes } of mutants) {
+  const places =
+    readFileSync(path.join(workspace, file), "utf8").split(find).length - 1;
 
-  if (start === -1) {
-    return -1;
+  if (places !== 1) {
+    console.error(
+      `"${describes}" fits ${places} places in ${file}. It has to fit one:\n${find}`,
+    );
+    process.exit(1);
+  }
+}
+
+// Vitest writes its report into one file for all runs unless it is told otherwise.
+const reports = mkdtempSync(path.join(tmpdir(), "junction-mutants-"));
+
+const running = new Set();
+
+// Each run is a process group of its own, so one that hangs would outlive this script.
+process.on("exit", () => {
+  for (const pid of running) {
+    process.kill(-pid, "SIGKILL");
   }
 
-  try {
-    return JSON.parse(text.slice(start)).numFailedTests ?? -1;
-  } catch {
-    return -1;
-  }
-};
-
-const projectOf = (file) => {
-  const group = /packages\/(?:adapters|integrations)\/([^/]+)\//.exec(file);
-
-  if (group !== null) {
-    return group[1];
-  }
-
-  if (file.startsWith("packages/react/")) {
-    return "react";
-  }
-
-  return "core";
-};
-
-// A mutant can turn the scheduler into a loop no test timeout interrupts, so
-// each run has a bound of its own. Threads, unlike forked workers, die with
-// the runner when the bound kills it.
-const RUN_TIMEOUT = 180_000;
-
-// A non-zero exit is the normal case for a caught mutant, so the report on
-// stdout decides. Only an unparseable report is a runner failure.
-const runTests = (project) => {
-  const result = spawnSync(
-    "node_modules/.bin/vitest",
-    ["run", "--project", project, "--reporter", "json", "--pool", "threads"],
-    {
-      cwd: root,
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "ignore"],
-      timeout: RUN_TIMEOUT,
-      killSignal: "SIGKILL",
-    },
-  );
-
-  if (result.error?.code === "ETIMEDOUT") {
-    return { kind: "hung" };
-  }
-
-  return { kind: "report", failures: countFailures(result.stdout ?? "") };
-};
-
-// A signal waits for the run in flight, so the mutated file is restored first.
-const interruption = { signal: null };
+  rmSync(reports, { recursive: true, force: true });
+});
 
 for (const signal of ["SIGINT", "SIGTERM"]) {
-  process.on(signal, () => {
-    interruption.signal = signal;
-  });
+  process.on(signal, () => process.exit(1));
 }
 
-for (const project of new Set(
-  MUTANTS.map((mutant) => projectOf(mutant.file)),
-)) {
-  const run = runTests(project);
-
-  if (run.kind === "hung" || run.failures !== 0) {
-    console.error(
-      `The ${project} baseline is not green. A mutation run against a red baseline proves nothing. Fix the suite first.`,
-    );
-    process.exit(1);
-  }
-}
-
-console.log("Baseline green. Running mutants.\n");
-
-let caught = 0;
-let failure = null;
-const survivors = [];
-
-for (const mutant of MUTANTS) {
-  const path = new URL(mutant.file, `file://${root}`);
-  const original = readFileSync(path, "utf8");
-
-  if (!original.includes(mutant.find)) {
-    console.error(
-      `Mutant is stale, its target text is gone: ${mutant.describes}`,
-    );
-    process.exit(1);
-  }
-
+const readFailures = (report) => {
   try {
-    writeFileSync(path, original.replace(mutant.find, mutant.replace));
+    return JSON.parse(readFileSync(report, "utf8")).testResults.flatMap(
+      ({ assertionResults }) =>
+        assertionResults
+          .filter(({ status }) => status === "failed")
+          .map(({ fullName, failureMessages }) => ({
+            name: fullName,
+            message: failureMessages.join("\n").split("\n")[0],
+          })),
+    );
+  } catch {
+    return null;
+  }
+};
 
-    const run = runTests(projectOf(mutant.file));
+// A mistake runs the tests of the package it is in, joined where a package has two projects.
+const getProject = (file) => {
+  const [, group, name] = file.split("/");
 
-    if (run.kind === "hung") {
-      caught += 1;
-      console.log(`caught   ${mutant.describes} (the suite hung)`);
-      continue;
-    }
+  if (group === "adapters" || group === "integrations") {
+    return name;
+  }
 
-    const failed = run.failures;
+  return group === "react" ? "react,react-ssr" : group;
+};
 
-    if (failed > 0) {
-      caught += 1;
-      console.log(`caught   ${mutant.describes} (${failed} tests went red)`);
-      continue;
-    }
+const run = (project, number, patience = PATIENCE) =>
+  new Promise((resolve) => {
+    const report = path.join(
+      reports,
+      `${project.replace(/\W/g, "")}-${number}.json`,
+    );
 
-    // A run that produced no report is a runner failure, never a survivor.
-    // It breaks out rather than exiting, since process.exit() skips the
-    // finally that restores the file.
-    if (failed < 0) {
-      failure = `The runner produced no report for: ${mutant.describes}`;
-      break;
-    }
+    const child = spawn(
+      "node_modules/.bin/vitest",
+      [
+        "run",
+        "--config",
+        "scripts/mutate.config.mjs",
+        ...project.split(",").flatMap((name) => ["--project", name]),
+        "--reporter",
+        "json",
+        "--outputFile",
+        report,
+        // What a random story notices today, it can miss tomorrow. A mistake counts only when a fixed test sees it.
+        "--exclude",
+        "**/*.oracle.property.test.ts",
+        "--maxWorkers",
+        "1",
+        "--no-isolate",
+      ],
+      {
+        cwd: workspace,
+        env: { ...process.env, JUNCTION_MUTANT: number },
+        stdio: "ignore",
+        detached: true,
+      },
+    );
 
-    survivors.push(mutant.describes);
-    console.log(`SURVIVED ${mutant.describes}`);
-  } finally {
-    writeFileSync(path, original);
+    running.add(child.pid);
 
-    if (interruption.signal !== null) {
-      console.error(
-        `Stopped by ${interruption.signal}; every file is restored.`,
-      );
-      process.exit(1);
+    let hangs = false;
+
+    const timer = setTimeout(() => {
+      hangs = true;
+      process.kill(-child.pid, "SIGKILL");
+    }, patience);
+
+    child.on("close", (code) => {
+      clearTimeout(timer);
+      running.delete(child.pid);
+      resolve({ code, hangs, failures: readFailures(report) });
+    });
+  });
+
+const waiting = [...mutants.entries()].filter(([, { file, describes }]) =>
+  `${file}: ${describes}`.includes(wanted),
+);
+
+const count = waiting.length;
+
+const projects = [...new Set(waiting.map(([, { file }]) => getProject(file)))];
+
+const baselines = new Array(projects.length);
+const untested = [...projects.entries()];
+
+// All of them at once would be so slow that a test runs out of time.
+const testNext = async () => {
+  for (let next = untested.shift(); next; next = untested.shift()) {
+    const [index, project] = next;
+
+    baselines[index] = await run(project, undefined, PATIENCE_ALONE);
+  }
+};
+
+await Promise.all(Array.from({ length: availableParallelism() }, testNext));
+
+const red = projects.filter((_, index) => {
+  const { code, failures } = baselines[index];
+
+  return code !== 0 || failures === null || failures.length > 0;
+});
+
+if (red.length > 0) {
+  console.error(
+    `These tests are red before any mistake is planted: ${red.join(", ")}. A mutation run against them proves nothing. Without \`pnpm build\` the bindings are always red.`,
+  );
+
+  for (const { failures } of baselines) {
+    for (const { name, message } of failures ?? []) {
+      console.error(`\n  ${name}\n    ${message}`);
     }
   }
-}
 
-if (failure !== null) {
-  console.error(failure);
   process.exit(1);
 }
 
-console.log(`\n${caught} of ${MUTANTS.length} mutants caught.`);
+console.log(`Baseline green. Planting ${count} mistakes.\n`);
 
-if (survivors.length > 0) {
-  console.error("\nSurvivors, each either a missing test or dead code:");
+const survivors = [];
+const unfinished = [];
 
-  for (const survivor of survivors) {
-    console.error(`  ${survivor}`);
+const judge = (describes, failures) => {
+  // A run also fails when the mistake does not compile, and then no test has noticed it.
+  if (failures !== null && failures.length > 0) {
+    console.log(`caught   ${describes} (${failures.length} tests went red)`);
+
+    return;
   }
 
+  survivors.push(describes);
+  console.log(`SURVIVED ${describes}`);
+};
+
+const work = async () => {
+  for (let next = waiting.shift(); next; next = waiting.shift()) {
+    const [number, { file, describes }] = next;
+    const { hangs, failures } = await run(getProject(file), `${number}`);
+
+    if (hangs) {
+      unfinished.push(next);
+      continue;
+    }
+
+    judge(describes, failures);
+  }
+};
+
+await Promise.all(Array.from({ length: availableParallelism() }, work));
+
+const finish = async () => {
+  for (let next = unfinished.shift(); next; next = unfinished.shift()) {
+    const [number, { file, describes }] = next;
+
+    const { hangs, failures } = await run(
+      getProject(file),
+      `${number}`,
+      PATIENCE_ALONE,
+    );
+
+    // A mistake can turn the scheduler into a loop that no timeout of a test interrupts.
+    if (hangs) {
+      console.log(`caught   ${describes} (the tests hang, also alone)`);
+      continue;
+    }
+
+    judge(describes, failures);
+  }
+};
+
+// Half of the cores stay free, so none of them is slow because of another.
+await Promise.all(
+  Array.from({ length: Math.ceil(availableParallelism() / 2) }, finish),
+);
+
+console.log(`\n${count - survivors.length} of ${count} mutants caught.`);
+
+if (survivors.length > 0) {
+  console.error(
+    `\nSurvivors, each a missing test or dead code:\n  ${survivors.join("\n  ")}`,
+  );
   process.exit(1);
 }

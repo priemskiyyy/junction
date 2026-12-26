@@ -569,26 +569,28 @@
       ]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "52b74cd915daf60289a8eb46d516cc3765011678c44f4a0abd88c6420a1281b7",
+      "fingerprint": "07127bbfb59880995f9839c78d1b3259e458c3f91711ec17f2b9e6995f5a9089",
       "snapshot": {
-        "CONTRIBUTING.md": "14b43d385f07c905894385df0d7d57caf34b0101cfa25eaf6323711bbfd3361f"
+        "CONTRIBUTING.md": "dcef086ed2515ad10dc469a1973f4468f4a0282b509a76869dbd56ac35a92b81"
       },
-      "head": "6b562ec917f7e8a131bb4886e9553fa47bffb1d7",
+      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
       "outcome": "no-change",
-      "reason": "Contributor guide and check script only; no skill teaches them",
+      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
       "evidence": [
-        "Changed: CONTRIBUTING.md at 9cf79442e89849883d45f3c33df8518c1562fe18"
+        "Changed: CONTRIBUTING.md at c0f03963f58b50412710f0d3f1544e210ab6e17b"
       ]
     },
     "source:.github/workflows/docs.test.yml": {
-      "fingerprint": "086b71c8b40197c82662d4791fda5e4c10de108c106179e234a0679b47f93e31",
+      "fingerprint": "abe79bf92ed2656efd0c51f25ac07cf88c576821625817110f4bf20283290288",
       "snapshot": {
-        ".github/workflows/docs.test.yml": "fb1cc49e19f9b0fec12dc77fd5394d3ca2beb6b191823689cef79d411fed79f2"
+        ".github/workflows/docs.test.yml": "a58325be4e0a2a4b739c71a4e3053065f521ddda0f538567f5e5b7bd09b8b6fe"
       },
-      "head": "18366740d112c3c05d6243e1be858066884705ea",
+      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
       "outcome": "no-change",
-      "reason": "Snippet verifier tooling and its CI trigger; no skill guidance depends on them",
-      "evidence": ["intent maintainer validate passes; verify-snippets passes"]
+      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
+      "evidence": [
+        "Changed: .github/workflows/docs.test.yml at c0f03963f58b50412710f0d3f1544e210ab6e17b"
+      ]
     },
     "source:scripts/snippets.app/api.d.ts": {
       "fingerprint": "3ffc8338ba3c81ee6b8acf0dd163f9ccedc548eb4f2d5e088b8ed9c2d3495725",
@@ -701,27 +703,27 @@
       "evidence": ["intent maintainer validate passes; verify-snippets passes"]
     },
     "source:scripts/verify-snippets.mjs": {
-      "fingerprint": "216995124483a50a04d6a27f476150e98c22194722f0e59992cc6a0e9754d456",
+      "fingerprint": "66e60d22ee7e4ae2eaa07a399059896831cd020d27c3a3c746ff01668aac3d76",
       "snapshot": {
-        "scripts/verify-snippets.mjs": "af24610bf1a5bf90d2078f8910092786f48d2d1ec57d4db05b1d66ec0c60d5c9"
+        "scripts/verify-snippets.mjs": "f3e8384607f66c18ba99e85ca816a77dde25c163764e639ce7668f077d4d7fd3"
       },
-      "head": "0ed54beb4175a306cd989e7ba059749c2853158f",
+      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
       "outcome": "no-change",
-      "reason": "Snippet verifier tooling; no skill guidance depends on it",
+      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
       "evidence": [
-        "Changed: scripts/verify-snippets.mjs at 0ed54beb4175a306cd989e7ba059749c2853158f"
+        "Changed: scripts/verify-snippets.mjs at c0f03963f58b50412710f0d3f1544e210ab6e17b"
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "c10a1642e8f78fc91bec08a27380bfb6e66a627f04aa92c25327cf1b8f781eaa",
+      "fingerprint": "f16eb5ceae226c72a58d54916d5813147b80e515e24c1aa709f8795eac386c68",
       "snapshot": {
-        "CHANGELOG.md": "016c299eb970f4af37a48ebf4a3d2a58ff25ff5c6237d77cd23e3fe41ee9a075"
+        "CHANGELOG.md": "40a1201ce1b3ee56e6cb25c9a65e619ea1bf9d0ade8a2b690753df1be93d9074"
       },
-      "head": "dff7da28f58cda1202e9c8995fcb1313bfbf4638",
+      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
       "outcome": "no-change",
-      "reason": "Install wording only: the packages install from the default dist-tag",
+      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
       "evidence": [
-        "Changed: CHANGELOG.md at dad64beb9c639d38371d65cac733b457c749eb6f"
+        "Changed: CHANGELOG.md at c0f03963f58b50412710f0d3f1544e210ab6e17b"
       ]
     },
     "source:README.md": {
@@ -773,15 +775,363 @@
       ]
     },
     "source:pnpm-workspace.yaml": {
-      "fingerprint": "bd3166af67dc9acd23c7314d72f4f2afd2e8121fe9356a4447ac9db5bca4d4a8",
+      "fingerprint": "28a3cf97a8a7f1e1f6fb71c2fbf05aa21cca58ea590642370e94bcbcdb962991",
       "snapshot": {
-        "pnpm-workspace.yaml": "d839d8c16e410ff51c474d7149f28e71024b2fdf80756beeffc256501d7b94c7"
+        "pnpm-workspace.yaml": "c01769f136903fa4fb80bdee92c2e53a43719c5228be59daa8cfd8a2fb2a8aa3"
       },
-      "head": "8ff399dcb21badc8bb9430a734a793eebd085fc1",
+      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
       "outcome": "no-change",
-      "reason": "Only versions of dependencies changed, and no skill names one of them.",
+      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
       "evidence": [
-        "Changed: pnpm-workspace.yaml at 8ff399dcb21badc8bb9430a734a793eebd085fc1"
+        "Changed: pnpm-workspace.yaml at c0f03963f58b50412710f0d3f1544e210ab6e17b"
+      ]
+    },
+    "source:.github/workflows/packages.test.yml": {
+      "fingerprint": "3690908c29f8830462a0e9b99bf598a78367065169e7a2432e554a953428eb1c",
+      "snapshot": {
+        ".github/workflows/packages.test.yml": "4a86ed4fdd6ba0ae07f75a6cef431c092b97552432a7f4f51ff36be0ea6c1770"
+      },
+      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
+      "outcome": "no-change",
+      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
+      "evidence": [
+        "Changed: .github/workflows/packages.test.yml at c0f03963f58b50412710f0d3f1544e210ab6e17b"
+      ]
+    },
+    "source:.github/workflows/packages.verify.yml": {
+      "fingerprint": "4a4abcaa859d517a30fe1f9dbc2f439d90d1019033fa17896315eaff91570d4c",
+      "snapshot": {
+        ".github/workflows/packages.verify.yml": "e3110638f4291666acd07d7cb3832d2ed0a00048dcb45bd8bd530845393ce903"
+      },
+      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
+      "outcome": "no-change",
+      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
+      "evidence": [
+        "Changed: .github/workflows/packages.verify.yml at c0f03963f58b50412710f0d3f1544e210ab6e17b"
+      ]
+    },
+    "source:.gitignore": {
+      "fingerprint": "2649c82191ed91e42c07da592f59d7f807d7649f93fd4e01ef2543672e5c0270",
+      "snapshot": {
+        ".gitignore": "4b0b83bdc14eebf50859a16f5cb8437a3c1d1651cecc123658354033e1ac05ff"
+      },
+      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
+      "outcome": "no-change",
+      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
+      "evidence": [
+        "Changed: .gitignore at c0f03963f58b50412710f0d3f1544e210ab6e17b"
+      ]
+    },
+    "source:.prettierignore": {
+      "fingerprint": "34763d7cd853a34ba50b500ce2b9c3558d08e85328c3108f5965d34e2e0342e5",
+      "snapshot": {
+        ".prettierignore": "c64c22b2d246fcf2a3ae05304fdc66981202bae2c27a2a0bb09a5d9cfdf1b2a3"
+      },
+      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
+      "outcome": "no-change",
+      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
+      "evidence": [
+        "Changed: .prettierignore at c0f03963f58b50412710f0d3f1544e210ab6e17b"
+      ]
+    },
+    "source:docs/tsconfig.json": {
+      "fingerprint": "85d1635e5ce6ac67e33f0326fc05fbcfc12dc367a9ef970a629d8c859569aefe",
+      "snapshot": {
+        "docs/tsconfig.json": "a36edcf68a95b97158ad02a0d06f7163c345e6b5fe8e9313775309c025a43741"
+      },
+      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
+      "outcome": "no-change",
+      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
+      "evidence": [
+        "Changed: docs/tsconfig.json at c0f03963f58b50412710f0d3f1544e210ab6e17b"
+      ]
+    },
+    "source:docs/verification.md": {
+      "fingerprint": "f4b021232124a007e6d237647f68c7e0d9b15ba2689a7e406537122bfbba9b0b",
+      "snapshot": {
+        "docs/verification.md": "0fec13846760e177132faf1806369a51014b08c2dc1b5d1c4a165de9151b028a"
+      },
+      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
+      "outcome": "no-change",
+      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
+      "evidence": [
+        "Changed: docs/verification.md at c0f03963f58b50412710f0d3f1544e210ab6e17b"
+      ]
+    },
+    "source:eslint.config.js": {
+      "fingerprint": "7602b3470fbab6b351961fe343c3b24fb125ab9f1c66a963c854813aca6829f8",
+      "snapshot": {
+        "eslint.config.js": "3e856b66d47bc6f368bef1b4a4b7ad3baee6775559328a15c6bd6dd60f4a797c"
+      },
+      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
+      "outcome": "no-change",
+      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
+      "evidence": [
+        "Changed: eslint.config.js at c0f03963f58b50412710f0d3f1544e210ab6e17b"
+      ]
+    },
+    "source:examples/expo/tsconfig.json": {
+      "fingerprint": "02ea67bae86ddc1473b7e4c7e53094240c8a66649c9f3f0fa3920d7945373619",
+      "snapshot": {
+        "examples/expo/tsconfig.json": "1d63f361950f50f699f05c57d25d8b09339610f3f27dfdbbf211a7be0fbfdf93"
+      },
+      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
+      "outcome": "no-change",
+      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
+      "evidence": [
+        "Changed: examples/expo/tsconfig.json at c0f03963f58b50412710f0d3f1544e210ab6e17b"
+      ]
+    },
+    "source:examples/react/tsconfig.json": {
+      "fingerprint": "61735b67f295c2fe0db8baa1498beac9f122a853e7a278ba933649d5ff4df7f5",
+      "snapshot": {
+        "examples/react/tsconfig.json": "5cba47786b0c26b0f55cfaac40f02d90650102d3f64a96c01a7e13e4a8651dc2"
+      },
+      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
+      "outcome": "no-change",
+      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
+      "evidence": [
+        "Changed: examples/react/tsconfig.json at c0f03963f58b50412710f0d3f1544e210ab6e17b"
+      ]
+    },
+    "source:examples/shared/tsconfig.json": {
+      "fingerprint": "4b21a4d1da1108d02e88e1b00111797048d3ccd0eba66d035f596eec2b38588e",
+      "snapshot": {
+        "examples/shared/tsconfig.json": "993e2e944bb645606ad68583d4e54a43dcf26a65d7d59264afced47fba64f554"
+      },
+      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
+      "outcome": "no-change",
+      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
+      "evidence": [
+        "Changed: examples/shared/tsconfig.json at c0f03963f58b50412710f0d3f1544e210ab6e17b"
+      ]
+    },
+    "source:packages/adapters/adjust/tsconfig.json": {
+      "fingerprint": "1a2c687f9ac414a42d697bcfb5c24e0a2d4f0f25314f5d2bc8746546b6727da9",
+      "snapshot": {
+        "packages/adapters/adjust/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
+      "outcome": "no-change",
+      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
+      "evidence": [
+        "Changed: packages/adapters/adjust/tsconfig.json at c0f03963f58b50412710f0d3f1544e210ab6e17b"
+      ]
+    },
+    "source:packages/adapters/appsflyer-v6/tsconfig.json": {
+      "fingerprint": "2bbd5dcb177e25d4c2110180d726321353f625130efd8a4ddfd0e057e45b0533",
+      "snapshot": {
+        "packages/adapters/appsflyer-v6/tsconfig.json": "cf4dbf5aac378f50db947278b4c7c9a093f8cdfe6e6781bad678d214fade7a14"
+      },
+      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
+      "outcome": "no-change",
+      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
+      "evidence": [
+        "Changed: packages/adapters/appsflyer-v6/tsconfig.json at c0f03963f58b50412710f0d3f1544e210ab6e17b"
+      ]
+    },
+    "source:packages/adapters/appsflyer/tsconfig.json": {
+      "fingerprint": "347017164feb9bada5c7c38fd25d7c35f71f884f89f75f15ebea18c4746a5772",
+      "snapshot": {
+        "packages/adapters/appsflyer/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
+      "outcome": "no-change",
+      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
+      "evidence": [
+        "Changed: packages/adapters/appsflyer/tsconfig.json at c0f03963f58b50412710f0d3f1544e210ab6e17b"
+      ]
+    },
+    "source:packages/adapters/branch/tsconfig.json": {
+      "fingerprint": "e3b10b4372f6a6a61e06b83499ca3f1b944e833b0d4a3b2ec5388f64651584ff",
+      "snapshot": {
+        "packages/adapters/branch/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
+      "outcome": "no-change",
+      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
+      "evidence": [
+        "Changed: packages/adapters/branch/tsconfig.json at c0f03963f58b50412710f0d3f1544e210ab6e17b"
+      ]
+    },
+    "source:packages/adapters/detour/tsconfig.json": {
+      "fingerprint": "2b2c24764c5127076db151c4766f82690e974474368f717197af8eb1061ec3d3",
+      "snapshot": {
+        "packages/adapters/detour/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
+      "outcome": "no-change",
+      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
+      "evidence": [
+        "Changed: packages/adapters/detour/tsconfig.json at c0f03963f58b50412710f0d3f1544e210ab6e17b"
+      ]
+    },
+    "source:packages/adapters/expo-notifications/tsconfig.json": {
+      "fingerprint": "75015ccf1722db10edf24161529722cd2be0cd9eb65bf7f1d01c41d2db5b8371",
+      "snapshot": {
+        "packages/adapters/expo-notifications/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
+      "outcome": "no-change",
+      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
+      "evidence": [
+        "Changed: packages/adapters/expo-notifications/tsconfig.json at c0f03963f58b50412710f0d3f1544e210ab6e17b"
+      ]
+    },
+    "source:packages/adapters/expo-quick-actions/tsconfig.json": {
+      "fingerprint": "cb69702c75f5656a1fceef2a643c60b03fef9c9f9b7de0d0a55c0535099dff90",
+      "snapshot": {
+        "packages/adapters/expo-quick-actions/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
+      "outcome": "no-change",
+      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
+      "evidence": [
+        "Changed: packages/adapters/expo-quick-actions/tsconfig.json at c0f03963f58b50412710f0d3f1544e210ab6e17b"
+      ]
+    },
+    "source:packages/adapters/react-native/tsconfig.json": {
+      "fingerprint": "9e00e9e911a4d3e038fba022a05d5ae8cbb10d1485aba96206131599c6bf2d8f",
+      "snapshot": {
+        "packages/adapters/react-native/tsconfig.json": "f5c20695039f925f9c1cf20ea97d81212f7acc6228a6a3ed71b2e08a01eeae38"
+      },
+      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
+      "outcome": "no-change",
+      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
+      "evidence": [
+        "Changed: packages/adapters/react-native/tsconfig.json at c0f03963f58b50412710f0d3f1544e210ab6e17b"
+      ]
+    },
+    "source:packages/core/tsconfig.json": {
+      "fingerprint": "55e0e31fc1c24dc89fab68289dcedd0dbfce877419c7fe5b5481a9a5842b4aae",
+      "snapshot": {
+        "packages/core/tsconfig.json": "9e7a9dd5ef471725a71aa3b519a8807482dadb41f59c6bff99ad4135b945b2b7"
+      },
+      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
+      "outcome": "no-change",
+      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
+      "evidence": [
+        "Changed: packages/core/tsconfig.json at c0f03963f58b50412710f0d3f1544e210ab6e17b"
+      ]
+    },
+    "source:packages/integrations/silo/tsconfig.json": {
+      "fingerprint": "9078787759724bec28cae740e7d8378ae382d95dc9399d9b2e428dc051231459",
+      "snapshot": {
+        "packages/integrations/silo/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
+      "outcome": "no-change",
+      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
+      "evidence": [
+        "Changed: packages/integrations/silo/tsconfig.json at c0f03963f58b50412710f0d3f1544e210ab6e17b"
+      ]
+    },
+    "source:packages/react/tsconfig.json": {
+      "fingerprint": "56a4df9f342e3c1a0efd5f05167a66725e0e70d3e1dd80419233e1610d49c0e2",
+      "snapshot": {
+        "packages/react/tsconfig.json": "c1c982e23abc2a18b25b2edd3001142f63a0ea3203a173e7ed5dea82bb39fdb5"
+      },
+      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
+      "outcome": "no-change",
+      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
+      "evidence": [
+        "Changed: packages/react/tsconfig.json at c0f03963f58b50412710f0d3f1544e210ab6e17b"
+      ]
+    },
+    "source:scripts/check.mjs": {
+      "fingerprint": "ce485c6ff7c8f4723fb56ab6410d03f922b4dec31621b2e8be83667d82a93fb0",
+      "snapshot": {
+        "scripts/check.mjs": "1e03e54118546cfa2dc4d01d51fe37bb145184b0096cfb9516c8b303582cc0e7"
+      },
+      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
+      "outcome": "no-change",
+      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
+      "evidence": [
+        "Changed: scripts/check.mjs at c0f03963f58b50412710f0d3f1544e210ab6e17b"
+      ]
+    },
+    "source:scripts/mutants.mjs": {
+      "fingerprint": "41247f3b33c7f9ef812dae800d14d584ab20a36df0841b324a4100fd6147d39e",
+      "snapshot": {
+        "scripts/mutants.mjs": "721587aadaa7e5b77ce3ba37401551b899b8f0d64c9ed0b6a523935b07157b06"
+      },
+      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
+      "outcome": "no-change",
+      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
+      "evidence": [
+        "Changed: scripts/mutants.mjs at c0f03963f58b50412710f0d3f1544e210ab6e17b"
+      ]
+    },
+    "source:scripts/mutate.config.mjs": {
+      "fingerprint": "688fe80c043e220362f9ed32642448e14047ccf6f5581b6a742cce3f145df134",
+      "snapshot": {
+        "scripts/mutate.config.mjs": "7fef4460b5d06ad94d3902aaeea65e65162e18d7d1bb966987c9d40a7d91b1c5"
+      },
+      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
+      "outcome": "no-change",
+      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
+      "evidence": [
+        "Changed: scripts/mutate.config.mjs at c0f03963f58b50412710f0d3f1544e210ab6e17b"
+      ]
+    },
+    "source:scripts/mutate.mjs": {
+      "fingerprint": "33ddff6ac679a1a1344652ec8e215d43531047ecc43666984bef078c8a6597c7",
+      "snapshot": {
+        "scripts/mutate.mjs": "52b92e6916ce40008123678cb709643433d406d7de348e4343426aaa368587c1"
+      },
+      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
+      "outcome": "no-change",
+      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
+      "evidence": [
+        "Changed: scripts/mutate.mjs at c0f03963f58b50412710f0d3f1544e210ab6e17b"
+      ]
+    },
+    "source:scripts/packages.mjs": {
+      "fingerprint": "20939156e55adfffbe9b0a14379241c73d9b707d9527f4dd9352b34ddec772c0",
+      "snapshot": {
+        "scripts/packages.mjs": "d13b403bce120604f689955f99e330b7585d822a1aa929ec8c72630fb5bb7044"
+      },
+      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
+      "outcome": "no-change",
+      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
+      "evidence": [
+        "Changed: scripts/packages.mjs at c0f03963f58b50412710f0d3f1544e210ab6e17b"
+      ]
+    },
+    "source:scripts/snippets.ambient.d.ts": {
+      "fingerprint": "e0ecc0015fa1e574efeaf14e93ef2078f161e398c1ef363a6b885d3b6de75eb1",
+      "snapshot": {
+        "scripts/snippets.ambient.d.ts": "5ea16d3ade30db1bcf0143efced071ce1d1280172becf1eb12a5880c628ad824"
+      },
+      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
+      "outcome": "no-change",
+      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
+      "evidence": [
+        "Changed: scripts/snippets.ambient.d.ts at c0f03963f58b50412710f0d3f1544e210ab6e17b"
+      ]
+    },
+    "source:scripts/verify-no-any.mjs": {
+      "fingerprint": "249f1eb7dad5729032ce616f81a89025d41960f9285e436b1cc55d839cf94cac",
+      "snapshot": {
+        "scripts/verify-no-any.mjs": "a2d49e25177e5af364a2274dfbc3d4efdb9d9f11a45ac90f0c37d261f3815a88"
+      },
+      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
+      "outcome": "no-change",
+      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
+      "evidence": [
+        "Changed: scripts/verify-no-any.mjs at c0f03963f58b50412710f0d3f1544e210ab6e17b"
+      ]
+    },
+    "source:scripts/verify-packages.mjs": {
+      "fingerprint": "20996ecb7e214b027a18fe19dd6793fbf39f0231694867c86a77df8727574a64",
+      "snapshot": {
+        "scripts/verify-packages.mjs": "cd99a3bcd65edca87a729f0bfe2b8be970c7df3d3454edb27bb391cd357d2076"
+      },
+      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
+      "outcome": "no-change",
+      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
+      "evidence": [
+        "Changed: scripts/verify-packages.mjs at c0f03963f58b50412710f0d3f1544e210ab6e17b"
       ]
     }
   }

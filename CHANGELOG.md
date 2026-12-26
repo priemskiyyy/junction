@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Core: `@priemskiyyy/junction/testing` accepts Vitest 5 beside Vitest 4.
+
 ## @priemskiyyy/junction 0.1.1 - 2026-12-14
 
 - Ships the `declare-intents`, `junction-runtime`, `consume-intents`, `bind-accounts`, `persist-intents`, `write-source`, `test-intents`, `debug-intents` and `migrate-to-junction` agent skills. `npx @tanstack/intent@latest install` adds guidance to load them to an agent config file.

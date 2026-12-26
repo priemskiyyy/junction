@@ -45,13 +45,13 @@ declare global {
       signal: AbortSignal;
     }) => Promise<{ allowed: boolean }>;
   };
-  /** The application's own navigation. */
-  const navigation: {
+  /** The application's own navigation. The DOM has globals of these names, so verify-snippets declares them inside of each example. */
+  const applicationNavigation: {
     openDocument: (documentId: string) => void;
     navigate: (screen: string, params?: object) => void;
     isReady: () => boolean;
   };
-  const useNavigation: () => typeof navigation;
+  const useNavigation: () => typeof applicationNavigation;
   const currentWorkspaceId: string;
   const workspaceStore: { subscribe: (listener: () => void) => () => void };
   const Application: () => ReactNode;
@@ -62,5 +62,5 @@ declare global {
   const appToken: string;
   const appID: string;
   const apiKey: string;
-  const Navigation: () => ReactNode;
+  const ApplicationNavigation: () => ReactNode;
 }
