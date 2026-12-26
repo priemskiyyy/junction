@@ -569,15 +569,15 @@
       ]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "60be75f9bff58e375c2de2c3919e0732afe3b6917fb427dffe45dcd97709bfbb",
+      "fingerprint": "04c15a19d33ac81e61ec7513f811280d54dd6d13edbda7af76bdeadb6a0aa4da",
       "snapshot": {
-        "CONTRIBUTING.md": "8bd1547649d7f6cc2e9585a61eb3e6863057e13dec15082269e175ce9e3d1d3f"
+        "CONTRIBUTING.md": "07038fcc8454d1cb50b17425314345ef2761c74375ebd47aef8651b90beca0a8"
       },
-      "head": "6e65bb619c5961cea50ae6243b478ece15fdd61d",
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
       "outcome": "no-change",
-      "reason": "The order of imports, the notation of arrays and three equal expressions. Nothing that a skill describes changed.",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
       "evidence": [
-        "Changed: CONTRIBUTING.md at 6e65bb619c5961cea50ae6243b478ece15fdd61d"
+        "Changed: CONTRIBUTING.md at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
       ]
     },
     "source:.github/workflows/docs.test.yml": {
@@ -787,15 +787,15 @@
       ]
     },
     "source:.github/workflows/packages.test.yml": {
-      "fingerprint": "3690908c29f8830462a0e9b99bf598a78367065169e7a2432e554a953428eb1c",
+      "fingerprint": "55ff2d82dd2491c1a33883fab370ccc96eeca78ef4099ee255b598c5c37b8648",
       "snapshot": {
-        ".github/workflows/packages.test.yml": "4a86ed4fdd6ba0ae07f75a6cef431c092b97552432a7f4f51ff36be0ea6c1770"
+        ".github/workflows/packages.test.yml": "5ebaa7cd8e9fa24ec9a2d0540070044c0c5baf30e93052f5194d513cadd2f596"
       },
-      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
       "outcome": "no-change",
-      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
       "evidence": [
-        "Changed: .github/workflows/packages.test.yml at c0f03963f58b50412710f0d3f1544e210ab6e17b"
+        "Changed: .github/workflows/packages.test.yml at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
       ]
     },
     "source:.github/workflows/packages.verify.yml": {
@@ -847,15 +847,15 @@
       ]
     },
     "source:docs/verification.md": {
-      "fingerprint": "f4b021232124a007e6d237647f68c7e0d9b15ba2689a7e406537122bfbba9b0b",
+      "fingerprint": "cf0bdbdbdbb8f014dfa4755dbd3c4d6fe3a8aac62dfe8bc7b38ad30588bd8181",
       "snapshot": {
-        "docs/verification.md": "0fec13846760e177132faf1806369a51014b08c2dc1b5d1c4a165de9151b028a"
+        "docs/verification.md": "82a45d4b38291cfae0836b67b157bde97f82e0e04b47eea4fccf8af982038cb3"
       },
-      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
       "outcome": "no-change",
-      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
       "evidence": [
-        "Changed: docs/verification.md at c0f03963f58b50412710f0d3f1544e210ab6e17b"
+        "Changed: docs/verification.md at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
       ]
     },
     "source:eslint.config.js": {
@@ -1051,15 +1051,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "67f9c7cae6df9b207c3ba04059a41b2390bd80f06350c210f34591ed25083e79",
+      "fingerprint": "4d24f6f0855794020918512253983af1e3d2e3d7c0040240d9e1c83fd46a2e1e",
       "snapshot": {
-        "scripts/mutants.mjs": "a15d5b6620ba4142ac6b9039be9fca7beca19178abdc7ec83a4de50b2b6362b1"
+        "scripts/mutants.mjs": "2a1d25ecd4e952dcc7cc3a0d7c132a676cd160f268a8d0b9dcbeaeec1a9f1541"
       },
-      "head": "3970e3043a22bd53cdf4f3b52b23a2252638a835",
-      "outcome": "updated",
-      "reason": "Read each skill beside the changed code. bind-accounts names a status that Junction does not know, detour-source and expo-notifications-source name what is removed and that a missing category is null, linking-source names the link that Android keeps. The others already promised what the fixes now keep: a disposed Junction never starts again and refuses dispatches, and a commit fails once the identity changed.",
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
       "evidence": [
-        "Changed: scripts/mutants.mjs at 3970e3043a22bd53cdf4f3b52b23a2252638a835"
+        "Changed: scripts/mutants.mjs at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -3619,15 +3619,15 @@
       ]
     },
     "source:packages/react/src/hooks/hooks.test.tsx": {
-      "fingerprint": "110ad2cd6244da0c9408484d04504da3a4a50f963ab30cdec88e7a0b9ec198e6",
+      "fingerprint": "ccc0c641350c0039a973803e80098e3388445ff73c1264b76d052cfc5627de4f",
       "snapshot": {
-        "packages/react/src/hooks/hooks.test.tsx": "05506bacf49b631fd028fa84e748e9f27dbf820da9cec6a3c3c255e55d645864"
+        "packages/react/src/hooks/hooks.test.tsx": "202a3cdf282971a72df345a8043f80f9a8010e25c36c5c564bcc164aa641f64d"
       },
-      "head": "6e65bb619c5961cea50ae6243b478ece15fdd61d",
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
       "outcome": "no-change",
-      "reason": "The order of imports, the notation of arrays and three equal expressions. Nothing that a skill describes changed.",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
       "evidence": [
-        "Changed: packages/react/src/hooks/hooks.test.tsx at 6e65bb619c5961cea50ae6243b478ece15fdd61d"
+        "Changed: packages/react/src/hooks/hooks.test.tsx at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
       ]
     },
     "source:packages/react/src/hooks/internal/SelectionMemo.test.ts": {
@@ -3655,15 +3655,15 @@
       ]
     },
     "source:scripts/lint-canon.mjs": {
-      "fingerprint": "fa30a476c7d3f86fed3c69ee7cf473b97f7ceb584167772d5747dbb4c2a54ca3",
+      "fingerprint": "d9c37485f3d1724535427a08d25571502aeb23d8a19a0c64691c9272eb1bca23",
       "snapshot": {
-        "scripts/lint-canon.mjs": "92c28bf4ed07576cf811688f0f5699d5c486be8e27c6c9b1ee08246879c7cc45"
+        "scripts/lint-canon.mjs": "a15565989032d82c0349206e693e20a7c7865f8ae88b69b63fae33fb5790154b"
       },
-      "head": "6e65bb619c5961cea50ae6243b478ece15fdd61d",
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
       "outcome": "no-change",
-      "reason": "The order of imports, the notation of arrays and three equal expressions. Nothing that a skill describes changed.",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
       "evidence": [
-        "Changed: scripts/lint-canon.mjs at 6e65bb619c5961cea50ae6243b478ece15fdd61d"
+        "Changed: scripts/lint-canon.mjs at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
       ]
     },
     "source:scripts/verify-docs.mjs": {
@@ -3700,6 +3700,462 @@
       "reason": "Read each skill beside the changed code. bind-accounts names a status that Junction does not know, detour-source and expo-notifications-source name what is removed and that a missing category is null, linking-source names the link that Android keeps. The others already promised what the fixes now keep: a disposed Junction never starts again and refuses dispatches, and a commit fails once the identity changed.",
       "evidence": [
         "Changed: packages/core/src/utils/internal/identity/getOwnIdentity.ts at 3970e3043a22bd53cdf4f3b52b23a2252638a835"
+      ]
+    },
+    "source:.github/workflows/nightly.yml": {
+      "fingerprint": "cf6a0c6563fc8f77513924b6b461afd6a74026482921b5923689c31c88a0346a",
+      "snapshot": {
+        ".github/workflows/nightly.yml": "a8505179b53a9fa0d08ac0482193a9143a01217572a68750a61ce8599843d9de"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: .github/workflows/nightly.yml at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:docs/internals/architecture.md": {
+      "fingerprint": "ca6e3d13c3a17d42cc480f0dac6e65f219adbf20169591eca6fc08be275438d8",
+      "snapshot": {
+        "docs/internals/architecture.md": "a8663f61f39d118fffe7a98dd7218f47d2f9019401077a9c51e72d79efe0d971"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: docs/internals/architecture.md at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:evals/README.md": {
+      "fingerprint": "f85434ea0c2cc81be7945f595ed4f41e277d3d020bdd50273d440824815f7565",
+      "snapshot": {
+        "evals/README.md": "d2ed585776ba6d7669f5fc4e3847b1dc01e1ba7db7d9f9a771f57c890e138b33"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: evals/README.md at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:evals/run.mjs": {
+      "fingerprint": "00e5e938bdb098aff57243328ac4dc95e6ccbf47eeea5ddb6d7d04fae4703dbd",
+      "snapshot": {
+        "evals/run.mjs": "621ea43ed9c26fa3f888575ba32c0370621457c7b3cebe24d8208bbfe613bcc5"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: evals/run.mjs at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:evals/tour-guides/app/AGENTS.md": {
+      "fingerprint": "37cee623ddf01a27ec5de40f60b79b224826459ea6f14553922732fb23fbb92f",
+      "snapshot": {
+        "evals/tour-guides/app/AGENTS.md": "1822f6125292968181629c0a03489472b7c2d208dd355ce2af735903506b3a97"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: evals/tour-guides/app/AGENTS.md at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:evals/tour-guides/app/TICKET.md": {
+      "fingerprint": "31d00a45c739f78c6c7d6683ccd39209037670d55f7ac5f71acbe912b51a3f03",
+      "snapshot": {
+        "evals/tour-guides/app/TICKET.md": "7229419bf0e8b2e25c5f29c5b0e058263734d1bf4e24de92de25cd0abb5b193a"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: evals/tour-guides/app/TICKET.md at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:evals/tour-guides/app/src/api.ts": {
+      "fingerprint": "8e47f3881f6406cf414373917fa1f3263d5f960b2fe215638dc5b306d1444fc1",
+      "snapshot": {
+        "evals/tour-guides/app/src/api.ts": "15d2918693a912ece6d286fbcac9ac41faef1f9a72129a7df732d9829e104e25"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: evals/tour-guides/app/src/api.ts at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:evals/tour-guides/app/src/bellPost.ts": {
+      "fingerprint": "c1ee3254debd7479895e701a53231b91923e934abcbe238f08e41fb4c3ecb8a2",
+      "snapshot": {
+        "evals/tour-guides/app/src/bellPost.ts": "de73e3c8a2f2154ae48946f36e573384f78460dd3e5932b57d6ef73e1fe41ba1"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: evals/tour-guides/app/src/bellPost.ts at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:evals/tour-guides/app/src/session.test.ts": {
+      "fingerprint": "4e9bf7bde46c925f1471608c6aa0b22de54a3a48f6609bb8370b89063a11f9d3",
+      "snapshot": {
+        "evals/tour-guides/app/src/session.test.ts": "d24d3597e3efb6ba932cc51b907416f3d0b2d4ca7906e16b23c58f3dd88c6762"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: evals/tour-guides/app/src/session.test.ts at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:evals/tour-guides/app/src/session.ts": {
+      "fingerprint": "0525b65ba29795b372140a3785a204cc6f24c37e17f157cb6221407a0d1c5c43",
+      "snapshot": {
+        "evals/tour-guides/app/src/session.ts": "dac0a36a25d660addbe346c47bf520159aae3d44eede4d75cbc1aa41e8290400"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: evals/tour-guides/app/src/session.ts at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:evals/tour-guides/app/tsconfig.json": {
+      "fingerprint": "55622471f7bb1e4752c3ad0719f2030fd6dbef791734a6cb2ca81a139a8499d0",
+      "snapshot": {
+        "evals/tour-guides/app/tsconfig.json": "28335de5d0ed7117ef28113ef0a98941d5e0f652f6649634e2e3f4a96aa49825"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: evals/tour-guides/app/tsconfig.json at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:evals/tour-guides/app/vitest.config.ts": {
+      "fingerprint": "b1f38ada4efe3ebc3824fcbb32ff0e476ac9c07bfb613802e2467a9cb83499db",
+      "snapshot": {
+        "evals/tour-guides/app/vitest.config.ts": "df634565a33f78d1e9c591c03c50ab6905a3a29384af661f88e677262205da73"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: evals/tour-guides/app/vitest.config.ts at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:evals/tour-guides/hidden/createBookings.test.ts": {
+      "fingerprint": "60375cd2a6f5e9596aea4a690ad6030c3f83d78a19df553f530a1000f216a2e5",
+      "snapshot": {
+        "evals/tour-guides/hidden/createBookings.test.ts": "c0965c0a52b22d9932fe10aaf0589df0502f5603c864240754737ecb7183bfe1"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: evals/tour-guides/hidden/createBookings.test.ts at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:evals/tour-guides/solution/src/createBookings.ts": {
+      "fingerprint": "64b1b0974bcc1faab78666a784b6aa09472e48a7d26b2e79b994772468cb41fa",
+      "snapshot": {
+        "evals/tour-guides/solution/src/createBookings.ts": "46e6e400d7e56233dc0ffc8272e1c706ca7f23e21181ddd949304d1b77abfe68"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: evals/tour-guides/solution/src/createBookings.ts at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:evals/tour-guides/solution/src/fromBellPost.ts": {
+      "fingerprint": "b5b1bef01eb9012118318001d3831b04270cdb2fa0e97c18e2242f709deb6fed",
+      "snapshot": {
+        "evals/tour-guides/solution/src/fromBellPost.ts": "53dd3de03bd2c27835a14af6a149165ff5c6898b5ab4bb272e726aabd3ad6fd5"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: evals/tour-guides/solution/src/fromBellPost.ts at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:packages/core/src/laws/acts.fixture.ts": {
+      "fingerprint": "c603720759cd5c47d7e3eec541caaf06c14be0c1af8b3d52cae27949d0029a62",
+      "snapshot": {
+        "packages/core/src/laws/acts.fixture.ts": "a6736fde4f140aeb9e8d11dfd21bcfc6fa1869a7dfb44b9b060861a8f3af28a0"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: packages/core/src/laws/acts.fixture.ts at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:packages/core/src/laws/bringHome.fixture.ts": {
+      "fingerprint": "49b843acb56d7186cb892dfbe54d00f53796fcd3dbe4719e7a53d4163a9fac1e",
+      "snapshot": {
+        "packages/core/src/laws/bringHome.fixture.ts": "83123973b58e7b3b9ce071e16e74be1d99a98673803e752192290aea7fb65fea"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: packages/core/src/laws/bringHome.fixture.ts at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:packages/core/src/laws/constants.fixture.ts": {
+      "fingerprint": "2af4add98de571004325163e75bdf5a7eaccfeef2ddeb24777936ff7f54b9432",
+      "snapshot": {
+        "packages/core/src/laws/constants.fixture.ts": "406db5eeffb3411beb59557454887a0342430566108f49cde59288fb41f7e227"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: packages/core/src/laws/constants.fixture.ts at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:packages/core/src/laws/createWorld.fixture.ts": {
+      "fingerprint": "a9d21ebec4654839ed42252d38a81d722e56bae742c75b6f2189a2ed49e71035",
+      "snapshot": {
+        "packages/core/src/laws/createWorld.fixture.ts": "d3dcea58f38f4f4cfc80580f011b03a2d6cf6a5c3391b1927ef67e3c85fd8d65"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: packages/core/src/laws/createWorld.fixture.ts at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:packages/core/src/laws/findBroken.fixture.ts": {
+      "fingerprint": "ece4b4cea8dd19ab43eb88e016605f4e876f767ac26f09c41cb00ca150e285cc",
+      "snapshot": {
+        "packages/core/src/laws/findBroken.fixture.ts": "efe0960bbf59d174af1c61db279574baa695ea98f8f1f20c6e29cfe1236f1bb3"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: packages/core/src/laws/findBroken.fixture.ts at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:packages/core/src/laws/flush.fixture.ts": {
+      "fingerprint": "b073cb98fadffa1ebe3c86954e4c59e7656fdea33798efba231aeba14598afec",
+      "snapshot": {
+        "packages/core/src/laws/flush.fixture.ts": "6554bbbe06d9f9e8c982e86ce82978a4e0467ff4337f39f334db4cb42185561f"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: packages/core/src/laws/flush.fixture.ts at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:packages/core/src/laws/getReason.fixture.ts": {
+      "fingerprint": "9a653dd72b13886651eca9c3872e9e2c6c54022583d78633f9f00018a28e054e",
+      "snapshot": {
+        "packages/core/src/laws/getReason.fixture.ts": "22c47e50cf8bdf7f52102fbfc3080af1d36bc4004905f3f48e078997733c839f"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: packages/core/src/laws/getReason.fixture.ts at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:packages/core/src/laws/installTimers.fixture.ts": {
+      "fingerprint": "d4c7d5c1179d56e3166f709ce6d1e24200f57270909d38145822e629cf3b57c2",
+      "snapshot": {
+        "packages/core/src/laws/installTimers.fixture.ts": "01e7d797661cc51207a6f214f29b872846bf54d706365ec4303b8a0efc957871"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: packages/core/src/laws/installTimers.fixture.ts at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:packages/core/src/laws/listOrders.fixture.ts": {
+      "fingerprint": "b32f805c960201f085b8990c7600d0575049a60e70d660cb74f4c427c2a0ad69",
+      "snapshot": {
+        "packages/core/src/laws/listOrders.fixture.ts": "76f7e0795fdb81f0b548d0b87cc45314900c01b0b7c8025308025c75d9dfb264"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: packages/core/src/laws/listOrders.fixture.ts at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:packages/core/src/laws/orders.test.ts": {
+      "fingerprint": "c410411a1eeeb943349bf3c50c73730ee01d16ad467960b8d3c6a6aded855443",
+      "snapshot": {
+        "packages/core/src/laws/orders.test.ts": "f12018c21489058faf2295140314f707e25a09916f0468e0469ec848f9bedb0a"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: packages/core/src/laws/orders.test.ts at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:packages/core/src/laws/playStory.fixture.ts": {
+      "fingerprint": "bd5b0cc552bab40548d818685e334855e9cada1f822cfa6705385fef07e4ec95",
+      "snapshot": {
+        "packages/core/src/laws/playStory.fixture.ts": "21517d66654b870f99e6292bcb5988644f9d1783202f92be24f9902c2d62107e"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: packages/core/src/laws/playStory.fixture.ts at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:packages/core/src/laws/races.tear.ts": {
+      "fingerprint": "d6e7b85931b75765a32d8822d9c07f6c975bebd678437b0865307465442728c5",
+      "snapshot": {
+        "packages/core/src/laws/races.tear.ts": "dbbff05f8ae25eec6178cfe5cda55a8d31f9264c73564de943d1922170b2cdb2"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: packages/core/src/laws/races.tear.ts at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:packages/core/src/laws/readStored.fixture.ts": {
+      "fingerprint": "c2509859526827c61fd6563fcc05baeb76a9eee7ba82634240000c8e63f1d154",
+      "snapshot": {
+        "packages/core/src/laws/readStored.fixture.ts": "25af837c14624bd26f2f47e88b7cb07ef8f561d19dc0182a1925e1f0f46a4d9e"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: packages/core/src/laws/readStored.fixture.ts at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:packages/core/src/laws/settle.fixture.ts": {
+      "fingerprint": "97da2256fa203f1db0bf316cd4c5d779da7796f2a79cb372a653e3e72825ece8",
+      "snapshot": {
+        "packages/core/src/laws/settle.fixture.ts": "1cbe17f3a4db4feb63dcfd813537f31c70097254fe9296eb159b2d176f6fa792"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: packages/core/src/laws/settle.fixture.ts at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:packages/core/src/laws/types/Act.ts": {
+      "fingerprint": "6f9ff3f08515089e5f3f1858288ab4634f72ad68b72a91f8803bcf9c5baacac3",
+      "snapshot": {
+        "packages/core/src/laws/types/Act.ts": "0f2339eec78e23fad1a142889853dc63c0056af8bb52f474b06d98bbc739e4eb"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: packages/core/src/laws/types/Act.ts at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:packages/core/src/laws/types/Known.ts": {
+      "fingerprint": "8c2610cc59ff34e102d86f1c8c94da4a981e468fd6517504425cad06f458d36d",
+      "snapshot": {
+        "packages/core/src/laws/types/Known.ts": "6908f16343a13e753403bba3434bf183a724389b740f7ef7f88ff4c56cdc3257"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: packages/core/src/laws/types/Known.ts at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:packages/core/src/laws/types/Run.ts": {
+      "fingerprint": "d1bcdd92bf9082ab574a218eb0d14f1effd9525e4487fa7d86aa5810271232f3",
+      "snapshot": {
+        "packages/core/src/laws/types/Run.ts": "b8ddb19178f1b74eb64dfc6dd7d2f5de14dfdc6bf4ea7cfd1d0f14d6219f25bc"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: packages/core/src/laws/types/Run.ts at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:packages/core/src/laws/types/Story.ts": {
+      "fingerprint": "66e0a178a68ccf091d61fe14469cb8eb8f0fb7e5596817ad5cdfb633fe921b35",
+      "snapshot": {
+        "packages/core/src/laws/types/Story.ts": "8569d9ac90351947d6c5db5590bf3fd8e0745da927fbbe7391f2d63b52b5871f"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: packages/core/src/laws/types/Story.ts at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:packages/core/src/laws/types/World.ts": {
+      "fingerprint": "dd020b8ed2bf844671119bd147c8729092a9365f78ec7426607f2fcd85cb5b32",
+      "snapshot": {
+        "packages/core/src/laws/types/World.ts": "bc7d0587aba5e638dee5dcaa99168f9adac6a11f1ffaec2874b0c538aa63808e"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: packages/core/src/laws/types/World.ts at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:packages/core/src/testing/broken.test.ts": {
+      "fingerprint": "f855077a06c6491822bc9167da93a23fa6247849dbb5ea6d6c25b92e647ef1c7",
+      "snapshot": {
+        "packages/core/src/testing/broken.test.ts": "075cf4faeec1db64353ca071ad431f075341ee779f15f29eee3de23627882335"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: packages/core/src/testing/broken.test.ts at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:packages/core/src/testing/collectComplaints.fixture.ts": {
+      "fingerprint": "5ace8e8c2f0b68c12742d93f7a0f416c0c12c49711cdcd0cd8d203a3473762c9",
+      "snapshot": {
+        "packages/core/src/testing/collectComplaints.fixture.ts": "e4d02b222c67a9883671febb645e7596f9072a429585969602425391242a43d0"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: packages/core/src/testing/collectComplaints.fixture.ts at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:scripts/attack.mjs": {
+      "fingerprint": "dcccdcdb19b0c54398d147421eb2fa212fb2a3de13ef76540693208a4bbd0cb9",
+      "snapshot": {
+        "scripts/attack.mjs": "0bb83b5d155f9be9206959c7cf8a8d036081b28edf42975096f4036bcb880bea"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: scripts/attack.mjs at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:scripts/tear.mjs": {
+      "fingerprint": "cb18a32150993ee09793c681b30e71e9f4e5e95f141ad79bdccd42158edef6ac",
+      "snapshot": {
+        "scripts/tear.mjs": "3c01686c2c06c0d62bf903d52dc3199fe057acf49df49c3008ff5bc0d08fddca"
+      },
+      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "evidence": [
+        "Changed: scripts/tear.mjs at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
       ]
     }
   }
