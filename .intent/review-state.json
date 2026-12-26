@@ -1075,15 +1075,15 @@
       ]
     },
     "source:scripts/mutate.mjs": {
-      "fingerprint": "33ddff6ac679a1a1344652ec8e215d43531047ecc43666984bef078c8a6597c7",
+      "fingerprint": "c8611ce6c8ff3d9559024ab6009c143c558ba5c66e81068fe7af5bcf3441dab4",
       "snapshot": {
-        "scripts/mutate.mjs": "52b92e6916ce40008123678cb709643433d406d7de348e4343426aaa368587c1"
+        "scripts/mutate.mjs": "c58120e238c61c4f79ca18fa579492fbe56e6f5fa337dd9070f7c18c2e818bf7"
       },
-      "head": "c0f03963f58b50412710f0d3f1544e210ab6e17b",
+      "head": "78d92fe9dff8778a4ec17025b11f04b6d79d9eb8",
       "outcome": "no-change",
-      "reason": "Development tools, checks and workflows only. The packed packages are the same, except that the core's testing entry accepts Vitest 5, which no skill names.",
+      "reason": "The mutation runner only.",
       "evidence": [
-        "Changed: scripts/mutate.mjs at c0f03963f58b50412710f0d3f1544e210ab6e17b"
+        "Changed: scripts/mutate.mjs at 78d92fe9dff8778a4ec17025b11f04b6d79d9eb8"
       ]
     },
     "source:scripts/packages.mjs": {
