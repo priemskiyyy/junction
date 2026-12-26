@@ -28,3 +28,18 @@ Every claim these pages make is checked by something that runs. `pnpm check` run
 ## What was never run
 
 No test runs on a device, a simulator or a provider's servers. Whether a Universal Link verifies, a deferred link matches or a notification is delivered is decided by the operating system and the provider; the fakes model what their SDKs hand the app once they do. The Expo lab is typechecked and bundled for web, iOS and Android, and was run by hand in Expo Go on a simulator.
+
+## Ten minutes with a phone
+
+What a person with an iPhone and an Android phone can check, in an app of your own with one route, one handler that shows the payload, and `junction.diagnostics.events` on the screen. Each line says what these pages promise.
+
+1. Close the app, tap a Universal Link or an App Link. The handler runs once, and `provenance.initial` is `true`.
+2. Leave the app open, go to the browser and tap the same link. It runs once more: two taps are two intents.
+3. Sign out, tap a link for an account, sign in as that account. It runs after the sign-in, and not before.
+4. The same, but sign in as somebody else. It waits as `account-mismatch`.
+5. With `persist` and a storage: sign out, tap a link, close the app from the app switcher, open it, sign in. The link is still there and runs once.
+6. Press a notification with the app closed, and another one with the app open. Each press runs once.
+7. On Android, open the app, leave it with the back button, and tap a link. If nothing happens, that is the limit that the Linking source names.
+8. Install the app through a deferred link of your provider. The intent says `deferred: true`.
+
+Write down the phone, its system and the version of the SDK with each answer.
