@@ -167,7 +167,7 @@ export class SourceLifetime {
       return this.#initial.promise;
     }
 
-    this.#readInitial(initial);
+    this.#readInitial(() => initial.call(attachment));
 
     return this.#initial.promise;
   };
