@@ -89,6 +89,7 @@ const run = (project, number, patience = PATIENCE) =>
         "--config",
         "scripts/mutate.config.mjs",
         ...project.split(",").flatMap((name) => ["--project", name]),
+        ...(patience === PATIENCE_ALONE ? ["--testTimeout", "30000"] : []),
         "--reporter",
         "json",
         "--outputFile",

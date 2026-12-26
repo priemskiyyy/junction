@@ -158,6 +158,7 @@ test("the snapshot names the lifecycle, the identity, every source, consumer and
       blocked: false,
     },
   });
+  junction.dispose();
 });
 
 test("the snapshot is read lazily and observers are told once per turn", async () => {
@@ -259,6 +260,7 @@ test("a sign-in while the storage restores shows in the snapshot at once", async
     status: "authenticated",
   });
   expect(notified.mock.calls).toEqual([[]]);
+  junction.dispose();
 });
 
 test("an intent that ends before any turn published it leaves a snapshot read in between", async () => {

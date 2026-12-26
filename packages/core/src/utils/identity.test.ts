@@ -423,6 +423,7 @@ test("a listener that hears of the change before anybody else finds the guard fa
 
   expect(effect.mock.calls).toEqual([]);
   expect(errors).toMatchObject([{ code: "STALE_EXECUTION" }]);
+  junction.dispose();
 });
 
 test("a store that signs somebody in by changing its one object lets the intent run that waited for them", async () => {

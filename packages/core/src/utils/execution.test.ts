@@ -91,6 +91,7 @@ test("reject, retry, a throw and an invalid answer each take their own transitio
   const failed = junction.inbox.get()[1];
 
   expect(failed?.state === "failed" ? failed.error.cause : null).toBe(failure);
+  junction.dispose();
 });
 
 test("a handler that answers an object whose reads throw fails with INVALID_HANDLER_RESULT, and frees the slot", async () => {
@@ -150,6 +151,7 @@ test("one handler runs at a time, in the order the intents were accepted", async
   await tick();
 
   expect(started).toEqual(["first", "second"]);
+  junction.dispose();
 });
 
 test("a changed scope invalidates the running attempt and aborts its signal, and the intent is interrupted", async () => {
@@ -320,6 +322,7 @@ test("an execution is stale while its handler's answer is applied, so a listener
     }),
   ]);
   expect(getStates(junction)).toEqual(["retry-scheduled"]);
+  junction.dispose();
 });
 
 test("a consumer disposed while its handler runs aborts the signal, and the intent is interrupted once the handler settles", async () => {
