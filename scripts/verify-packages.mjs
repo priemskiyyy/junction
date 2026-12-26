@@ -5,7 +5,7 @@
 // testing entry, and an intent carried end to end under plain Node. Every
 // problem is reported before it fails, and the release artifacts are staged
 // only when there is none.
-import { spawnSync } from "node:child_process";
+import { execFile, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
   copyFileSync,
@@ -22,6 +22,7 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
 import { publint } from "publint";
 import { formatMessage } from "publint/utils";
 import ts from "typescript";
@@ -32,6 +33,16 @@ const readJson = (file) => JSON.parse(readFileSync(file, "utf8"));
 const rootManifest = readJson(path.join(workspace, "package.json"));
 
 const CORE = "@priemskiyyy/junction";
+
+// Whoever uses Junction may still have the last TypeScript 5 that it was built with, or already 7.
+const COMPILERS = {
+  "typescript-5": "5.8.3",
+  "typescript-6": rootManifest.devDependencies.typescript,
+  "typescript-7": readJson(
+    path.join(workspace, "tools/typescript-7/package.json"),
+  ).devDependencies.typescript,
+};
+
 const PACKED = ["README.md", "LICENSE", "package.json"];
 
 // The TanStack Intent skills a package lists in `files`, markdown only.
@@ -295,6 +306,52 @@ const formatDiagnostic = (diagnostic, cwd) => {
   );
 
   return `${path.relative(cwd, diagnostic.file.fileName)}:${line + 1}: ${message}`;
+};
+
+// Most applications leave exactOptionalPropertyTypes off, and it changes what a type accepts.
+const getCompilerProblems = async (consumer, files) => {
+  const runs = Object.keys(COMPILERS).flatMap((compiler) =>
+    ["Bundler", "NodeNext"].flatMap((mode) =>
+      ["true", "false"].map((isExact) => ({ compiler, mode, isExact })),
+    ),
+  );
+
+  const problems = await Promise.all(
+    runs.map(async ({ compiler, mode, isExact }) => {
+      try {
+        await promisify(execFile)(
+          process.execPath,
+          [
+            `node_modules/${compiler}/bin/tsc`,
+            "--strict",
+            "--noUncheckedIndexedAccess",
+            "--exactOptionalPropertyTypes",
+            isExact,
+            "--module",
+            mode === "Bundler" ? "ESNext" : "NodeNext",
+            "--moduleResolution",
+            mode,
+            "--target",
+            "ES2022",
+            "--lib",
+            "ES2022,DOM",
+            "--skipLibCheck",
+            "--noEmit",
+            ...files,
+          ],
+          { cwd: consumer },
+        );
+
+        return [];
+      } catch (error) {
+        return [
+          `A consumer does not compile on ${compiler} with ${mode} and exactOptionalPropertyTypes ${isExact}:\n${error.stdout}`,
+        ];
+      }
+    }),
+  );
+
+  return problems.flat();
 };
 
 // The consumer's own files and the packages' emitted declarations, at a
@@ -606,7 +663,14 @@ try {
           ),
           react: pinned("react"),
           "@types/react": pinned("@types/react"),
+          vite: pinned("vite"),
           vitest: pinned("vitest"),
+          ...Object.fromEntries(
+            Object.entries(COMPILERS).map(([name, version]) => [
+              name,
+              `npm:typescript@${version}`,
+            ]),
+          ),
         },
       },
       null,
@@ -670,12 +734,13 @@ try {
   );
 
   process.stdout.write(
-    "Typechecking every entry point as a consumer, under Bundler and NodeNext...\n",
+    "Typechecking every entry point as a consumer, with three compilers under Bundler and NodeNext...\n",
   );
 
-  const rootNames = ["contracts.ts", "entries.ts"].map((file) =>
-    path.join(consumer, file),
-  );
+  const files = ["contracts.ts", "entries.ts"];
+  const rootNames = files.map((file) => path.join(consumer, file));
+
+  problems.push(...(await getCompilerProblems(consumer, files)));
 
   for (const mode of ["Bundler", "NodeNext"]) {
     problems.push(

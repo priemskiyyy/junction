@@ -213,6 +213,27 @@ const writeFence = (directory, name, fence) => {
 rmSync(output, { recursive: true, force: true });
 mkdirSync(output, { recursive: true });
 
+// The DOM has these globals too, and an application means its own.
+const SHADOWED = {
+  navigation: "applicationNavigation",
+  Navigation: "ApplicationNavigation",
+};
+
+const getShadowed = (body) => {
+  const text = body.join("\n");
+
+  return Object.entries(SHADOWED).flatMap(([name, own]) => {
+    const isUsed = new RegExp(`\\b${name}\\b`).test(text);
+    const isDeclared = new RegExp(`\\b(?:const|import) \\{?\\s*${name}\\b`);
+
+    if (!isUsed || isDeclared.test(text)) {
+      return [];
+    }
+
+    return [`declare const ${name}: typeof ${own};`];
+  });
+};
+
 const docsFences = files.flatMap(readFences);
 
 const docsSnippets = docsFences
@@ -221,7 +242,8 @@ const docsSnippets = docsFences
     writeFence(
       output,
       `${slug(fence.file)}__L${fence.line}.${fence.extension}`,
-      fence,
+      // At the end, so that no line of the example moves.
+      { ...fence, body: [...fence.body, ...getShadowed(fence.body)] },
     ),
   );
 
@@ -317,7 +339,6 @@ const { options } = ts.convertCompilerOptionsFromJson(
     skipLibCheck: true,
     noEmit: true,
     types: ["node"],
-    baseUrl: workspace,
   },
   workspace,
 );
@@ -349,7 +370,16 @@ const outcome = (codes) => {
 const compile = ({ snippets, rootNames, paths }) => {
   const program = ts.createProgram({
     rootNames,
-    options: { ...options, paths },
+    options: {
+      ...options,
+      // Absolute, because nothing says where a relative one begins.
+      paths: Object.fromEntries(
+        Object.entries(paths).map(([specifier, targets]) => [
+          specifier,
+          targets.map((target) => path.resolve(workspace, target)),
+        ]),
+      ),
+    },
     host,
   });
 

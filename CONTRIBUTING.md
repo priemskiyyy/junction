@@ -1,6 +1,6 @@
 # Contributing
 
-Use Node 22.18 or newer and the pnpm version in `package.json`. Run `pnpm install --frozen-lockfile`, then `pnpm check` before submitting a change, and read its output. `pnpm check` builds every package, then runs TypeScript, ESLint, the lint-rule probes and the inferred-`any` scan, Prettier and the unit tests.
+Use Node 22.18 or newer and the pnpm version in `package.json`. Run `pnpm install --frozen-lockfile`, then `pnpm check` before submitting a change, and read its output. `pnpm check` builds every package and runs the unit tests, then TypeScript 6 and 7, ESLint, the lint-rule probes, the inferred-`any` scan, Prettier, the skills, the snippets and the release metadata side by side. It ends with one line that says whether all of them passed.
 
 ## Layout
 
@@ -10,6 +10,7 @@ Use Node 22.18 or newer and the pnpm version in `package.json`. Run `pnpm instal
 - `packages/integrations/*`: bridges to sibling libraries, such as the Silo storage.
 - `examples/*`: the Intent Lab, one mock-powered lab of the races Junction handles.
 - `docs/`: the VitePress site.
+- `tools/`: a second compiler, TypeScript 7.
 - `scripts/`: the repository checks. `verify-lint-rules.mjs` lints probes with the real ESLint config and proves every rule in both directions; `verify-no-any.mjs` fails on a binding that infers `any`.
 
 Runtime owners and helpers live in `src/utils/`, shared helpers in `src/utils/common/`, constants in `src/utils/constants/<topic>.ts` as UPPER_SNAKE values, and public types in `src/types/`, one type per file. Internal contracts belong in each folder's `internal/` directory, so `src/types/internal/` holds the types no consumer sees and `src/utils/internal/<topic>/` the machinery no consumer may import. The core's mock source and storage live in `src/mock/` and the conformance suites in `src/testing/`. Typecheck-only expectations sit beside their sources as `*.contracts.ts`, and `tests/types/` holds the consumer-view type tests that the root `tsc` checks.
@@ -74,6 +75,10 @@ Its `package.json` has no `dependencies`: the core is a peer at `>=0.1.0 <0.2` p
 `pnpm test:unit` runs one Vitest project per package, each with a `src` alias onto its own source. Every folder under `packages/adapters` and `packages/integrations` with a `package.json` is a project without being listed. Adapter and binding tests import the core by its package name, so run `pnpm build` first.
 
 A new test is watched failing once before it is trusted. When the implementation came first, break it on purpose and confirm the test goes red. A bare `toHaveBeenCalled()` is not an assertion; assert the calls with their arguments. A `@ts-expect-error <reason>` suppresses only the next line, so on a multi-line literal it sits on the line where the error is reported; TS2578 is a failing negative case, and a negative case counts only when the whole file compiles to exit 0. Assert the property, never a bound on it, and never through a call that returns `any` (`Reflect.apply`, `JSON.parse`): call directly with `@ts-expect-error <reason>`. A fake that does not implement the behavior under test makes that test vacuous.
+
+`pnpm test:mutation` plants the mistakes of `scripts/mutants.mjs`, one at a time, and expects a red test for each. A mistake exists only in what Vitest loads, so no source file changes, not even when the run is stopped. `pnpm test:mutation expiry` runs only those that say so or that are in a file with that name. Each `find` fits exactly one place, so a rename has to update it.
+
+`pnpm test:package` packs every package and compiles a consumer of it with TypeScript 5.8, 6 and 7, with `exactOptionalPropertyTypes` on and off. TypeScript 7 lives in `tools/typescript-7`, because some tools still need the API of 6.
 
 ## Documentation
 

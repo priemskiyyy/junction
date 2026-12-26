@@ -142,6 +142,7 @@ export default tseslint.config(
       "**/.expo/**",
       ".artifacts/**",
       "docs/.vitepress/cache/**",
+      "docs/.vitepress/.temp/**",
       "docs/.vitepress/dist/**",
       "test-results/**",
       "playwright-report/**",

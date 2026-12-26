@@ -10,9 +10,6 @@ on:
   push:
     branches:
       - "main"
-    paths-ignore:
-      - "**.md"
-      - "docs/**"
 
 permissions:
   contents: read
@@ -38,7 +35,7 @@ jobs:
           - node: "22.18.0"
             react: "19.2.0"
           - node: "24"
-            react: "19.2.8"
+            react: "19.3.0"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -66,6 +63,9 @@ jobs:
       - name: Lint rule probes
         run: pnpm test:lint
 
+      - name: No inferred any
+        run: pnpm test:any
+
       # Every provider SDK is faked in process, so the whole suite runs here
       # with no device, no provider account and no credentials.
       - name: Unit tests
@@ -75,3 +75,21 @@ jobs:
       # where a wrong answer is silent are mutated instead.
       - name: Mutation tests
         run: pnpm test:mutation
+
+  # The Intent Lab in a real browser.
+  examples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Examples in Chromium
+        run: pnpm test:examples
