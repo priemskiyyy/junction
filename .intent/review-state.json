@@ -1075,15 +1075,15 @@
       ]
     },
     "source:scripts/mutate.mjs": {
-      "fingerprint": "c8611ce6c8ff3d9559024ab6009c143c558ba5c66e81068fe7af5bcf3441dab4",
+      "fingerprint": "d17c68b45b94f1155bc7c94e3f121af77c44db107b007cc1aa67de1fc92dbe51",
       "snapshot": {
-        "scripts/mutate.mjs": "c58120e238c61c4f79ca18fa579492fbe56e6f5fa337dd9070f7c18c2e818bf7"
+        "scripts/mutate.mjs": "16ad007955303cc2d662d8077a04b7b7ad4a5d276f6a9eacddae5c770d9dd714"
       },
-      "head": "78d92fe9dff8778a4ec17025b11f04b6d79d9eb8",
+      "head": "6c313b8f5f0695b4148f027831012b93ad08546f",
       "outcome": "no-change",
-      "reason": "The mutation runner only.",
+      "reason": "Six tests dispose what they opened, and the mutation runner has a longer limit when a mistake runs alone.",
       "evidence": [
-        "Changed: scripts/mutate.mjs at 78d92fe9dff8778a4ec17025b11f04b6d79d9eb8"
+        "Changed: scripts/mutate.mjs at 6c313b8f5f0695b4148f027831012b93ad08546f"
       ]
     },
     "source:scripts/packages.mjs": {
@@ -3115,27 +3115,27 @@
       ]
     },
     "source:packages/core/src/utils/diagnostics.test.ts": {
-      "fingerprint": "1150a3d1641ad55432e7f7d318b6782feeb7cfb1c9e922564175874a4ec0a1ed",
+      "fingerprint": "b4fec28e36af333c64cb8fbb3edaf2b603040294bb36236b8a52e79092f73d4e",
       "snapshot": {
-        "packages/core/src/utils/diagnostics.test.ts": "34fb5dfe62778aaa118a547f6c159b9b7eb609bb56e3caedf902624ec92b368c"
+        "packages/core/src/utils/diagnostics.test.ts": "77489ada756cdfa7a790708c840e5155cce1fe7c9cfc84c80396102a97491ee3"
       },
-      "head": "6e65bb619c5961cea50ae6243b478ece15fdd61d",
+      "head": "6c313b8f5f0695b4148f027831012b93ad08546f",
       "outcome": "no-change",
-      "reason": "The order of imports, the notation of arrays and three equal expressions. Nothing that a skill describes changed.",
+      "reason": "Six tests dispose what they opened, and the mutation runner has a longer limit when a mistake runs alone.",
       "evidence": [
-        "Changed: packages/core/src/utils/diagnostics.test.ts at 6e65bb619c5961cea50ae6243b478ece15fdd61d"
+        "Changed: packages/core/src/utils/diagnostics.test.ts at 6c313b8f5f0695b4148f027831012b93ad08546f"
       ]
     },
     "source:packages/core/src/utils/execution.test.ts": {
-      "fingerprint": "5aa1ac76553ce4a88ade41c85a3d3397051eae01268d2371df0dc8300dd74bf7",
+      "fingerprint": "9555d11b9f6871e16d0e2643bbfdf5529a0cfc6cfd75e2c3eb5937ee9fb6be09",
       "snapshot": {
-        "packages/core/src/utils/execution.test.ts": "da5d51ff2376539de76d1668bed2d748d95929a1de1b9e27885a54ae889cefde"
+        "packages/core/src/utils/execution.test.ts": "6ca5992c8c5303c076999f1d7dc02f1e149d09fb2249d1b10fc78aaad4faa94d"
       },
-      "head": "6e65bb619c5961cea50ae6243b478ece15fdd61d",
+      "head": "6c313b8f5f0695b4148f027831012b93ad08546f",
       "outcome": "no-change",
-      "reason": "The order of imports, the notation of arrays and three equal expressions. Nothing that a skill describes changed.",
+      "reason": "Six tests dispose what they opened, and the mutation runner has a longer limit when a mistake runs alone.",
       "evidence": [
-        "Changed: packages/core/src/utils/execution.test.ts at 6e65bb619c5961cea50ae6243b478ece15fdd61d"
+        "Changed: packages/core/src/utils/execution.test.ts at 6c313b8f5f0695b4148f027831012b93ad08546f"
       ]
     },
     "source:packages/core/src/utils/expiry.test.ts": {
@@ -3151,15 +3151,15 @@
       ]
     },
     "source:packages/core/src/utils/identity.test.ts": {
-      "fingerprint": "e4304f660fa392df99a7bdb07d46ec7946c44fc8008264fc8d4cb7a2693cac64",
+      "fingerprint": "232bf97b4dfa0600a74044adedff0e4920890fbf23e6a789977de7698cb866cd",
       "snapshot": {
-        "packages/core/src/utils/identity.test.ts": "f84ca90b522705b53fd51ce4d8bebe10c6106ca1000b27ea0233bd8dae569af5"
+        "packages/core/src/utils/identity.test.ts": "bf3d7bacd4ac60893b05aaa83f8ea8063e09ef91f45b08919fc09ffeba02b52c"
       },
-      "head": "3970e3043a22bd53cdf4f3b52b23a2252638a835",
-      "outcome": "updated",
-      "reason": "Read each skill beside the changed code. bind-accounts names a status that Junction does not know, detour-source and expo-notifications-source name what is removed and that a missing category is null, linking-source names the link that Android keeps. The others already promised what the fixes now keep: a disposed Junction never starts again and refuses dispatches, and a commit fails once the identity changed.",
+      "head": "6c313b8f5f0695b4148f027831012b93ad08546f",
+      "outcome": "no-change",
+      "reason": "Six tests dispose what they opened, and the mutation runner has a longer limit when a mistake runs alone.",
       "evidence": [
-        "Changed: packages/core/src/utils/identity.test.ts at 3970e3043a22bd53cdf4f3b52b23a2252638a835"
+        "Changed: packages/core/src/utils/identity.test.ts at 6c313b8f5f0695b4148f027831012b93ad08546f"
       ]
     },
     "source:packages/core/src/utils/intent.test.ts": {
@@ -3379,15 +3379,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/storage/StorageWriter.test.ts": {
-      "fingerprint": "4d70832f308df733d00c565e643ce5b7d8e32c4493362990d34dd9b79015ae05",
+      "fingerprint": "5085ddc7ef491fa387a6f42f18059f056e0394be70012066492baaf260fb183f",
       "snapshot": {
-        "packages/core/src/utils/internal/storage/StorageWriter.test.ts": "a5c19e644b7ffc477065088de45be8c7afc3ec14c997a8e06cd896410dc55eb3"
+        "packages/core/src/utils/internal/storage/StorageWriter.test.ts": "f2d9afdf129302f226705d8ed59b6f0d2b2bc4b00289dc2722f0df896b5b4330"
       },
-      "head": "6e65bb619c5961cea50ae6243b478ece15fdd61d",
+      "head": "6c313b8f5f0695b4148f027831012b93ad08546f",
       "outcome": "no-change",
-      "reason": "The order of imports, the notation of arrays and three equal expressions. Nothing that a skill describes changed.",
+      "reason": "Six tests dispose what they opened, and the mutation runner has a longer limit when a mistake runs alone.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/storage/StorageWriter.test.ts at 6e65bb619c5961cea50ae6243b478ece15fdd61d"
+        "Changed: packages/core/src/utils/internal/storage/StorageWriter.test.ts at 6c313b8f5f0695b4148f027831012b93ad08546f"
       ]
     },
     "source:packages/core/src/utils/internal/storage/getRestoredInbox.test.ts": {
