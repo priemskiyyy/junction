@@ -53,6 +53,10 @@ const createPersistentJunction = ({
   return { junction, links, control: storage.control };
 };
 
+type PersistentJunction = ReturnType<
+  typeof createPersistentJunction
+>["junction"];
+
 const restart = (
   control: MockStorage["control"],
   options: { now?: () => number } = {},
@@ -1292,36 +1296,56 @@ test.each([
   },
 );
 
-test("an event listener that disposes the Junction as the stored inbox is restored ends it: nothing is published, no timer stays and the storage is not written", async () => {
-  const first = createPersistentJunction();
-
-  await first.junction.start();
-  await first.junction.dispatch("openDocument", { documentId: "stored" });
-  first.junction.dispose();
-
-  const { junction, control } = restart(first.control);
-  const handler = vi.fn();
-
-  junction.subscribe("openDocument", handler);
-  junction.diagnostics.events.subscribe(({ type }) => {
-    if (type === "storage hydrated") {
-      junction.dispose();
-    }
-  });
-  vi.useFakeTimers();
-
-  const report = await junction.start();
-
-  await vi.advanceTimersByTimeAsync(0);
-
-  expect(report).toEqual({
-    state: "disposed",
+test.each([
+  {
+    listener: "an event listener that hears what was restored",
+    listen: ({ diagnostics, dispose }: PersistentJunction) =>
+      diagnostics.events.subscribe(({ type }) => {
+        if (type === "storage hydrated") {
+          dispose();
+        }
+      }),
     storage: "none",
-    sources: [{ name: "links", initial: "none" }],
-  });
-  expect(junction.inbox.get()).toEqual([]);
-  expect(junction.storage.status.get()).toEqual({ state: "disposed" });
-  expect(handler.mock.calls).toEqual([]);
-  expect(control.writes).toEqual([]);
-  expect(vi.getTimerCount()).toBe(0);
-});
+  },
+  {
+    listener: "a status listener that hears the storage is ready",
+    listen: ({ storage, dispose }: PersistentJunction) =>
+      storage.status.subscribe(() => {
+        if (storage.status.get().state === "ready") {
+          dispose();
+        }
+      }),
+    storage: "ready",
+  },
+])(
+  "$listener and disposes the Junction ends it: nothing is published, no timer stays and the storage is not written",
+  async ({ listen, storage }) => {
+    const first = createPersistentJunction();
+
+    await first.junction.start();
+    await first.junction.dispatch("openDocument", { documentId: "stored" });
+    first.junction.dispose();
+
+    const { junction, control } = restart(first.control);
+    const handler = vi.fn();
+
+    junction.subscribe("openDocument", handler);
+    listen(junction);
+    vi.useFakeTimers();
+
+    const report = await junction.start();
+
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect(report).toEqual({
+      state: "disposed",
+      storage,
+      sources: [{ name: "links", initial: "none" }],
+    });
+    expect(junction.inbox.get()).toEqual([]);
+    expect(junction.storage.status.get()).toEqual({ state: "disposed" });
+    expect(handler.mock.calls).toEqual([]);
+    expect(control.writes).toEqual([]);
+    expect(vi.getTimerCount()).toBe(0);
+  },
+);

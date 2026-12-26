@@ -548,3 +548,33 @@ test("a status that Junction does not know reads as restoring: account-bound int
   expect(announced.mock.calls).toHaveLength(1);
   expect(junction.diagnostics.get().identity).toEqual({ status: "restoring" });
 });
+
+test("a commit that comes too late runs nothing and the timeline tells of no effect", async () => {
+  const { junction, identity } = createJunction();
+  const held = createDeferred();
+  const effect = vi.fn();
+  const events: string[] = [];
+
+  junction.subscribe("openDocument", async (_payload, { commit }) => {
+    await held.promise;
+
+    return commit(effect);
+  });
+  junction.start();
+  await junction.dispatch("openDocument", {
+    workspaceId: "w",
+    documentId: "d",
+  });
+  await tick();
+  junction.diagnostics.events.subscribe(({ type }) => events.push(type));
+  identity.set({ status: "anonymous" });
+  held.resolve();
+  await tick();
+
+  expect(effect.mock.calls).toEqual([]);
+  expect(events).toEqual([
+    "identity changed",
+    "attempt invalidated",
+    "intent interrupted",
+  ]);
+});
