@@ -1,10 +1,9 @@
 import { ArrowCounterClockwise, Signpost } from "@phosphor-icons/react";
-import type React from "react";
-
 import { describeStorageStatus } from "example-shared/formatting/describeStorageStatus";
 import { APP_STATES } from "example-shared/ui/constants/appStates";
 import { getStorageTone } from "example-shared/ui/constants/tones";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type React from "react";
 import { Badge } from "src/components/Common/Badge";
 import { SectionNav } from "src/components/Section/SectionNav";
 import { useLab } from "src/hooks/useLab";

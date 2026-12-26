@@ -4,9 +4,8 @@ import type {
   IntentPayload,
 } from "@priemskiyyy/junction";
 import { match } from "ts-pattern";
-
-import { WORKSPACES } from "example-shared/folio/constants/workspaces";
 import { RETRY_AFTER } from "example-shared/folio/constants/retry";
+import { WORKSPACES } from "example-shared/folio/constants/workspaces";
 import type { FolioApp } from "example-shared/folio/types/FolioApp";
 import type { FolioWorld } from "example-shared/folio/types/FolioWorld";
 import { getPersonName } from "example-shared/formatting/getPersonName";

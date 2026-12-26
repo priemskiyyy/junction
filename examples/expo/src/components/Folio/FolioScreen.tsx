@@ -1,8 +1,6 @@
 import { Play, Power } from "phosphor-react-native";
 import type React from "react";
 import { StyleSheet, View } from "react-native";
-import { match } from "ts-pattern";
-
 import { Button } from "src/components/Common/Button";
 import { Pill } from "src/components/Common/Pill";
 import { ClosedScreen } from "src/components/Folio/ClosedScreen";
@@ -12,6 +10,7 @@ import { useLab } from "src/hooks/useLab";
 import { useRuntime } from "src/hooks/useRuntime";
 import { COLORS } from "src/utils/constants/colors";
 import { FOLIO_STATES } from "src/utils/constants/folioStates";
+import { match } from "ts-pattern";
 
 export const FolioScreen: React.FunctionComponent = () => {
   const lab = useLab();

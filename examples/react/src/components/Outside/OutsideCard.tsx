@@ -1,10 +1,9 @@
 import type { Icon } from "@phosphor-icons/react";
 import clsx from "clsx";
-import type React from "react";
-import type { ReactNode } from "react";
-
 import type { FolioSourceName } from "example-shared/junction/types/FolioSourceName";
 import { CARD_CLASS_NAME } from "example-shared/ui/styles/cardStyles";
+import type React from "react";
+import type { ReactNode } from "react";
 import { SourceTag } from "src/components/Outside/SourceTag";
 
 type OutsideCardProps = {

@@ -1,7 +1,6 @@
-import type React from "react";
-
 import { PEOPLE, PERSON_IDS } from "example-shared/folio/constants/people";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type React from "react";
 import { Monogram } from "src/components/Common/Monogram";
 import { FolioMark } from "src/components/Folio/FolioMark";
 import { useRuntime } from "src/hooks/useRuntime";

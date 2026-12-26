@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { resolveCount } from "src/utils/internal/options/resolveCount";
 import { JunctionError } from "src/utils/JunctionError";
+import { expect, test } from "vitest";
 
 test("an absent count takes the fallback and a valid one is kept", () => {
   expect(

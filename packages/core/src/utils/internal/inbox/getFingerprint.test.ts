@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getFingerprint } from "src/utils/internal/inbox/getFingerprint";
+import { expect, test } from "vitest";
 
 test("a fingerprint is stable, short, and tells names and payloads apart", () => {
   const text = JSON.stringify({ documentId: "document-42".repeat(1_000) });

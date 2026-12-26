@@ -1,6 +1,5 @@
 import { intent } from "@priemskiyyy/junction";
 import { z } from "zod";
-
 import type { DocumentTemplate } from "example-shared/folio/types/DocumentTemplate";
 import type { PersonId } from "example-shared/folio/types/PersonId";
 import type { WorkspaceId } from "example-shared/folio/types/WorkspaceId";

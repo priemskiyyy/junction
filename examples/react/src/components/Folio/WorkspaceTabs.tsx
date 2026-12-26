@@ -1,8 +1,7 @@
-import type React from "react";
-
 import { WORKSPACES } from "example-shared/folio/constants/workspaces";
 import type { WorkspaceId } from "example-shared/folio/types/WorkspaceId";
 import { segmentStyles } from "example-shared/ui/styles/segmentStyles";
+import type React from "react";
 
 type WorkspaceTabsProps = {
   label: string;

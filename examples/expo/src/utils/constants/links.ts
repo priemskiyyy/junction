@@ -1,6 +1,5 @@
-import { Platform } from "react-native";
-
 import type { Tone } from "example-shared/types/Tone";
+import { Platform } from "react-native";
 
 /** The links the app opens through the OS: Folio's own scheme, since an https link needs Universal Links this example does not set up. */
 export const APP_LINKS = [

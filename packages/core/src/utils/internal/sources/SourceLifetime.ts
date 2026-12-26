@@ -1,8 +1,8 @@
 import type { Admission } from "src/types/Admission";
 import type { IncomingSource } from "src/types/IncomingSource";
 import type { DiagnosticDetail } from "src/types/internal/DiagnosticDetail";
-import type { Receipt } from "src/types/internal/Receipt";
 import type { InitialRead } from "src/types/internal/InitialRead";
+import type { Receipt } from "src/types/internal/Receipt";
 import type { SourceAttachment } from "src/types/SourceAttachment";
 import type { SourceObservation } from "src/types/SourceObservation";
 import type { SourceSink } from "src/types/SourceSink";

@@ -1,5 +1,4 @@
 import type { SourceStatus } from "@priemskiyyy/junction";
-
 import { useObservableValue } from "src/hooks/internal/useObservableValue";
 import { useJunction } from "src/hooks/useJunction";
 import type { RegisteredSourceName } from "src/types/Register";

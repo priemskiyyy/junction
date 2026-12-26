@@ -1,6 +1,3 @@
-import { expect, test, vi } from "vitest";
-import { z } from "zod";
-
 import { createDeferred } from "src/utils/common/createDeferred";
 import { intent } from "src/utils/intent";
 import { Junction } from "src/utils/Junction";
@@ -9,6 +6,8 @@ import {
   createJunction,
   tick,
 } from "src/utils/junction.fixture";
+import { expect, test, vi } from "vitest";
+import { z } from "zod";
 
 test("an inbox listener that dispatches while being notified sees committed state and its intent is admitted", async () => {
   const { junction } = createJunction();

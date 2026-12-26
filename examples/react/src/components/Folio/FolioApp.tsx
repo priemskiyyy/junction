@@ -1,12 +1,11 @@
 import type React from "react";
-import { match } from "ts-pattern";
-
 import { FolioShell } from "src/components/Folio/FolioShell";
 import { SignInScreen } from "src/components/Folio/SignInScreen";
 import { SplashScreen } from "src/components/Folio/SplashScreen";
 import { WorkspaceScreen } from "src/components/Folio/WorkspaceScreen";
 import { useObservable } from "src/hooks/useObservable";
 import { useRuntime } from "src/hooks/useRuntime";
+import { match } from "ts-pattern";
 
 // Folio's whole screen follows who is signed in, and nothing else.
 export const FolioApp: React.FunctionComponent = () => {

@@ -1,12 +1,11 @@
 import type { Inspection } from "@priemskiyyy/junction";
-import type React from "react";
-import { match } from "ts-pattern";
-
 import { IGNORED_WORDS } from "example-shared/formatting/constants/ignoredWords";
 import { REJECTION_WORDS } from "example-shared/formatting/constants/rejectionWords";
+import type React from "react";
 import { Badge } from "src/components/Common/Badge";
 import { PayloadBlock } from "src/components/Common/PayloadBlock";
 import { Tag } from "src/components/Common/Tag";
+import { match } from "ts-pattern";
 
 type InspectionResultProps = { inspection: Inspection };
 

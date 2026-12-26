@@ -1,10 +1,9 @@
-import { describe, expect, test } from "vitest";
-
 import type { IncomingSourceConformanceOptions } from "src/testing/types/IncomingSourceConformanceOptions";
 import type { IncomingSourceFixture } from "src/testing/types/IncomingSourceFixture";
 import type { StandardSchema } from "src/types/StandardSchema";
 import { intent } from "src/utils/intent";
 import { Junction } from "src/utils/Junction";
+import { describe, expect, test } from "vitest";
 
 // Any input becomes the same empty payload: the suite checks delivery, not mapping.
 const observed: StandardSchema<unknown, Record<string, never>> = {

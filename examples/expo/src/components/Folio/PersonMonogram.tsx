@@ -1,7 +1,6 @@
-import type React from "react";
-
 import { PEOPLE } from "example-shared/folio/constants/people";
 import { isPersonId } from "example-shared/folio/isPersonId";
+import type React from "react";
 import { Monogram } from "src/components/Common/Monogram";
 
 type PersonMonogramProps = { id: string };

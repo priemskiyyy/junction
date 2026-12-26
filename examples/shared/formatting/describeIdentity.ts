@@ -1,6 +1,5 @@
 import type { JunctionIdentity } from "@priemskiyyy/junction";
 import { match } from "ts-pattern";
-
 import { getPersonName } from "example-shared/formatting/getPersonName";
 
 /** Who is signed in, in the lab's words. */

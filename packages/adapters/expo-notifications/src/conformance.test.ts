@@ -1,5 +1,4 @@
 import { testIncomingSource } from "@priemskiyyy/junction/testing";
-
 import { createFakeNotifications } from "src/fakeNotifications.fixture";
 import { notifications } from "src/notifications";
 

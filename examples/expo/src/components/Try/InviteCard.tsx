@@ -1,10 +1,9 @@
-import { DownloadSimple, Gift } from "phosphor-react-native";
-import type React from "react";
-import { StyleSheet, Text, View } from "react-native";
-
 import { INVITE_LINK } from "example-shared/device/constants/invites";
 import { WORKSPACES } from "example-shared/folio/constants/workspaces";
 import { getPersonName } from "example-shared/formatting/getPersonName";
+import { DownloadSimple, Gift } from "phosphor-react-native";
+import type React from "react";
+import { StyleSheet, Text, View } from "react-native";
 import { Button } from "src/components/Common/Button";
 import { Card } from "src/components/Common/Card";
 import { PersonMonogram } from "src/components/Folio/PersonMonogram";

@@ -1,6 +1,5 @@
 import { JunctionError } from "@priemskiyyy/junction";
 import { useContext } from "react";
-
 import { JunctionContext } from "src/context/JunctionContext";
 import type { RegisteredJunction } from "src/types/Register";
 

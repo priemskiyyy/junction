@@ -1,5 +1,4 @@
 import type { BootstrapReport } from "@priemskiyyy/junction";
-
 import type { DeviceProcess } from "example-shared/device/types/DeviceProcess";
 import type { LaunchVia } from "example-shared/device/types/LaunchVia";
 import type { FolioApp } from "example-shared/folio/types/FolioApp";

@@ -1,5 +1,3 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import { createMockSource } from "src/mock/createMockSource";
 import { createMockStorage } from "src/mock/createMockStorage";
 import type { IncomingSource } from "src/types/IncomingSource";
@@ -7,13 +5,14 @@ import type { JunctionIdentity } from "src/types/JunctionIdentity";
 import type { SourceSink } from "src/types/SourceSink";
 import { intent } from "src/utils/intent";
 import { Junction } from "src/utils/Junction";
-import { JunctionError } from "src/utils/JunctionError";
 import {
   ANNOUNCEMENT_URL,
   createJunction,
   intents,
   tick,
 } from "src/utils/junction.fixture";
+import { JunctionError } from "src/utils/JunctionError";
+import { afterEach, expect, test, vi } from "vitest";
 import { z } from "zod";
 
 afterEach(() => {

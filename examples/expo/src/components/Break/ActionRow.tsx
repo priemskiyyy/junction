@@ -1,10 +1,9 @@
-import type { Icon } from "phosphor-react-native";
-import type React from "react";
-import { StyleSheet, Text, View } from "react-native";
-
 import type { Knob } from "example-shared/lab/types/Knob";
 import type { ActionKnobId } from "example-shared/lab/types/KnobId";
 import type { LabNotice } from "example-shared/lab/types/LabNotice";
+import type { Icon } from "phosphor-react-native";
+import type React from "react";
+import { StyleSheet, Text, View } from "react-native";
 import { Button } from "src/components/Common/Button";
 import { Callout } from "src/components/Common/Callout";
 import { COLORS } from "src/utils/constants/colors";

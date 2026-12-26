@@ -1,7 +1,6 @@
+import { createIntentLab } from "example-shared/lab/createIntentLab";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-
-import { createIntentLab } from "example-shared/lab/createIntentLab";
 import { Application } from "src/Application";
 import "src/styles.css";
 

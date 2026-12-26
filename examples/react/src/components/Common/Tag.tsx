@@ -1,7 +1,6 @@
+import { tagStyles } from "example-shared/ui/styles/tagStyles";
 import type React from "react";
 import type { ReactNode } from "react";
-
-import { tagStyles } from "example-shared/ui/styles/tagStyles";
 
 type TagProps = { strong?: boolean; children: ReactNode };
 

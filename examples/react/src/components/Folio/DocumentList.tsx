@@ -1,7 +1,6 @@
 import { CaretRight, FileText } from "@phosphor-icons/react";
-import type React from "react";
-
 import type { FolioDocument } from "example-shared/folio/types/FolioDocument";
+import type React from "react";
 
 type DocumentListProps = {
   documents: FolioDocument[];

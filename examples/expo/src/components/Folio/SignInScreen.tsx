@@ -1,8 +1,7 @@
+import { PEOPLE, PERSON_IDS } from "example-shared/folio/constants/people";
 import { CaretRight } from "phosphor-react-native";
 import type React from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-
-import { PEOPLE, PERSON_IDS } from "example-shared/folio/constants/people";
 import { PersonMonogram } from "src/components/Folio/PersonMonogram";
 import { useRuntime } from "src/hooks/useRuntime";
 import { COLORS } from "src/utils/constants/colors";

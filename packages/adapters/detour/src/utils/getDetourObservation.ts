@@ -1,5 +1,4 @@
 import type { SourceObservation } from "@priemskiyyy/junction";
-
 import type { DetourInput } from "src/types/DetourInput";
 import { DETOUR_PARAMETERS } from "src/utils/constants/detour";
 

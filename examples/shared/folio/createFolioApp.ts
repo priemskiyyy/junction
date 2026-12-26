@@ -1,5 +1,4 @@
 import type { JunctionIdentity } from "@priemskiyyy/junction";
-
 import type { Device } from "example-shared/device/types/Device";
 import { RESTORE_DELAY } from "example-shared/folio/constants/restore";
 import type { DocumentTarget } from "example-shared/folio/types/DocumentTarget";

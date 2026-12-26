@@ -1,5 +1,4 @@
 import type { IncomingSource, SourceSink } from "@priemskiyyy/junction";
-
 import type { AdjustConfigLike } from "src/types/AdjustConfigLike";
 import type { AdjustDeferredDeeplinkLike } from "src/types/AdjustDeferredDeeplinkLike";
 import type { AdjustInput } from "src/types/AdjustInput";

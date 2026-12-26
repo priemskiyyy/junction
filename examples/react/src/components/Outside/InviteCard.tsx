@@ -1,10 +1,9 @@
 import { DownloadSimple, Gift } from "@phosphor-icons/react";
-import type React from "react";
-
 import { INVITE_LINK } from "example-shared/device/constants/invites";
 import { PEOPLE } from "example-shared/folio/constants/people";
 import { WORKSPACES } from "example-shared/folio/constants/workspaces";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type React from "react";
 import { OutsideCard } from "src/components/Outside/OutsideCard";
 import { useLab } from "src/hooks/useLab";
 import { useObservable } from "src/hooks/useObservable";

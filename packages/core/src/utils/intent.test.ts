@@ -1,8 +1,7 @@
-import { expect, test } from "vitest";
-import { z } from "zod";
-
 import { intent } from "src/utils/intent";
 import { JunctionError } from "src/utils/JunctionError";
+import { expect, test } from "vitest";
+import { z } from "zod";
 
 const OpenDocument = z
   .object({

@@ -1,5 +1,4 @@
 import { match } from "ts-pattern";
-
 import { formatCountdown } from "example-shared/formatting/formatCountdown";
 import type { FolioInboxEntry } from "example-shared/junction/types/FolioInboxEntry";
 

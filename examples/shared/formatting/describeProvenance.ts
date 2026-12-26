@@ -1,6 +1,5 @@
 import type { IntentProvenance } from "@priemskiyyy/junction";
 import { match } from "ts-pattern";
-
 import { describeDeferral } from "example-shared/formatting/describeDeferral";
 import { getSourceLabel } from "example-shared/formatting/getSourceLabel";
 

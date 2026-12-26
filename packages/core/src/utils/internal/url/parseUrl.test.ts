@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { parseUrl } from "src/utils/internal/url/parseUrl";
+import { expect, test } from "vitest";
 
 const getUrl = (raw: string) => {
   const parsed = parseUrl(raw);

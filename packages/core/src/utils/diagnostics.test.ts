@@ -1,6 +1,3 @@
-import { afterEach, expect, test, vi } from "vitest";
-import { z } from "zod";
-
 import { createMockSource } from "src/mock/createMockSource";
 import { createMockStorage } from "src/mock/createMockStorage";
 import { createDeferred } from "src/utils/common/createDeferred";
@@ -14,6 +11,8 @@ import {
   createJunction,
   tick,
 } from "src/utils/junction.fixture";
+import { afterEach, expect, test, vi } from "vitest";
+import { z } from "zod";
 
 afterEach(() => {
   vi.useRealTimers();

@@ -1,5 +1,4 @@
 import { testIncomingSource } from "@priemskiyyy/junction/testing";
-
 import { branch } from "src/branch";
 import { createFakeBranch } from "src/fakeBranch.fixture";
 

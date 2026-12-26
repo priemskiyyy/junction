@@ -1,12 +1,11 @@
 import { CircleNotch, Play } from "@phosphor-icons/react";
 import clsx from "clsx";
-import type React from "react";
-
 import { EXPERIMENTS } from "example-shared/lab/constants/experiments";
 import { getExperimentResult } from "example-shared/lab/getExperimentResult";
 import type { ExperimentId } from "example-shared/lab/types/ExperimentId";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
 import { CARD_CLASS_NAME } from "example-shared/ui/styles/cardStyles";
+import type React from "react";
 import { ExperimentStat } from "src/components/Occurrences/ExperimentStat";
 import { useLab } from "src/hooks/useLab";
 import { useObservable } from "src/hooks/useObservable";

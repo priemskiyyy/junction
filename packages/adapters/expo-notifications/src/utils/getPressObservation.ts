@@ -1,5 +1,4 @@
 import type { SourceObservation } from "@priemskiyyy/junction";
-
 import type { NotificationPressInput } from "src/types/NotificationPressInput";
 import type { NotificationResponseLike } from "src/types/NotificationResponseLike";
 import { INTERACTION_KEY_LENGTH } from "src/utils/constants/notifications";

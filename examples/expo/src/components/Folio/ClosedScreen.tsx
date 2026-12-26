@@ -1,7 +1,6 @@
 import { Play } from "phosphor-react-native";
 import type React from "react";
 import { StyleSheet, Text, View } from "react-native";
-
 import { Button } from "src/components/Common/Button";
 import { FolioMark } from "src/components/Folio/FolioMark";
 import { COLORS } from "src/utils/constants/colors";

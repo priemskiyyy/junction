@@ -1,9 +1,8 @@
 import { JunctionProvider } from "@priemskiyyy/junction-react";
 import clsx from "clsx";
-import type React from "react";
-
 import type { IntentLab } from "example-shared/lab/types/IntentLab";
 import { PAGE_CLASS_NAME } from "example-shared/ui/styles/pageStyles";
+import type React from "react";
 import { DevicePhone } from "src/components/Device/DevicePhone";
 import { Footer } from "src/components/Footer/Footer";
 import { Header } from "src/components/Header/Header";

@@ -3,7 +3,6 @@ import type {
   JunctionIdentity,
 } from "@priemskiyyy/junction";
 import { match } from "ts-pattern";
-
 import { ERROR_WORDS } from "example-shared/formatting/constants/errorWords";
 import { IGNORED_WORDS } from "example-shared/formatting/constants/ignoredWords";
 import { LAUNCH_READ_WORDS } from "example-shared/formatting/constants/launchReadWords";

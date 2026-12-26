@@ -1,5 +1,4 @@
 import type { LinkingLike } from "@priemskiyyy/junction-react-native";
-
 import type { DeviceLog } from "example-shared/device/types/DeviceLog";
 
 /** React Native's `Linking` for one launch: the URL the app opened with, and `url` events only for the listeners it has when a link opens. */

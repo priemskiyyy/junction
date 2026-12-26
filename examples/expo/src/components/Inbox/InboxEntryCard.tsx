@@ -1,11 +1,5 @@
 import type { RecoveryResult } from "@priemskiyyy/junction";
 import { useJunction } from "@priemskiyyy/junction-react";
-import { ArrowClockwise, X } from "phosphor-react-native";
-import type React from "react";
-import { useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
-import { match } from "ts-pattern";
-
 import { ERROR_WORDS } from "example-shared/formatting/constants/errorWords";
 import { RECOVERY_WORDS } from "example-shared/formatting/constants/recoveryWords";
 import { describeBinding } from "example-shared/formatting/describeBinding";
@@ -16,10 +10,15 @@ import { describeWaiting } from "example-shared/formatting/describeWaiting";
 import { isRetryable } from "example-shared/junction/isRetryable";
 import type { FolioInboxEntry } from "example-shared/junction/types/FolioInboxEntry";
 import { ENTRY_TONES } from "example-shared/ui/constants/tones";
+import { ArrowClockwise, X } from "phosphor-react-native";
+import { useState } from "react";
+import type React from "react";
+import { StyleSheet, Text, View } from "react-native";
 import { Button } from "src/components/Common/Button";
 import { Pill } from "src/components/Common/Pill";
 import { useLab } from "src/hooks/useLab";
 import { COLORS, TONE_COLORS } from "src/utils/constants/colors";
+import { match } from "ts-pattern";
 
 type InboxEntryCardProps = { entry: FolioInboxEntry; now: number };
 

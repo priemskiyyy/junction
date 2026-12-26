@@ -1,9 +1,8 @@
 import clsx from "clsx";
-import type React from "react";
-
 import { formatClockTime } from "example-shared/formatting/formatClockTime";
 import type { TimelineEntry } from "example-shared/lab/types/TimelineEntry";
 import { dotStyles } from "example-shared/ui/styles/dotStyles";
+import type React from "react";
 import { Tag } from "src/components/Common/Tag";
 
 type TimelineRowProps = { entry: TimelineEntry; label: string | null };

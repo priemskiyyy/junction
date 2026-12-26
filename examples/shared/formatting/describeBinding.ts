@@ -1,5 +1,4 @@
 import { match } from "ts-pattern";
-
 import { getPersonName } from "example-shared/formatting/getPersonName";
 import type { FolioInboxEntry } from "example-shared/junction/types/FolioInboxEntry";
 

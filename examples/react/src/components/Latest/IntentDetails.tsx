@@ -1,5 +1,3 @@
-import type React from "react";
-
 import { describeBinding } from "example-shared/formatting/describeBinding";
 import { describeWaiting } from "example-shared/formatting/describeWaiting";
 import type { FolioInboxEntry } from "example-shared/junction/types/FolioInboxEntry";
@@ -7,6 +5,7 @@ import { getOutcome } from "example-shared/lab/getOutcome";
 import type { KnownIntent } from "example-shared/lab/types/KnownIntent";
 import type { TimelineEntry } from "example-shared/lab/types/TimelineEntry";
 import { noticeStyles } from "example-shared/ui/styles/noticeStyles";
+import type React from "react";
 import { PayloadBlock } from "src/components/Common/PayloadBlock";
 import { ProvenanceTags } from "src/components/Common/ProvenanceTags";
 import { Tag } from "src/components/Common/Tag";

@@ -1,7 +1,6 @@
-import type React from "react";
-
 import { SOURCE_PACKAGES } from "example-shared/junction/constants/sources";
 import type { FolioSourceName } from "example-shared/junction/types/FolioSourceName";
+import type React from "react";
 import { Tag } from "src/components/Common/Tag";
 
 type SourceTagProps = { source: FolioSourceName; factory: string };

@@ -1,10 +1,9 @@
-import type React from "react";
-import { match } from "ts-pattern";
-
 import { ERROR_WORDS } from "example-shared/formatting/constants/errorWords";
 import { describeBinding } from "example-shared/formatting/describeBinding";
 import { describeWaiting } from "example-shared/formatting/describeWaiting";
 import type { FolioInboxEntry } from "example-shared/junction/types/FolioInboxEntry";
+import type React from "react";
+import { match } from "ts-pattern";
 
 type EntryBodyProps = { entry: FolioInboxEntry };
 

@@ -1,8 +1,7 @@
-import { expect, test, vi } from "vitest";
-import { z } from "zod";
-
 import type { StandardSchema } from "src/types/StandardSchema";
 import { validateWithSchema } from "src/utils/internal/payload/validateWithSchema";
+import { expect, test, vi } from "vitest";
+import { z } from "zod";
 
 const createSchema = (
   validate: StandardSchema["~standard"]["validate"],

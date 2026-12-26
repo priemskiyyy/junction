@@ -1,8 +1,7 @@
-import { expect, test } from "vitest";
-
 import { matchPattern } from "src/utils/internal/url/matchPattern";
 import { parsePattern } from "src/utils/internal/url/parsePattern";
 import { parseUrl } from "src/utils/internal/url/parseUrl";
+import { expect, test } from "vitest";
 
 const DOCUMENT = parsePattern(
   "documentUrl",

@@ -1,12 +1,11 @@
 import type React from "react";
-import { match } from "ts-pattern";
-
 import { HomeScreen } from "src/components/Device/HomeScreen";
 import { StatusBar } from "src/components/Device/StatusBar";
 import { FolioApp } from "src/components/Folio/FolioApp";
 import { useLab } from "src/hooks/useLab";
 import { useObservable } from "src/hooks/useObservable";
 import { useRuntime } from "src/hooks/useRuntime";
+import { match } from "ts-pattern";
 
 export const DevicePhone: React.FunctionComponent = () => {
   const lab = useLab();

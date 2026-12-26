@@ -1,11 +1,10 @@
 import { intent, Junction, JunctionError } from "@priemskiyyy/junction";
-import { expect, test } from "vitest";
-import { z } from "zod";
-
 import { createFakeExpoLinking } from "src/fakeExpoLinking.fixture";
 import { createFakeLinking } from "src/fakeLinking.fixture";
 import { linking } from "src/linking";
 import type { LinkingLike } from "src/types/LinkingLike";
+import { expect, test } from "vitest";
+import { z } from "zod";
 
 const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
 

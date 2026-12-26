@@ -8,7 +8,6 @@ import { adjust } from "@priemskiyyy/junction-adjust";
 import { notifications } from "@priemskiyyy/junction-expo-notifications";
 import { quickActions } from "@priemskiyyy/junction-expo-quick-actions";
 import { linking } from "@priemskiyyy/junction-react-native";
-
 import { DEFAULT_ACTION_ID } from "example-shared/device/constants/notifications";
 import { NEW_DOCUMENT_SHORTCUTS } from "example-shared/junction/constants/shortcuts";
 import { FOLIO_INTENTS } from "example-shared/junction/folioIntents";

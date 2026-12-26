@@ -28,7 +28,7 @@ export class InteractionLedger {
     return [...this.#settled].flatMap(([key, timestamp]) => {
       const entry = this.#entries.get(key);
 
-      if (entry === undefined || !entry.persistent) {
+      if (!entry?.persistent) {
         return [];
       }
 

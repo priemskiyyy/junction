@@ -1,6 +1,5 @@
-import * as Linking from "expo-linking";
-
 import type { RealLinking } from "example-shared/device/types/RealLinking";
+import * as Linking from "expo-linking";
 
 const FOLIO_SCHEME = "folio://";
 

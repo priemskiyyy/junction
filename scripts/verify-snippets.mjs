@@ -194,7 +194,7 @@ const readFences = (file) => {
   return fences;
 };
 
-const slug = (file) => file.replace(/[^a-zA-Z0-9]+/g, "_");
+const slug = (file) => file.replace(/[^a-z0-9]+/gi, "_");
 
 // The written file opens with one line naming the fence, so a diagnostic on
 // its line n (from 0) sits on line `fence.line + n` of the markdown.

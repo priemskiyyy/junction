@@ -1,11 +1,10 @@
-import { describe, expect, test } from "vitest";
-
 import type { InboxStorageConformanceOptions } from "src/testing/types/InboxStorageConformanceOptions";
 import type { InboxStorage } from "src/types/InboxStorage";
 import type { StandardSchema } from "src/types/StandardSchema";
 import { isPlainObject } from "src/utils/common/isPlainObject";
 import { intent } from "src/utils/intent";
 import { Junction } from "src/utils/Junction";
+import { describe, expect, test } from "vitest";
 
 // A payload of one reference, validated by hand: the suite runs without a schema library.
 const reference: StandardSchema<unknown, { reference: string }> = {

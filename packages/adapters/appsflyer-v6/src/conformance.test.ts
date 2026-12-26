@@ -1,5 +1,4 @@
 import { testIncomingSource } from "@priemskiyyy/junction/testing";
-
 import { appsFlyer } from "src/appsFlyer";
 import { createFakeAppsFlyer } from "src/fakeAppsFlyer.fixture";
 

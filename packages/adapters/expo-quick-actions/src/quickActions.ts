@@ -1,5 +1,4 @@
 import type { IncomingSource, SourceSink } from "@priemskiyyy/junction";
-
 import type { QuickActionInput } from "src/types/QuickActionInput";
 import type { QuickActionLike } from "src/types/QuickActionLike";
 import type { QuickActionsLike } from "src/types/QuickActionsLike";

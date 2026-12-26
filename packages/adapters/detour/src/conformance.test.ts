@@ -1,5 +1,4 @@
 import { testIncomingSource } from "@priemskiyyy/junction/testing";
-
 import { detour } from "src/detour";
 import { createFakeDetour } from "src/fakeDetour.fixture";
 

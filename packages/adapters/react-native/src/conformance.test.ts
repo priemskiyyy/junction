@@ -1,5 +1,4 @@
 import { testIncomingSource } from "@priemskiyyy/junction/testing";
-
 import { createFakeExpoLinking } from "src/fakeExpoLinking.fixture";
 import { createFakeLinking } from "src/fakeLinking.fixture";
 import { linking } from "src/linking";

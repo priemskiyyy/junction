@@ -1,9 +1,8 @@
-import { expect, test, vi } from "vitest";
-
 import type { DiagnosticRecord } from "src/types/internal/DiagnosticRecord";
 import type { JunctionDiagnosticEvent } from "src/types/JunctionDiagnosticEvent";
 import type { JunctionSnapshot } from "src/types/JunctionSnapshot";
 import { Diagnostics } from "src/utils/internal/diagnostics/Diagnostics";
+import { expect, test, vi } from "vitest";
 
 const getSnapshot = (
   status: JunctionSnapshot["identity"]["status"],

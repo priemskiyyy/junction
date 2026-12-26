@@ -1,13 +1,12 @@
 import { Flask } from "@phosphor-icons/react";
 import clsx from "clsx";
-import type React from "react";
-
 import { ACTION_KNOBS, SWITCH_KNOBS } from "example-shared/lab/constants/knobs";
 import type {
   ActionKnobId,
   SwitchKnobId,
 } from "example-shared/lab/types/KnobId";
 import { CARD_CLASS_NAME } from "example-shared/ui/styles/cardStyles";
+import type React from "react";
 import { PanelHeading } from "src/components/Common/PanelHeading";
 import { KnobAction } from "src/components/Lab/KnobAction";
 import { KnobSwitch } from "src/components/Lab/KnobSwitch";

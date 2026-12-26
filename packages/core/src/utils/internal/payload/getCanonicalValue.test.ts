@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getCanonicalValue } from "src/utils/internal/payload/getCanonicalValue";
+import { expect, test } from "vitest";
 
 const getCopy = (value: unknown, limit = 16_384) => {
   const result = getCanonicalValue(value, limit);

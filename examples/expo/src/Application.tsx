@@ -1,10 +1,9 @@
 import { JunctionProvider } from "@priemskiyyy/junction-react";
+import type { IntentLab } from "example-shared/lab/types/IntentLab";
 import type React from "react";
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-
-import type { IntentLab } from "example-shared/lab/types/IntentLab";
 import { BreakScreen } from "src/components/Break/BreakScreen";
 import { AnswerToast } from "src/components/Chrome/AnswerToast";
 import { AppHeader } from "src/components/Chrome/AppHeader";

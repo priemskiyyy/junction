@@ -1,10 +1,9 @@
-import type React from "react";
-
 import { describeEntryState } from "example-shared/formatting/describeEntryState";
 import type { FolioInboxEntry } from "example-shared/junction/types/FolioInboxEntry";
 import type { TimelineEntry } from "example-shared/lab/types/TimelineEntry";
-import { ENTRY_TONES, EVENT_TONES } from "example-shared/ui/constants/tones";
 import { EVENT_LABELS } from "example-shared/ui/constants/eventLabels";
+import { ENTRY_TONES, EVENT_TONES } from "example-shared/ui/constants/tones";
+import type React from "react";
 import { Badge } from "src/components/Common/Badge";
 
 type IntentStatusProps = {

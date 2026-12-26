@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getUtf8Size } from "src/utils/internal/payload/getUtf8Size";
+import { expect, test } from "vitest";
 
 test("a size counts UTF-8 bytes, not UTF-16 code units", () => {
   expect(getUtf8Size("")).toBe(0);

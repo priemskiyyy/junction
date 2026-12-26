@@ -1,10 +1,9 @@
 import { intent, Junction } from "@priemskiyyy/junction";
-import { expect, test } from "vitest";
-import { z } from "zod";
-
 import { createFakeNotifications } from "src/fakeNotifications.fixture";
 import { notifications } from "src/notifications";
 import type { NotificationResponseLike } from "src/types/NotificationResponseLike";
+import { expect, test } from "vitest";
+import { z } from "zod";
 
 const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
 

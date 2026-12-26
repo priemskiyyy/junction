@@ -1,18 +1,17 @@
 import { ClockCounterClockwise, Eraser } from "@phosphor-icons/react";
 import clsx from "clsx";
-import type React from "react";
-import { useState } from "react";
-import { match } from "ts-pattern";
-
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
 import { CARD_CLASS_NAME } from "example-shared/ui/styles/cardStyles";
 import { segmentStyles } from "example-shared/ui/styles/segmentStyles";
+import { useState } from "react";
+import type React from "react";
 import { EmptyState } from "src/components/Common/EmptyState";
 import { PanelHeading } from "src/components/Common/PanelHeading";
 import { TimelineRow } from "src/components/Common/TimelineRow";
 import { SdkCallList } from "src/components/Timeline/SdkCallList";
 import { useLab } from "src/hooks/useLab";
 import { useObservable } from "src/hooks/useObservable";
+import { match } from "ts-pattern";
 
 type TimelineTab = "timeline" | "calls";
 

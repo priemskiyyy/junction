@@ -1,10 +1,9 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import type { InboxSnapshot } from "src/types/InboxSnapshot";
 import type { InboxStorage } from "src/types/InboxStorage";
 import type { StoredIntent } from "src/types/internal/StoredIntent";
 import { createDeferred } from "src/utils/common/createDeferred";
 import { StorageWriter } from "src/utils/internal/storage/StorageWriter";
+import { afterEach, expect, test, vi } from "vitest";
 
 const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
 

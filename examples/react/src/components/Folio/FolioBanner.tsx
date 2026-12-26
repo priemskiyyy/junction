@@ -1,9 +1,8 @@
 import { X } from "@phosphor-icons/react";
 import clsx from "clsx";
-import type React from "react";
-
 import type { FolioBanner as FolioBannerState } from "example-shared/folio/types/FolioBanner";
 import { noticeStyles } from "example-shared/ui/styles/noticeStyles";
+import type React from "react";
 
 type FolioBannerProps = { banner: FolioBannerState; onDismiss: () => void };
 

@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getPressObservation } from "src/utils/getPressObservation";
+import { expect, test } from "vitest";
 
 const response = (identifier: string) => ({
   notification: {

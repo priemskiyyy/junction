@@ -1,5 +1,4 @@
 import type { IncomingSource, SourceSink } from "@priemskiyyy/junction";
-
 import type { NotificationPressInput } from "src/types/NotificationPressInput";
 import type { NotificationResponseLike } from "src/types/NotificationResponseLike";
 import type { NotificationsLike } from "src/types/NotificationsLike";

@@ -161,7 +161,7 @@ const getTarballProblems = ({ manifest }, files) => {
       `packs ${file}, which is for this repository only`,
     ]),
     ...files.map((file) => [
-      /\.(test|fixture|contracts)\./.test(file),
+      /\.(?:test|fixture|contracts)\./.test(file),
       `packs ${file}, a test file`,
     ]),
   ]);
@@ -227,7 +227,7 @@ const getImportProblems = ({ manifest }, installed) => {
   const allowed = new Set(Object.keys(manifest.peerDependencies ?? {}));
 
   return listFiles(path.join(installed, "dist")).flatMap((file) => {
-    if (!/\.(js|d\.ts)$/.test(file)) {
+    if (!/\.(?:js|d\.ts)$/.test(file)) {
       return [];
     }
 

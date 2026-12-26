@@ -1,5 +1,4 @@
 import { cva } from "class-variance-authority";
-
 import type { Tone } from "example-shared/types/Tone";
 
 /** A person's initials, or a workspace's first letter, on a tile of its tone. */

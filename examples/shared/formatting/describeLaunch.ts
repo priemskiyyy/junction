@@ -1,5 +1,4 @@
 import { match } from "ts-pattern";
-
 import type { LaunchVia } from "example-shared/device/types/LaunchVia";
 
 /** How Folio started, as the timeline says it. */

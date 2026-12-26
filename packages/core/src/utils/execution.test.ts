@@ -1,9 +1,8 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import type { IntentExecution } from "src/types/IntentExecution";
 import { createDeferred } from "src/utils/common/createDeferred";
-import { JunctionError } from "src/utils/JunctionError";
 import { createJunction, tick } from "src/utils/junction.fixture";
+import { JunctionError } from "src/utils/JunctionError";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.useRealTimers();

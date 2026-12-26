@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { InteractionLedger } from "src/utils/internal/inbox/InteractionLedger";
+import { expect, test } from "vitest";
 
 test("a reserved key is found with the intent it names until it is evicted", () => {
   const ledger = new InteractionLedger();

@@ -1,17 +1,16 @@
-import { useJunction } from "@priemskiyyy/junction-react";
 import {
   ArrowClockwise,
   ArrowCounterClockwise,
   HardDrives,
 } from "@phosphor-icons/react";
-import type React from "react";
-
+import { useJunction } from "@priemskiyyy/junction-react";
 import { describeSavedInbox } from "example-shared/formatting/describeSavedInbox";
 import { describeStorageStatus } from "example-shared/formatting/describeStorageStatus";
 import { formatClockTime } from "example-shared/formatting/formatClockTime";
 import { formatCount } from "example-shared/formatting/formatCount";
 import { getStorageTone, WRITE_TONES } from "example-shared/ui/constants/tones";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type React from "react";
 import { Badge } from "src/components/Common/Badge";
 import { PanelHeading } from "src/components/Common/PanelHeading";
 import { useLab } from "src/hooks/useLab";

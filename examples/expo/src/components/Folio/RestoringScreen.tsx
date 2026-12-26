@@ -1,6 +1,5 @@
 import type React from "react";
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
-
 import { COLORS } from "src/utils/constants/colors";
 
 export const RestoringScreen: React.FunctionComponent = () => (

@@ -1,6 +1,5 @@
 import type { ConsumerOptions, IntentHandler } from "@priemskiyyy/junction";
 import { useEffectEvent, useLayoutEffect } from "react";
-
 import { useJunction } from "src/hooks/useJunction";
 import type {
   RegisteredExecution,

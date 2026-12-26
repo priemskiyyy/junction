@@ -1,7 +1,6 @@
 import type { IntentProvenance } from "@priemskiyyy/junction";
-import type React from "react";
-
 import { describeProvenance } from "example-shared/formatting/describeProvenance";
+import type React from "react";
 import { Tag } from "src/components/Common/Tag";
 
 type ProvenanceTagsProps = { provenance: IntentProvenance };
