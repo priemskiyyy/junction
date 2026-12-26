@@ -76,6 +76,31 @@ jobs:
       - name: Mutation tests
         run: pnpm test:mutation
 
+  # The night in small, on a clean machine, so that it cannot be broken for a day without a sign.
+  attack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+
+      # Tear runs under Bun, which the Node jobs do not have.
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.5"
+
+      # The mistakes run in the job above.
+      - name: Attack Junction
+        run: pnpm attack orders races
+        env:
+          JUNCTION_DEPTH: "2"
+          JUNCTION_RUNS: "300"
+
   # The Intent Lab in a real browser.
   examples:
     runs-on: ubuntu-latest

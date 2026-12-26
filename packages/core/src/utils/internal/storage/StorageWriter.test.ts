@@ -157,6 +157,7 @@ test("a change after a failed write writes a newer snapshot under a new operatio
     revision: 9,
     intents: [{ version: 1 }],
   });
+  writer.dispose();
 });
 
 test("durability is pending while a write is on its way, and committed once it landed", async () => {

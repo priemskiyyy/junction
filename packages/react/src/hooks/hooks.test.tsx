@@ -526,3 +526,79 @@ test("a panel that renders the diagnostics around a consumer settles instead of 
 
   expect(renders.mock.calls.length).toBe(settled);
 });
+
+test("a changed scope takes the running handler's lease away, and the same scope keeps it", async () => {
+  const { junction } = createJunction();
+  const signals: AbortSignal[] = [];
+
+  const Announcements = ({ scope }: { scope: string }) => {
+    useIntent(
+      "showAnnouncement",
+      (_payload, { signal }) => {
+        signals.push(signal);
+
+        return new Promise(() => {});
+      },
+      { scope },
+    );
+
+    return null;
+  };
+
+  const show = (scope: string) => (
+    <JunctionProvider junction={junction}>
+      <Announcements scope={scope} />
+    </JunctionProvider>
+  );
+
+  junction.start();
+
+  const { rerender } = render(show("first"));
+
+  await act(async () => {
+    await junction.dispatch("showAnnouncement", { announcementId: "a-1" });
+    await tick();
+  });
+  rerender(show("first"));
+
+  expect(signals.map(({ aborted }) => aborted)).toEqual([false]);
+
+  rerender(show("second"));
+
+  expect(signals.map(({ aborted }) => aborted)).toEqual([true]);
+});
+
+test("a selector that closes over a prop selects with the prop it has now", async () => {
+  const { junction } = createJunction();
+
+  const Count = ({ id }: { id: string }) => {
+    const count = useInbox(
+      (inbox) =>
+        inbox.filter(
+          (entry) =>
+            entry.name === "showAnnouncement" &&
+            entry.payload.announcementId === id,
+        ).length,
+    );
+
+    return <span>{count}</span>;
+  };
+
+  const show = (id: string) => (
+    <JunctionProvider junction={junction}>
+      <Count id={id} />
+    </JunctionProvider>
+  );
+
+  await junction.start();
+  await junction.dispatch("showAnnouncement", { announcementId: "a-1" });
+  await tick();
+
+  const { container, rerender } = render(show("a-1"));
+
+  expect(container.textContent).toBe("1");
+
+  rerender(show("a-2"));
+
+  expect(container.textContent).toBe("0");
+});
