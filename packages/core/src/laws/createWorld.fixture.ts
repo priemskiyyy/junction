@@ -554,7 +554,7 @@ export const createWorld = (
   const commit = () => {
     const [run] = app.runs;
 
-    if (run === undefined || run.committed !== null) {
+    if (run?.committed !== null) {
       return;
     }
 
