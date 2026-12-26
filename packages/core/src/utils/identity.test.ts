@@ -511,3 +511,40 @@ test("a store that changes its identity object in place still invalidates the at
     },
   ]);
 });
+
+test("a status that Junction does not know reads as restoring: account-bound intents wait, and nothing behind them is held up", async () => {
+  const junction = new Junction({
+    intents,
+    identity: {
+      // A store in JavaScript can have words of its own.
+      get: () => JSON.parse('{"status":"loading"}'),
+      subscribe: () => () => {},
+    },
+  });
+
+  const opened = vi.fn();
+  const announced = vi.fn();
+
+  junction.subscribe("openDocument", opened);
+  junction.subscribe("showAnnouncement", announced);
+  junction.start();
+  await junction.dispatch("openDocument", {
+    workspaceId: "w",
+    documentId: "d",
+  });
+  await junction.dispatch("openDocument", {
+    workspaceId: "w",
+    documentId: "d",
+    accountId: "account-3",
+  });
+  await junction.dispatch("showAnnouncement", { announcementId: "a-1" });
+  await tick();
+
+  expect(opened.mock.calls).toEqual([]);
+  expect(getWaiting(junction)).toEqual([
+    "identity-restoring",
+    "identity-restoring",
+  ]);
+  expect(announced.mock.calls).toHaveLength(1);
+  expect(junction.diagnostics.get().identity).toEqual({ status: "restoring" });
+});

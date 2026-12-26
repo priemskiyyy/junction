@@ -94,7 +94,7 @@ export const app = new Junction({
 
 - `identity` is required once any intent is account-bound; TypeScript refuses the Junction without it.
 - `start()` subscribes to the store, then reads it, before any source attaches.
-- A `get()` that throws, or an authenticated `account.id` that is not a string, reads as `restoring`. Account-bound intents then wait instead of running for a guess.
+- A `get()` that throws, a status Junction does not know, or an authenticated `account.id` that is not a string, reads as `restoring`. Account-bound intents then wait instead of running for a guess.
 
 ## Core Patterns
 
