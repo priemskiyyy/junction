@@ -12,6 +12,12 @@ const [, , wanted = ""] = process.argv;
 const PATIENCE = 60_000;
 const PATIENCE_ALONE = 90_000;
 
+// The first run of a package on a cold machine, which has to be green before anything is planted.
+const PATIENCE_BASELINE = 300_000;
+
+// How Vitest says that a test ran out of time. That is no test that noticed something.
+const isTimeout = ({ message }) => /timed out in \d+ms/i.test(message);
+
 for (const { file, find, describes } of mutants) {
   const places =
     readFileSync(path.join(workspace, file), "utf8").split(find).length - 1;
@@ -134,7 +140,7 @@ const testNext = async () => {
   for (let next = untested.shift(); next; next = untested.shift()) {
     const [index, project] = next;
 
-    baselines[index] = await run(project, undefined, PATIENCE_ALONE);
+    baselines[index] = await run(project, undefined, PATIENCE_BASELINE);
   }
 };
 
@@ -148,12 +154,18 @@ const red = projects.filter((_, index) => {
 
 if (red.length > 0) {
   console.error(
-    `These tests are red before any mistake is planted: ${red.join(", ")}. A mutation run against them proves nothing. Without \`pnpm build\` the bindings are always red.`,
+    `Before any mistake is planted these are not green: ${red.join(", ")}. A mutation run against them proves nothing. Without \`pnpm build\` the bindings are always red.`,
   );
 
-  for (const { failures } of baselines) {
+  for (const [index, { hangs, failures }] of baselines.entries()) {
+    if (hangs) {
+      console.error(
+        `\n  ${projects[index]}: too slow, not over after ${PATIENCE_BASELINE / 1000} seconds`,
+      );
+    }
+
     for (const { name, message } of failures ?? []) {
-      console.error(`\n  ${name}\n    ${message}`);
+      console.error(`\n  ${projects[index]}: ${name}\n    ${message}`);
     }
   }
 
@@ -164,6 +176,9 @@ console.log(`Baseline green. Planting ${count} mistakes.\n`);
 
 const survivors = [];
 const unfinished = [];
+
+const isOnlySlow = (failures) =>
+  failures !== null && failures.length > 0 && failures.every(isTimeout);
 
 const judge = (describes, failures) => {
   // A run also fails when the mistake does not compile, and then no test has noticed it.
@@ -182,7 +197,7 @@ const work = async () => {
     const [number, { file, describes }] = next;
     const { hangs, failures } = await run(getProject(file), `${number}`);
 
-    if (hangs) {
+    if (hangs || isOnlySlow(failures)) {
       unfinished.push(next);
       continue;
     }
@@ -206,6 +221,14 @@ const finish = async () => {
     // A mistake can turn the scheduler into a loop that no timeout of a test interrupts.
     if (hangs) {
       console.log(`caught   ${describes} (the tests hang, also alone)`);
+      continue;
+    }
+
+    // With time enough and nobody beside it, a test that still waits waits for something that never comes.
+    if (isOnlySlow(failures)) {
+      console.log(
+        `caught   ${describes} (${failures.length} tests wait for ever, also alone)`,
+      );
       continue;
     }
 
