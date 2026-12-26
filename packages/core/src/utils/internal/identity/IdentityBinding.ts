@@ -5,6 +5,7 @@ import {
   ANONYMOUS_IDENTITY,
   RESTORING_IDENTITY,
 } from "src/utils/constants/states";
+import { getOwnIdentity } from "src/utils/internal/identity/getOwnIdentity";
 import { isSameIdentity } from "src/utils/internal/identity/isSameIdentity";
 
 export class IdentityBinding {
@@ -59,15 +60,7 @@ export class IdentityBinding {
     let next: JunctionIdentity;
 
     try {
-      next = store.get();
-
-      // An id that is not a string would be stored where no restore could read it back.
-      if (
-        next.status === "authenticated" &&
-        typeof next.account.id !== "string"
-      ) {
-        next = RESTORING_IDENTITY;
-      }
+      next = getOwnIdentity(store.get());
     } catch {
       next = RESTORING_IDENTITY;
     }

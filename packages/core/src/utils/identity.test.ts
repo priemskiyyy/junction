@@ -1,6 +1,7 @@
 import { createMockStorage } from "src/mock/createMockStorage";
 import type { InboxEntry } from "src/types/InboxEntry";
 import type { IntentExecution } from "src/types/IntentExecution";
+import type { JunctionIdentity } from "src/types/JunctionIdentity";
 import type { ObservableValue } from "src/types/ObservableValue";
 import { createDeferred } from "src/utils/common/createDeferred";
 import { intent } from "src/utils/intent";
@@ -422,4 +423,91 @@ test("a listener that hears of the change before anybody else finds the guard fa
 
   expect(effect.mock.calls).toEqual([]);
   expect(errors).toMatchObject([{ code: "STALE_EXECUTION" }]);
+});
+
+test("a store that signs somebody in by changing its one object lets the intent run that waited for them", async () => {
+  // One object for every state, as a mutable store has it, which no type of a union allows to write.
+  const session: JunctionIdentity = JSON.parse(
+    '{"status":"anonymous","account":{"id":"account-3"}}',
+  );
+
+  const listeners: (() => void)[] = [];
+
+  const junction = new Junction({
+    intents,
+    identity: {
+      get: () => session,
+      subscribe: (listener) => {
+        listeners.push(listener);
+
+        return () => {};
+      },
+    },
+  });
+
+  const accounts: string[] = [];
+
+  junction.subscribe("openDocument", (_payload, { account }) => {
+    accounts.push(account.id);
+  });
+  junction.start();
+  await junction.dispatch("openDocument", {
+    workspaceId: "w",
+    documentId: "d",
+  });
+  await tick();
+  Object.assign(session, { status: "authenticated" });
+  listeners.forEach((listener) => listener());
+  await tick();
+
+  expect(accounts).toEqual(["account-3"]);
+});
+
+test("a store that changes its identity object in place still invalidates the attempt of the account that left", async () => {
+  const session: JunctionIdentity & { status: "authenticated" } = {
+    status: "authenticated",
+    account: { id: "account-3" },
+  };
+
+  const listeners: (() => void)[] = [];
+
+  const junction = new Junction({
+    intents,
+    identity: {
+      get: () => session,
+      subscribe: (listener) => {
+        listeners.push(listener);
+
+        return () => {};
+      },
+    },
+  });
+
+  const held = createDeferred();
+  const effect = vi.fn();
+
+  junction.subscribe("openDocument", async (_payload, { commit }) => {
+    await held.promise;
+
+    return commit(effect);
+  });
+  junction.start();
+  await junction.dispatch("openDocument", {
+    workspaceId: "w",
+    documentId: "d",
+  });
+  await tick();
+
+  session.account.id = "account-4";
+  listeners.forEach((listener) => listener());
+  held.resolve();
+  await tick();
+
+  expect(effect.mock.calls).toEqual([]);
+  expect(junction.inbox.get()).toMatchObject([
+    {
+      state: "interrupted",
+      binding: { kind: "bound", account: { id: "account-3" } },
+    },
+  ]);
 });
