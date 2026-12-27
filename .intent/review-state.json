@@ -361,27 +361,27 @@
       ]
     },
     "skill:packages/react/skills/react-intents/SKILL.md": {
-      "fingerprint": "b3d5d6da4551a525d0eb80fc47e18b07aae507d77811cd8583a1b159a88c6bb5",
+      "fingerprint": "67cf94989ae2b0836daffe8f977ae47a26956c04573fbfcdd401c737ded13a33",
       "snapshot": {
-        "packages/react/README.md": "36323ecf3045899ea24a25809feee20fd22f151cf6a8dd95c69b73cbd5e3a7d0",
-        "packages/react/skills/react-intents/SKILL.md": "40a43b561b09272612cc4afa949de19308df127fc69105d961bf114fe9ab3de7",
+        "packages/react/README.md": "2d4b9b2c091973d30c3731d638c3110717b67a64fae79183784cc1ccca50388f",
+        "packages/react/skills/react-intents/SKILL.md": "98bf94823ec66a78831f8d8028735d23bcb8e18907d35710c5bff6e91c81af95",
         "packages/react/src/context/JunctionProvider.tsx": "5d1929a5d67a4d8fd87bbc95465ad1bdd0b86aa36df6d14be2b70229ea72395b",
         "packages/react/src/hooks/internal/useObservableValue.ts": "d39c73bdd2a76d8c74755019ebc6ea2c1919d77c170602eedfe702a99eb4dfed",
         "packages/react/src/hooks/useInbox.ts": "557f0b5b170d030a7738aef218022d3e42b9d854417525d669b957e5dd7af43c",
-        "packages/react/src/hooks/useIntent.ts": "19cfacbbcb65b49a83aaa87d7d0d8111088698b037fc87d686e3082fad54115b",
+        "packages/react/src/hooks/useIntent.ts": "4b9441288e69a9bc481b2c1797682267b9e7be49f6e09b25c74dd7ee8c58d752",
         "packages/react/src/hooks/useJunction.ts": "9f4d657b83c505a9e83b8b79ba2216b74c7da4fb624fad6e145c0e2277137ff1",
         "packages/react/src/hooks/useSourceStatus.ts": "bb7a8b83f2227d2ae492be450acee864539a0716616b645c9eff1ef394dc6000",
         "packages/react/src/types/Register.ts": "e4de0a23a71cfbe262bba0e2311e0bbb28d52d8e5913969a5b6a4cddf1824d15"
       },
-      "head": "6e65bb619c5961cea50ae6243b478ece15fdd61d",
-      "outcome": "no-change",
-      "reason": "The order of imports, the notation of arrays and three equal expressions. Nothing that a skill describes changed.",
+      "head": "3d29eb666b2146a1d32b1de6e6db85198ec62329",
+      "outcome": "updated",
+      "reason": "react-intents says that a Suspense fallback keeps the consumer and a hidden Activity gives it back; no other skill teaches either",
       "evidence": [
-        "Changed: packages/react/src/context/JunctionProvider.tsx, packages/react/src/hooks/internal/useObservableValue.ts, packages/react/src/hooks/useIntent.ts, packages/react/src/hooks/useJunction.ts, packages/react/src/hooks/useSourceStatus.ts at 6e65bb619c5961cea50ae6243b478ece15fdd61d"
+        "Changed: packages/react/README.md, packages/react/skills/react-intents/SKILL.md, packages/react/src/hooks/useIntent.ts at 3d29eb666b2146a1d32b1de6e6db85198ec62329"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "75403ed719e55bfbec1288374cdad978a17c7112982090e98cb941442fa212c8",
+      "fingerprint": "8f5b24ceb058c8e49f8a1ee4db297d11cad29d06d9da7300552fc4a02a5297ad",
       "snapshot": {
         "_artifacts/domain_map.yaml": "061086daed9f23dd40ea5585fe4b10c67c17587f0be1ab2a035895b24f7241e4",
         "_artifacts/skill_spec.md": "45da4266bf02f9ce36f74f9fae295cdefba1cdd675685e2c46ca8ef324c44867",
@@ -551,21 +551,21 @@
         "packages/core/src/utils/internal/routes/prepareIntent.ts": "6194e6afbc9b16ebfaae942e85f10880458f412d553441e312519b33c09f21c0",
         "packages/core/src/utils/internal/sources/SourceLifetime.ts": "faf03c24e7743b7d98a0826234222b6c629276e9b4c1d80a758e6a7151aa10d7",
         "packages/core/src/utils/internal/storage/StorageWriter.ts": "24bb9b6f6fb78662fb28d3b2dfb371c329ff6d9e5a37d269fb25e5b2235626f1",
-        "packages/react/README.md": "36323ecf3045899ea24a25809feee20fd22f151cf6a8dd95c69b73cbd5e3a7d0",
-        "packages/react/skills/react-intents/SKILL.md": "40a43b561b09272612cc4afa949de19308df127fc69105d961bf114fe9ab3de7",
+        "packages/react/README.md": "2d4b9b2c091973d30c3731d638c3110717b67a64fae79183784cc1ccca50388f",
+        "packages/react/skills/react-intents/SKILL.md": "98bf94823ec66a78831f8d8028735d23bcb8e18907d35710c5bff6e91c81af95",
         "packages/react/src/context/JunctionProvider.tsx": "5d1929a5d67a4d8fd87bbc95465ad1bdd0b86aa36df6d14be2b70229ea72395b",
         "packages/react/src/hooks/internal/useObservableValue.ts": "d39c73bdd2a76d8c74755019ebc6ea2c1919d77c170602eedfe702a99eb4dfed",
         "packages/react/src/hooks/useInbox.ts": "557f0b5b170d030a7738aef218022d3e42b9d854417525d669b957e5dd7af43c",
-        "packages/react/src/hooks/useIntent.ts": "19cfacbbcb65b49a83aaa87d7d0d8111088698b037fc87d686e3082fad54115b",
+        "packages/react/src/hooks/useIntent.ts": "4b9441288e69a9bc481b2c1797682267b9e7be49f6e09b25c74dd7ee8c58d752",
         "packages/react/src/hooks/useJunction.ts": "9f4d657b83c505a9e83b8b79ba2216b74c7da4fb624fad6e145c0e2277137ff1",
         "packages/react/src/hooks/useSourceStatus.ts": "bb7a8b83f2227d2ae492be450acee864539a0716616b645c9eff1ef394dc6000",
         "packages/react/src/types/Register.ts": "e4de0a23a71cfbe262bba0e2311e0bbb28d52d8e5913969a5b6a4cddf1824d15"
       },
-      "head": "3970e3043a22bd53cdf4f3b52b23a2252638a835",
+      "head": "3d29eb666b2146a1d32b1de6e6db85198ec62329",
       "outcome": "updated",
-      "reason": "Read each skill beside the changed code. bind-accounts names a status that Junction does not know, detour-source and expo-notifications-source name what is removed and that a missing category is null, linking-source names the link that Android keeps. The others already promised what the fixes now keep: a disposed Junction never starts again and refuses dispatches, and a commit fails once the identity changed.",
+      "reason": "react-intents says that a Suspense fallback keeps the consumer and a hidden Activity gives it back; no other skill teaches either",
       "evidence": [
-        "Changed: docs/identity.md, packages/adapters/appsflyer/README.md, packages/adapters/detour/README.md, packages/adapters/detour/skills/detour-source/SKILL.md, packages/adapters/detour/src/utils/constants/detour.ts, packages/adapters/detour/src/utils/getDetourObservation.ts, packages/adapters/expo-notifications/skills/expo-notifications-source/SKILL.md, packages/adapters/expo-notifications/src/utils/getPressObservation.ts, packages/adapters/react-native/README.md, packages/adapters/react-native/skills/linking-source/SKILL.md, packages/core/skills/bind-accounts/SKILL.md, packages/core/src/testing/testInboxStorage.ts, packages/core/src/utils/Junction.ts, packages/core/src/utils/internal/execution/Attempt.ts, packages/core/src/utils/internal/identity/IdentityBinding.ts, packages/core/src/utils/internal/inbox/Inbox.ts, packages/core/src/utils/internal/sources/SourceLifetime.ts at 3970e3043a22bd53cdf4f3b52b23a2252638a835"
+        "Changed: packages/react/README.md, packages/react/skills/react-intents/SKILL.md, packages/react/src/hooks/useIntent.ts at 3d29eb666b2146a1d32b1de6e6db85198ec62329"
       ]
     },
     "source:CONTRIBUTING.md": {
@@ -715,15 +715,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "6d580e5ba47474efdfdb163fa221ff04cf9e5b7079a7a726c0fc68c1969be8f2",
+      "fingerprint": "3ec54ca60ff3f6aedf6f85a5715464dd3b8de2dbfca2fba552d8905fa1be02e3",
       "snapshot": {
-        "CHANGELOG.md": "97e1e99370f10b48ab63f30265ac12e2140a74b12f0fc72c7ea55aa4a8449dec"
+        "CHANGELOG.md": "ba037ce17ee801384e1e4b999f8e67f82bc60229ee6e57f0c5fd25d49ac2af2e"
       },
-      "head": "3970e3043a22bd53cdf4f3b52b23a2252638a835",
+      "head": "3d29eb666b2146a1d32b1de6e6db85198ec62329",
       "outcome": "updated",
-      "reason": "Read each skill beside the changed code. bind-accounts names a status that Junction does not know, detour-source and expo-notifications-source name what is removed and that a missing category is null, linking-source names the link that Android keeps. The others already promised what the fixes now keep: a disposed Junction never starts again and refuses dispatches, and a commit fails once the identity changed.",
+      "reason": "react-intents says that a Suspense fallback keeps the consumer and a hidden Activity gives it back; no other skill teaches either",
       "evidence": [
-        "Changed: CHANGELOG.md at 3970e3043a22bd53cdf4f3b52b23a2252638a835"
+        "Changed: CHANGELOG.md at 3d29eb666b2146a1d32b1de6e6db85198ec62329"
       ]
     },
     "source:README.md": {
@@ -847,15 +847,15 @@
       ]
     },
     "source:docs/verification.md": {
-      "fingerprint": "cf0bdbdbdbb8f014dfa4755dbd3c4d6fe3a8aac62dfe8bc7b38ad30588bd8181",
+      "fingerprint": "1be0264cc8ef86599674a5176638f24415273797944b1cd23ac950d3cb2d38ff",
       "snapshot": {
-        "docs/verification.md": "82a45d4b38291cfae0836b67b157bde97f82e0e04b47eea4fccf8af982038cb3"
+        "docs/verification.md": "2a4ea512770121133437890083dcf0ba8fa28dec8fc88f5b131e385ddbaacb75"
       },
-      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
-      "outcome": "no-change",
-      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "head": "3d29eb666b2146a1d32b1de6e6db85198ec62329",
+      "outcome": "updated",
+      "reason": "react-intents says that a Suspense fallback keeps the consumer and a hidden Activity gives it back; no other skill teaches either",
       "evidence": [
-        "Changed: docs/verification.md at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+        "Changed: docs/verification.md at 3d29eb666b2146a1d32b1de6e6db85198ec62329"
       ]
     },
     "source:eslint.config.js": {
@@ -1051,15 +1051,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "4d24f6f0855794020918512253983af1e3d2e3d7c0040240d9e1c83fd46a2e1e",
+      "fingerprint": "74828962d5c703da8598bad80b794db6cff439cc9bf42dd4224c2150be420e48",
       "snapshot": {
-        "scripts/mutants.mjs": "2a1d25ecd4e952dcc7cc3a0d7c132a676cd160f268a8d0b9dcbeaeec1a9f1541"
+        "scripts/mutants.mjs": "be3b8a3e5a10887c2b8eb8a9fd23adbb14eec954835caae4246c74df506ef043"
       },
-      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
-      "outcome": "no-change",
-      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "head": "3d29eb666b2146a1d32b1de6e6db85198ec62329",
+      "outcome": "updated",
+      "reason": "react-intents says that a Suspense fallback keeps the consumer and a hidden Activity gives it back; no other skill teaches either",
       "evidence": [
-        "Changed: scripts/mutants.mjs at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+        "Changed: scripts/mutants.mjs at 3d29eb666b2146a1d32b1de6e6db85198ec62329"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -3619,15 +3619,15 @@
       ]
     },
     "source:packages/react/src/hooks/hooks.test.tsx": {
-      "fingerprint": "ccc0c641350c0039a973803e80098e3388445ff73c1264b76d052cfc5627de4f",
+      "fingerprint": "68077327ad741c945e6c835f8961f1defca5ee4423ecad14088fc92c2da71ad6",
       "snapshot": {
-        "packages/react/src/hooks/hooks.test.tsx": "202a3cdf282971a72df345a8043f80f9a8010e25c36c5c564bcc164aa641f64d"
+        "packages/react/src/hooks/hooks.test.tsx": "3c74027181e3a6a17c30bbfee4c682de0e2d419503ed8efc74b977ea0f8ca811"
       },
-      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
-      "outcome": "no-change",
-      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "head": "3d29eb666b2146a1d32b1de6e6db85198ec62329",
+      "outcome": "updated",
+      "reason": "react-intents says that a Suspense fallback keeps the consumer and a hidden Activity gives it back; no other skill teaches either",
       "evidence": [
-        "Changed: packages/react/src/hooks/hooks.test.tsx at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+        "Changed: packages/react/src/hooks/hooks.test.tsx at 3d29eb666b2146a1d32b1de6e6db85198ec62329"
       ]
     },
     "source:packages/react/src/hooks/internal/SelectionMemo.test.ts": {
@@ -4156,6 +4156,18 @@
       "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
       "evidence": [
         "Changed: scripts/tear.mjs at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:packages/react/src/hooks/internal/ConsumerSlot.ts": {
+      "fingerprint": "15235bc1de120d0272eda9d15853be9759c048e29a27fb97eca040d1863cb581",
+      "snapshot": {
+        "packages/react/src/hooks/internal/ConsumerSlot.ts": "3444121d50b1a343cdd08b88c78f99ec849b9a1fe86491154a65b84c113fd81d"
+      },
+      "head": "3d29eb666b2146a1d32b1de6e6db85198ec62329",
+      "outcome": "updated",
+      "reason": "react-intents says that a Suspense fallback keeps the consumer and a hidden Activity gives it back; no other skill teaches either",
+      "evidence": [
+        "Changed: packages/react/src/hooks/internal/ConsumerSlot.ts at 3d29eb666b2146a1d32b1de6e6db85198ec62329"
       ]
     }
   }
