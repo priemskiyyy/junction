@@ -121,15 +121,15 @@ export const WorkspacePane = ({ workspaceId, editing }: WorkspacePaneProps) => {
 - The handler may be async. A throw or a rejection fails the intent with `HANDLER_FAILED`, and so does `assertNever` (junction-runtime's setup) for a status the API sends unannounced, instead of navigating. A status added to the API's types fails the build first.
 - `useIntent` subscribes to no value, so an intent never re-renders the component.
 
-What the component's lifecycle does to the consumer:
+What the component's lifecycle does to the consumer. A Suspense fallback shown in place of the component changes nothing: it is still mounted, stays the consumer, and its running attempt goes on.
 
-| When                                                | What happens                                                                                                                                                                    |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| An intent was admitted before the component mounted | It waits in the inbox and reaches the handler once the consumer registers                                                                                                       |
-| `scope`, `fallback`, `timeout` or `name` changes    | The consumer registers anew, which interrupts its running attempt, as a new `key` would                                                                                         |
-| The component unmounts                              | The consumer is disposed, its running attempt is interrupted and its signal aborted; `commit` then refuses, so a handler that resolves after its screen is gone cannot navigate |
-| The component renders, or renders on the server     | Nothing registers                                                                                                                                                               |
-| Strict Mode mounts it twice                         | The intent is handled once, because delivery waits for Junction's next turn                                                                                                     |
+| When                                                      | What happens                                                                                                                                                                    |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| An intent was admitted before the component mounted       | It waits in the inbox and reaches the handler once the consumer registers                                                                                                       |
+| `scope`, `fallback`, `timeout` or `name` changes          | The consumer registers anew, which interrupts its running attempt, as a new `key` would                                                                                         |
+| The component unmounts, or a hidden `<Activity>` hides it | The consumer is disposed, its running attempt is interrupted and its signal aborted; `commit` then refuses, so a handler that resolves after its screen is gone cannot navigate |
+| The component renders, or renders on the server           | Nothing registers                                                                                                                                                               |
+| Strict Mode mounts it twice                               | The intent is handled once, because delivery waits for Junction's next turn                                                                                                     |
 
 ### Read outside state through a getter and refresh
 

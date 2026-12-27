@@ -1,5 +1,12 @@
 import type { ConsumerOptions, IntentHandler } from "@priemskiyyy/junction";
-import { useEffectEvent, useLayoutEffect } from "react";
+import {
+  useEffect,
+  useEffectEvent,
+  useInsertionEffect,
+  useLayoutEffect,
+  useState,
+} from "react";
+import { ConsumerSlot } from "src/hooks/internal/ConsumerSlot";
 import { useJunction } from "src/hooks/useJunction";
 import type {
   RegisteredExecution,
@@ -13,8 +20,10 @@ import type {
  * so an inline handler needs no `useCallback` and a render React abandons
  * never runs. `scope`, `fallback`, `timeout` and `name` identify the
  * consumer: changing one registers it anew, which interrupts its running
- * attempt, as a new `key` would. Nothing runs during render or on the server,
- * and unmounting interrupts a running attempt.
+ * attempt, as a new `key` would. Nothing runs during render or on the server.
+ * Unmounting interrupts a running attempt, and so does a hidden `Activity`. A
+ * Suspense fallback shown in place of the component does not: it stays mounted
+ * and stays the consumer.
  *
  * @example
  * ```tsx
@@ -64,22 +73,35 @@ export const useIntent = <TName extends RegisteredIntentName>(
     return ready;
   });
 
+  const [slot] = useState(() => new ConsumerSlot());
+
+  useInsertionEffect(
+    () => slot.end,
+    [slot, junction, name, scope, fallback, timeout, label],
+  );
+
+  // A Suspense fallback runs this cleanup too, and must not end the consumer.
   useLayoutEffect(() => {
-    const registration = junction.subscribe(
-      name,
-      (payload, execution) => handleIntent(payload, execution),
-      {
-        match: (payload) => matchIntent(payload),
-        ready: () => isReady(),
-        fallback,
-        scope,
-        timeout,
-        name: label,
-      },
+    slot.open(() =>
+      junction.subscribe(
+        name,
+        (payload, execution) => handleIntent(payload, execution),
+        {
+          match: (payload) => matchIntent(payload),
+          ready: () => isReady(),
+          fallback,
+          scope,
+          timeout,
+          name: label,
+        },
+      ),
     );
 
-    return registration.dispose;
-  }, [junction, name, scope, fallback, timeout, label]);
+    return slot.settle;
+  }, [slot, junction, name, scope, fallback, timeout, label]);
+
+  // A hidden Activity gives the consumer back.
+  useEffect(() => slot.close, [slot]);
 
   // What match and ready read may have changed with this commit.
   useLayoutEffect(() => {

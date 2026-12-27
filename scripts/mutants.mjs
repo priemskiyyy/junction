@@ -563,14 +563,14 @@ export const mutants = [
   },
   {
     file: "packages/react/src/hooks/useIntent.ts",
-    find: "    return registration.dispose;",
+    find: "    return slot.settle;",
     replace: "    return () => {};",
-    describes: "a screen that is gone and still owns its intents",
+    describes: "a screen that is gone and whose attempt still runs",
   },
   {
     file: "packages/react/src/hooks/useIntent.ts",
-    find: "[junction, name, scope, fallback, timeout, label]",
-    replace: "[junction, name, fallback, timeout, label]",
+    find: "  }, [slot, junction, name, scope, fallback, timeout, label]);",
+    replace: "  }, [slot, junction, name, fallback, timeout, label]);",
     describes: "a screen whose scope changes and nobody notices",
   },
   {
@@ -578,6 +578,51 @@ export const mutants = [
     find: "(payload, execution) => handleIntent(payload, execution)",
     replace: "handler",
     describes: "a screen that runs the handler of its first render",
+  },
+  {
+    file: "packages/react/src/hooks/useIntent.ts",
+    find: "    return slot.settle;",
+    replace: "    return slot.close;",
+    describes:
+      "a Suspense fallback that interrupts the attempt of the screen behind it",
+  },
+  {
+    file: "packages/react/src/hooks/useIntent.ts",
+    find: "    [slot, junction, name, scope, fallback, timeout, label],",
+    replace: "    [slot, junction, name, fallback, timeout, label],",
+    describes: "a changed scope that keeps the lease of the old one",
+  },
+  {
+    file: "packages/react/src/hooks/useIntent.ts",
+    find: "  useEffect(() => slot.close, [slot]);",
+    replace: "",
+    describes: "a hidden Activity that keeps its intents",
+  },
+  {
+    file: "packages/react/src/hooks/internal/ConsumerSlot.ts",
+    find: "    this.settle();\n",
+    replace: "",
+    describes:
+      "a scope that changed behind a Suspense fallback and is never taken",
+  },
+  {
+    file: "packages/react/src/hooks/internal/ConsumerSlot.ts",
+    find: "    if (this.#consumer === null) {",
+    replace: "    if (this.#consumer === null || !this.#isEnding) {",
+    describes: "a screen that registers a second consumer when it shows again",
+  },
+  {
+    file: "packages/react/src/hooks/internal/ConsumerSlot.ts",
+    find: "    queueMicrotask(this.settle);\n",
+    replace: "",
+    describes:
+      "a screen that leaves behind a Suspense fallback and still takes an intent",
+  },
+  {
+    file: "packages/react/src/hooks/internal/ConsumerSlot.ts",
+    find: "    this.#isEnding = false;\n",
+    replace: "",
+    describes: "a consumer that ends because the one before it ended",
   },
   {
     file: "packages/react/src/hooks/internal/SelectionMemo.ts",
