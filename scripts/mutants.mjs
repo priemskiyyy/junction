@@ -575,8 +575,8 @@ export const mutants = [
   },
   {
     file: "packages/react/src/hooks/useIntent.ts",
-    find: "(payload, execution) => handleIntent(payload, execution)",
-    replace: "handler",
+    find: "return handleIntent(payload, execution);",
+    replace: "return handler(payload, execution);",
     describes: "a screen that runs the handler of its first render",
   },
   {
@@ -594,7 +594,7 @@ export const mutants = [
   },
   {
     file: "packages/react/src/hooks/useIntent.ts",
-    find: "  useEffect(() => slot.close, [slot]);",
+    find: "  useEffect(() => slot.hide, [slot]);",
     replace: "",
     describes: "a hidden Activity that keeps its intents",
   },
@@ -623,6 +623,44 @@ export const mutants = [
     find: "    this.#isEnding = false;\n",
     replace: "",
     describes: "a consumer that ends because the one before it ended",
+  },
+  {
+    file: "packages/react/src/hooks/useIntent.ts",
+    find: "slot.isOpen && isReady()",
+    replace: "isReady()",
+    describes: "a screen that takes an intent in the commit that hides it",
+  },
+  {
+    file: "packages/react/src/hooks/useIntent.ts",
+    find: "  useEffect(() => slot.hide, [slot]);",
+    replace: "  useEffect(() => slot.close, [slot]);",
+    describes:
+      "an attempt that Strict Mode interrupts when a Suspense fallback goes away",
+  },
+  {
+    file: "packages/react/src/hooks/internal/ConsumerSlot.ts",
+    find: "isRunning || (!this.#isEnding && !this.#isHidden)",
+    replace: "!this.#isEnding && !this.#isHidden",
+    describes:
+      "an attempt that a neighbor interrupts while Strict Mode shows the screen again",
+  },
+  {
+    file: "packages/react/src/hooks/internal/ConsumerSlot.ts",
+    find: "(!this.#isEnding && !this.#isHidden)",
+    replace: "!this.#isHidden",
+    describes: "a screen that is gone and takes the intent whose turn is next",
+  },
+  {
+    file: "packages/react/src/hooks/internal/ConsumerSlot.ts",
+    find: "    this.#isHidden = false;\n",
+    replace: "",
+    describes: "a consumer that ends after Strict Mode mounted it again",
+  },
+  {
+    file: "packages/react/src/hooks/internal/ConsumerSlot.ts",
+    find: " && !this.#signal.aborted",
+    replace: "",
+    describes: "a hidden screen that takes an intent because it once had one",
   },
   {
     file: "packages/react/src/hooks/internal/SelectionMemo.ts",

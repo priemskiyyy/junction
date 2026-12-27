@@ -12,6 +12,7 @@ import {
   Suspense,
   use,
   useEffect,
+  useInsertionEffect,
   useLayoutEffect,
   useState,
   useSyncExternalStore,
@@ -685,6 +686,50 @@ test("a Suspense fallback over the screen neither interrupts its attempt nor tak
   expect(junction.diagnostics.get().consumers).toHaveLength(1);
 });
 
+test("in Strict Mode an attempt goes on when the fallback goes away, also beside other consumers", async () => {
+  const { junction, wrapper } = createGateway();
+
+  const { Screen, detail, response, executions } = createSuspendingScreen();
+
+  const Neighbor = () => {
+    useIntent("openDocument", () => {});
+
+    return null;
+  };
+
+  junction.start();
+  render(
+    <StrictMode>
+      <Suspense fallback={<p>Loading</p>}>
+        <Neighbor />
+        <Screen />
+        <Neighbor />
+      </Suspense>
+    </StrictMode>,
+    { wrapper },
+  );
+  await act(() => dispatchAnnouncement(junction));
+
+  expect(screen.getByText("Loading")).toBeDefined();
+
+  await act(async () => {
+    detail.open();
+    await tick();
+  });
+
+  expect(screen.getByText("Detail")).toBeDefined();
+  expect(executions.map(({ signal }) => signal.aborted)).toEqual([false]);
+
+  await act(async () => {
+    response.open();
+    await tick();
+  });
+
+  expect(getStates(junction)).toEqual([]);
+  expect(executions).toHaveLength(1);
+  expect(junction.diagnostics.get().consumers).toHaveLength(3);
+});
+
 test("a scope that changed behind a Suspense fallback takes the lease away once the screen shows again", async () => {
   const { junction } = createJunction();
   const { Screen, detail, response, executions } = createSuspendingScreen();
@@ -813,6 +858,65 @@ test.each([
   },
 );
 
+test("an intent whose turn comes right after the commit does not reach a screen that left behind a Suspense fallback", async () => {
+  const { junction } = createJunction();
+  const { Screen, response, executions } = createSuspendingScreen();
+  const states: string[] = [];
+
+  // Its cleanup runs in the same commit as the screen's, and before it.
+  const Predecessor = () => {
+    useInsertionEffect(
+      () => () => {
+        junction
+          .dispatch("showAnnouncement", { announcementId: "a-2" })
+          .then(() => tick())
+          .then(() => states.push(...getStates(junction)))
+          .catch((error: unknown) => states.push(String(error)));
+      },
+      [],
+    );
+
+    return null;
+  };
+
+  // Without act, React leaves the passive cleanups for a later task, as in an application.
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", false);
+
+  const container = document.createElement("div");
+  const root = createRoot(container);
+
+  const show = (content: ReactNode) => (
+    <JunctionProvider junction={junction}>
+      <Suspense fallback="Loading">{content}</Suspense>
+    </JunctionProvider>
+  );
+
+  junction.start();
+  root.render(
+    show(
+      <>
+        <Predecessor />
+        <Screen />
+      </>,
+    ),
+  );
+  await vi.waitFor(() =>
+    expect(junction.diagnostics.get().consumers).toHaveLength(1),
+  );
+  await junction.dispatch("showAnnouncement", { announcementId: "a-1" });
+  await vi.waitFor(() => expect(container.textContent).toBe("Loading"));
+  response.open();
+  await vi.waitFor(() => expect(getStates(junction)).toEqual([]));
+
+  startTransition(() => root.render(show(null)));
+  await vi.waitFor(() => expect(states).not.toEqual([]));
+
+  expect(executions).toHaveLength(1);
+  expect(states).toEqual(["pending: no-consumer"]);
+
+  root.unmount();
+});
+
 test("a hidden Activity gives the consumer back, and showing it again registers it once", async () => {
   const { junction } = createJunction();
   const handled: string[] = [];
@@ -848,4 +952,56 @@ test("a hidden Activity gives the consumer back, and showing it again registers 
 
   expect(handled).toEqual(["a-1"]);
   expect(junction.diagnostics.get().consumers).toHaveLength(1);
+});
+
+test("an intent dispatched in the commit that hides an Activity waits until the screen shows again", async () => {
+  const { junction } = createJunction();
+  const handled: string[] = [];
+  const signals: AbortSignal[] = [];
+
+  const Announcements = () => {
+    useIntent("showAnnouncement", async ({ announcementId }, { signal }) => {
+      signals.push(signal);
+      await tick();
+      handled.push(announcementId);
+    });
+
+    return null;
+  };
+
+  const Successor = () => {
+    useEffect(() => {
+      junction
+        .dispatch("showAnnouncement", { announcementId: "a-1" })
+        .catch((error: unknown) => handled.push(String(error)));
+    }, []);
+
+    return null;
+  };
+
+  const show = (isCovered: boolean) => (
+    <JunctionProvider junction={junction}>
+      <Activity mode={isCovered ? "hidden" : "visible"}>
+        <Announcements />
+      </Activity>
+      {isCovered && <Successor />}
+    </JunctionProvider>
+  );
+
+  junction.start();
+
+  const { rerender } = render(show(false));
+
+  rerender(show(true));
+  await act(tick);
+
+  expect(signals).toEqual([]);
+  expect(getStates(junction)).toEqual(["pending: no-consumer"]);
+
+  rerender(show(false));
+  await act(tick);
+  await act(tick);
+
+  expect(handled).toEqual(["a-1"]);
+  expect(signals).toHaveLength(1);
 });

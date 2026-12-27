@@ -85,10 +85,14 @@ export const useIntent = <TName extends RegisteredIntentName>(
     slot.open(() =>
       junction.subscribe(
         name,
-        (payload, execution) => handleIntent(payload, execution),
+        (payload, execution) => {
+          slot.run(execution.signal);
+
+          return handleIntent(payload, execution);
+        },
         {
           match: (payload) => matchIntent(payload),
-          ready: () => isReady(),
+          ready: () => slot.isOpen && isReady(),
           fallback,
           scope,
           timeout,
@@ -101,7 +105,7 @@ export const useIntent = <TName extends RegisteredIntentName>(
   }, [slot, junction, name, scope, fallback, timeout, label]);
 
   // A hidden Activity gives the consumer back.
-  useEffect(() => slot.close, [slot]);
+  useEffect(() => slot.hide, [slot]);
 
   // What match and ready read may have changed with this commit.
   useLayoutEffect(() => {
