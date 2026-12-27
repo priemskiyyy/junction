@@ -563,21 +563,104 @@ export const mutants = [
   },
   {
     file: "packages/react/src/hooks/useIntent.ts",
-    find: "    return registration.dispose;",
+    find: "    return slot.settle;",
     replace: "    return () => {};",
-    describes: "a screen that is gone and still owns its intents",
+    describes: "a screen that is gone and whose attempt still runs",
   },
   {
     file: "packages/react/src/hooks/useIntent.ts",
-    find: "[junction, name, scope, fallback, timeout, label]",
-    replace: "[junction, name, fallback, timeout, label]",
+    find: "  }, [slot, junction, name, scope, fallback, timeout, label]);",
+    replace: "  }, [slot, junction, name, fallback, timeout, label]);",
     describes: "a screen whose scope changes and nobody notices",
   },
   {
     file: "packages/react/src/hooks/useIntent.ts",
-    find: "(payload, execution) => handleIntent(payload, execution)",
-    replace: "handler",
+    find: "return handleIntent(payload, execution);",
+    replace: "return handler(payload, execution);",
     describes: "a screen that runs the handler of its first render",
+  },
+  {
+    file: "packages/react/src/hooks/useIntent.ts",
+    find: "    return slot.settle;",
+    replace: "    return slot.close;",
+    describes:
+      "a Suspense fallback that interrupts the attempt of the screen behind it",
+  },
+  {
+    file: "packages/react/src/hooks/useIntent.ts",
+    find: "    [slot, junction, name, scope, fallback, timeout, label],",
+    replace: "    [slot, junction, name, fallback, timeout, label],",
+    describes: "a changed scope that keeps the lease of the old one",
+  },
+  {
+    file: "packages/react/src/hooks/useIntent.ts",
+    find: "  useEffect(() => slot.hide, [slot]);",
+    replace: "",
+    describes: "a hidden Activity that keeps its intents",
+  },
+  {
+    file: "packages/react/src/hooks/internal/ConsumerSlot.ts",
+    find: "    this.settle();\n",
+    replace: "",
+    describes:
+      "a scope that changed behind a Suspense fallback and is never taken",
+  },
+  {
+    file: "packages/react/src/hooks/internal/ConsumerSlot.ts",
+    find: "    if (this.#consumer === null) {",
+    replace: "    if (this.#consumer === null || !this.#isEnding) {",
+    describes: "a screen that registers a second consumer when it shows again",
+  },
+  {
+    file: "packages/react/src/hooks/internal/ConsumerSlot.ts",
+    find: "    queueMicrotask(this.settle);\n",
+    replace: "",
+    describes:
+      "a screen that leaves behind a Suspense fallback and still takes an intent",
+  },
+  {
+    file: "packages/react/src/hooks/internal/ConsumerSlot.ts",
+    find: "    this.#isEnding = false;\n",
+    replace: "",
+    describes: "a consumer that ends because the one before it ended",
+  },
+  {
+    file: "packages/react/src/hooks/useIntent.ts",
+    find: "slot.isOpen && isReady()",
+    replace: "isReady()",
+    describes: "a screen that takes an intent in the commit that hides it",
+  },
+  {
+    file: "packages/react/src/hooks/useIntent.ts",
+    find: "  useEffect(() => slot.hide, [slot]);",
+    replace: "  useEffect(() => slot.close, [slot]);",
+    describes:
+      "an attempt that Strict Mode interrupts when a Suspense fallback goes away",
+  },
+  {
+    file: "packages/react/src/hooks/internal/ConsumerSlot.ts",
+    find: "isRunning || (!this.#isEnding && !this.#isHidden)",
+    replace: "!this.#isEnding && !this.#isHidden",
+    describes:
+      "an attempt that a neighbor interrupts while Strict Mode shows the screen again",
+  },
+  {
+    file: "packages/react/src/hooks/internal/ConsumerSlot.ts",
+    find: "(!this.#isEnding && !this.#isHidden)",
+    replace: "!this.#isHidden",
+    describes: "a screen that is gone and takes the intent whose turn is next",
+  },
+  {
+    file: "packages/react/src/hooks/internal/ConsumerSlot.ts",
+    find: "    this.#isHidden = false;\n",
+    replace: "",
+    describes: "a consumer that ends after Strict Mode mounted it again",
+  },
+  {
+    file: "packages/react/src/hooks/internal/ConsumerSlot.ts",
+    find: " && !this.#signal.aborted",
+    replace: "",
+    describes: "a hidden screen that takes an intent because it once had one",
   },
   {
     file: "packages/react/src/hooks/internal/SelectionMemo.ts",

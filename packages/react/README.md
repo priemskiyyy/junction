@@ -72,6 +72,7 @@ export const WorkspaceIntents = ({ workspaceId }: { workspaceId: string }) => {
 - After every commit the hook asks Junction to evaluate `match` and `ready` again. A consumer that starts matching takes its waiting intent, and a running attempt whose owner stops matching or being ready is interrupted at once.
 - `scope`, `fallback`, `timeout` and `name` identify the consumer. Changing one registers it anew, which interrupts its running attempt, as a new `key` would.
 - Unmounting interrupts the running attempt and aborts its signal. `commit()` refuses once the attempt is no longer current, so a handler that resolves after its screen is gone cannot navigate.
+- A Suspense fallback shown in place of the component does not unmount it: it stays the consumer, and its running attempt goes on. A hidden `<Activity>` gives the consumer back, as an unmount does, and showing it again registers it anew.
 - Nothing is registered or run during render or on the server, and delivery always waits for Junction's next scheduler turn, so Strict Mode handles an intent once.
 
 ## Observe

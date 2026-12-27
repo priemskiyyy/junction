@@ -12,6 +12,7 @@
 - Conformance suite: `testInboxStorage` waits for a storage whose writes take time.
 - Detour: a link with a `linkType` or `fromDeepLink` of its own keeps it, and its claim about deferral, over React Native's `URLSearchParams` too.
 - Expo notifications: the `category` of a press without one is `null` on Android too, where it was missing.
+- React: a Suspense fallback shown in place of a component no longer ends its `useIntent` consumer. A handler that opened something that suspends used to interrupt its own attempt, and the next intent waited as `no-consumer`.
 
 ## @priemskiyyy/junction 0.1.1 - 2026-12-14
 

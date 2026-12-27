@@ -361,27 +361,27 @@
       ]
     },
     "skill:packages/react/skills/react-intents/SKILL.md": {
-      "fingerprint": "b3d5d6da4551a525d0eb80fc47e18b07aae507d77811cd8583a1b159a88c6bb5",
+      "fingerprint": "66d3e5c5779fc834a6d0fcf6169547b3544fb950d4a8b8acd8d347a8bb64a049",
       "snapshot": {
-        "packages/react/README.md": "36323ecf3045899ea24a25809feee20fd22f151cf6a8dd95c69b73cbd5e3a7d0",
-        "packages/react/skills/react-intents/SKILL.md": "40a43b561b09272612cc4afa949de19308df127fc69105d961bf114fe9ab3de7",
+        "packages/react/README.md": "2d4b9b2c091973d30c3731d638c3110717b67a64fae79183784cc1ccca50388f",
+        "packages/react/skills/react-intents/SKILL.md": "98bf94823ec66a78831f8d8028735d23bcb8e18907d35710c5bff6e91c81af95",
         "packages/react/src/context/JunctionProvider.tsx": "5d1929a5d67a4d8fd87bbc95465ad1bdd0b86aa36df6d14be2b70229ea72395b",
         "packages/react/src/hooks/internal/useObservableValue.ts": "d39c73bdd2a76d8c74755019ebc6ea2c1919d77c170602eedfe702a99eb4dfed",
         "packages/react/src/hooks/useInbox.ts": "557f0b5b170d030a7738aef218022d3e42b9d854417525d669b957e5dd7af43c",
-        "packages/react/src/hooks/useIntent.ts": "19cfacbbcb65b49a83aaa87d7d0d8111088698b037fc87d686e3082fad54115b",
+        "packages/react/src/hooks/useIntent.ts": "3112b96fa44f0c761139dc094f34357f531ce0af39955cc0e3db656dc59453b6",
         "packages/react/src/hooks/useJunction.ts": "9f4d657b83c505a9e83b8b79ba2216b74c7da4fb624fad6e145c0e2277137ff1",
         "packages/react/src/hooks/useSourceStatus.ts": "bb7a8b83f2227d2ae492be450acee864539a0716616b645c9eff1ef394dc6000",
         "packages/react/src/types/Register.ts": "e4de0a23a71cfbe262bba0e2311e0bbb28d52d8e5913969a5b6a4cddf1824d15"
       },
-      "head": "6e65bb619c5961cea50ae6243b478ece15fdd61d",
+      "head": "e7a4c22dcd8ea2c0e84a3dec32613c4f6ca9d055",
       "outcome": "no-change",
-      "reason": "The order of imports, the notation of arrays and three equal expressions. Nothing that a skill describes changed.",
+      "reason": "How the hook closes its consumer in Strict Mode. react-intents already says that a Suspense fallback changes nothing and that Strict Mode handles an intent once",
       "evidence": [
-        "Changed: packages/react/src/context/JunctionProvider.tsx, packages/react/src/hooks/internal/useObservableValue.ts, packages/react/src/hooks/useIntent.ts, packages/react/src/hooks/useJunction.ts, packages/react/src/hooks/useSourceStatus.ts at 6e65bb619c5961cea50ae6243b478ece15fdd61d"
+        "Changed: packages/react/src/hooks/useIntent.ts at e7a4c22dcd8ea2c0e84a3dec32613c4f6ca9d055"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "75403ed719e55bfbec1288374cdad978a17c7112982090e98cb941442fa212c8",
+      "fingerprint": "2668b0fb123461cb028af37732adc3224e078865690a1288d6e8f8d66d510ace",
       "snapshot": {
         "_artifacts/domain_map.yaml": "061086daed9f23dd40ea5585fe4b10c67c17587f0be1ab2a035895b24f7241e4",
         "_artifacts/skill_spec.md": "45da4266bf02f9ce36f74f9fae295cdefba1cdd675685e2c46ca8ef324c44867",
@@ -551,21 +551,21 @@
         "packages/core/src/utils/internal/routes/prepareIntent.ts": "6194e6afbc9b16ebfaae942e85f10880458f412d553441e312519b33c09f21c0",
         "packages/core/src/utils/internal/sources/SourceLifetime.ts": "faf03c24e7743b7d98a0826234222b6c629276e9b4c1d80a758e6a7151aa10d7",
         "packages/core/src/utils/internal/storage/StorageWriter.ts": "24bb9b6f6fb78662fb28d3b2dfb371c329ff6d9e5a37d269fb25e5b2235626f1",
-        "packages/react/README.md": "36323ecf3045899ea24a25809feee20fd22f151cf6a8dd95c69b73cbd5e3a7d0",
-        "packages/react/skills/react-intents/SKILL.md": "40a43b561b09272612cc4afa949de19308df127fc69105d961bf114fe9ab3de7",
+        "packages/react/README.md": "2d4b9b2c091973d30c3731d638c3110717b67a64fae79183784cc1ccca50388f",
+        "packages/react/skills/react-intents/SKILL.md": "98bf94823ec66a78831f8d8028735d23bcb8e18907d35710c5bff6e91c81af95",
         "packages/react/src/context/JunctionProvider.tsx": "5d1929a5d67a4d8fd87bbc95465ad1bdd0b86aa36df6d14be2b70229ea72395b",
         "packages/react/src/hooks/internal/useObservableValue.ts": "d39c73bdd2a76d8c74755019ebc6ea2c1919d77c170602eedfe702a99eb4dfed",
         "packages/react/src/hooks/useInbox.ts": "557f0b5b170d030a7738aef218022d3e42b9d854417525d669b957e5dd7af43c",
-        "packages/react/src/hooks/useIntent.ts": "19cfacbbcb65b49a83aaa87d7d0d8111088698b037fc87d686e3082fad54115b",
+        "packages/react/src/hooks/useIntent.ts": "3112b96fa44f0c761139dc094f34357f531ce0af39955cc0e3db656dc59453b6",
         "packages/react/src/hooks/useJunction.ts": "9f4d657b83c505a9e83b8b79ba2216b74c7da4fb624fad6e145c0e2277137ff1",
         "packages/react/src/hooks/useSourceStatus.ts": "bb7a8b83f2227d2ae492be450acee864539a0716616b645c9eff1ef394dc6000",
         "packages/react/src/types/Register.ts": "e4de0a23a71cfbe262bba0e2311e0bbb28d52d8e5913969a5b6a4cddf1824d15"
       },
-      "head": "3970e3043a22bd53cdf4f3b52b23a2252638a835",
-      "outcome": "updated",
-      "reason": "Read each skill beside the changed code. bind-accounts names a status that Junction does not know, detour-source and expo-notifications-source name what is removed and that a missing category is null, linking-source names the link that Android keeps. The others already promised what the fixes now keep: a disposed Junction never starts again and refuses dispatches, and a commit fails once the identity changed.",
+      "head": "e7a4c22dcd8ea2c0e84a3dec32613c4f6ca9d055",
+      "outcome": "no-change",
+      "reason": "How the hook closes its consumer in Strict Mode. react-intents already says that a Suspense fallback changes nothing and that Strict Mode handles an intent once",
       "evidence": [
-        "Changed: docs/identity.md, packages/adapters/appsflyer/README.md, packages/adapters/detour/README.md, packages/adapters/detour/skills/detour-source/SKILL.md, packages/adapters/detour/src/utils/constants/detour.ts, packages/adapters/detour/src/utils/getDetourObservation.ts, packages/adapters/expo-notifications/skills/expo-notifications-source/SKILL.md, packages/adapters/expo-notifications/src/utils/getPressObservation.ts, packages/adapters/react-native/README.md, packages/adapters/react-native/skills/linking-source/SKILL.md, packages/core/skills/bind-accounts/SKILL.md, packages/core/src/testing/testInboxStorage.ts, packages/core/src/utils/Junction.ts, packages/core/src/utils/internal/execution/Attempt.ts, packages/core/src/utils/internal/identity/IdentityBinding.ts, packages/core/src/utils/internal/inbox/Inbox.ts, packages/core/src/utils/internal/sources/SourceLifetime.ts at 3970e3043a22bd53cdf4f3b52b23a2252638a835"
+        "Changed: packages/react/src/hooks/useIntent.ts at e7a4c22dcd8ea2c0e84a3dec32613c4f6ca9d055"
       ]
     },
     "source:CONTRIBUTING.md": {
@@ -715,15 +715,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "6d580e5ba47474efdfdb163fa221ff04cf9e5b7079a7a726c0fc68c1969be8f2",
+      "fingerprint": "3ec54ca60ff3f6aedf6f85a5715464dd3b8de2dbfca2fba552d8905fa1be02e3",
       "snapshot": {
-        "CHANGELOG.md": "97e1e99370f10b48ab63f30265ac12e2140a74b12f0fc72c7ea55aa4a8449dec"
+        "CHANGELOG.md": "ba037ce17ee801384e1e4b999f8e67f82bc60229ee6e57f0c5fd25d49ac2af2e"
       },
-      "head": "3970e3043a22bd53cdf4f3b52b23a2252638a835",
+      "head": "3d29eb666b2146a1d32b1de6e6db85198ec62329",
       "outcome": "updated",
-      "reason": "Read each skill beside the changed code. bind-accounts names a status that Junction does not know, detour-source and expo-notifications-source name what is removed and that a missing category is null, linking-source names the link that Android keeps. The others already promised what the fixes now keep: a disposed Junction never starts again and refuses dispatches, and a commit fails once the identity changed.",
+      "reason": "react-intents says that a Suspense fallback keeps the consumer and a hidden Activity gives it back; no other skill teaches either",
       "evidence": [
-        "Changed: CHANGELOG.md at 3970e3043a22bd53cdf4f3b52b23a2252638a835"
+        "Changed: CHANGELOG.md at 3d29eb666b2146a1d32b1de6e6db85198ec62329"
       ]
     },
     "source:README.md": {
@@ -847,15 +847,15 @@
       ]
     },
     "source:docs/verification.md": {
-      "fingerprint": "cf0bdbdbdbb8f014dfa4755dbd3c4d6fe3a8aac62dfe8bc7b38ad30588bd8181",
+      "fingerprint": "1be0264cc8ef86599674a5176638f24415273797944b1cd23ac950d3cb2d38ff",
       "snapshot": {
-        "docs/verification.md": "82a45d4b38291cfae0836b67b157bde97f82e0e04b47eea4fccf8af982038cb3"
+        "docs/verification.md": "2a4ea512770121133437890083dcf0ba8fa28dec8fc88f5b131e385ddbaacb75"
       },
-      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
-      "outcome": "no-change",
-      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "head": "3d29eb666b2146a1d32b1de6e6db85198ec62329",
+      "outcome": "updated",
+      "reason": "react-intents says that a Suspense fallback keeps the consumer and a hidden Activity gives it back; no other skill teaches either",
       "evidence": [
-        "Changed: docs/verification.md at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+        "Changed: docs/verification.md at 3d29eb666b2146a1d32b1de6e6db85198ec62329"
       ]
     },
     "source:eslint.config.js": {
@@ -1051,15 +1051,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "4d24f6f0855794020918512253983af1e3d2e3d7c0040240d9e1c83fd46a2e1e",
+      "fingerprint": "55a34a0dd34c5183c144328f0381dfb62195dc9312228eb434d87e47f03525b1",
       "snapshot": {
-        "scripts/mutants.mjs": "2a1d25ecd4e952dcc7cc3a0d7c132a676cd160f268a8d0b9dcbeaeec1a9f1541"
+        "scripts/mutants.mjs": "82010262688a723b4c5953a5c6ec439177a1773c39bdee5b82c7699daa59de89"
       },
-      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "head": "e7a4c22dcd8ea2c0e84a3dec32613c4f6ca9d055",
       "outcome": "no-change",
-      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "reason": "How the hook closes its consumer in Strict Mode. react-intents already says that a Suspense fallback changes nothing and that Strict Mode handles an intent once",
       "evidence": [
-        "Changed: scripts/mutants.mjs at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+        "Changed: scripts/mutants.mjs at e7a4c22dcd8ea2c0e84a3dec32613c4f6ca9d055"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -3619,15 +3619,15 @@
       ]
     },
     "source:packages/react/src/hooks/hooks.test.tsx": {
-      "fingerprint": "ccc0c641350c0039a973803e80098e3388445ff73c1264b76d052cfc5627de4f",
+      "fingerprint": "55562e630d4e7f0634056451631cee5c1b542cea3a300746da669d269378ad95",
       "snapshot": {
-        "packages/react/src/hooks/hooks.test.tsx": "202a3cdf282971a72df345a8043f80f9a8010e25c36c5c564bcc164aa641f64d"
+        "packages/react/src/hooks/hooks.test.tsx": "8c5fe8745fb7bddd0116c37ecc63421bdca73b4f28a1b2deaa1f286f50744a6c"
       },
-      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "head": "e7a4c22dcd8ea2c0e84a3dec32613c4f6ca9d055",
       "outcome": "no-change",
-      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "reason": "How the hook closes its consumer in Strict Mode. react-intents already says that a Suspense fallback changes nothing and that Strict Mode handles an intent once",
       "evidence": [
-        "Changed: packages/react/src/hooks/hooks.test.tsx at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+        "Changed: packages/react/src/hooks/hooks.test.tsx at e7a4c22dcd8ea2c0e84a3dec32613c4f6ca9d055"
       ]
     },
     "source:packages/react/src/hooks/internal/SelectionMemo.test.ts": {
@@ -4156,6 +4156,18 @@
       "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
       "evidence": [
         "Changed: scripts/tear.mjs at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+      ]
+    },
+    "source:packages/react/src/hooks/internal/ConsumerSlot.ts": {
+      "fingerprint": "448a943c7873ed9d761df232c24edd92f86a6170ca6966460281411614bfc84e",
+      "snapshot": {
+        "packages/react/src/hooks/internal/ConsumerSlot.ts": "69e4c1de706a6944a89f8d2a75888091353fe43b4ae43726392c46016f5df41d"
+      },
+      "head": "e7a4c22dcd8ea2c0e84a3dec32613c4f6ca9d055",
+      "outcome": "no-change",
+      "reason": "How the hook closes its consumer in Strict Mode. react-intents already says that a Suspense fallback changes nothing and that Strict Mode handles an intent once",
+      "evidence": [
+        "Changed: packages/react/src/hooks/internal/ConsumerSlot.ts at e7a4c22dcd8ea2c0e84a3dec32613c4f6ca9d055"
       ]
     }
   }
