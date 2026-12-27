@@ -202,6 +202,7 @@ export const logPurchase = (documentId: string) =>
 - `native` is the module you passed, typed as react-native-appsflyer's own. Calls on it bypass Junction.
 - react-native-appsflyer 7 requires React Native's New Architecture and throws at import without it. A build without the `RNAppsFlyer` native module also throws when the package is imported, before any source exists.
 - `dispose()` calls `unregisterDeepLinkListener()`, which exists on Android only. On iOS it rejects in JavaScript, the source contains the rejection, AppsFlyer keeps the callback and Junction ignores what it delivers.
+- AppsFlyer holds one deep link listener, and `dispose()` takes away whichever it holds by then. Dispose a Junction before you start the next one, or the new one hears nothing.
 - A Junction holds one source over the `appsflyer` feed; a second throws `INVALID_CONFIGURATION`.
 
 ## Common Mistakes
