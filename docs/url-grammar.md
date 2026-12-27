@@ -33,6 +33,8 @@ Custom schemes are written as they arrive: `myapp://documents/:id` (host `docume
 | a segment that decodes to `.` or `..`                          | a dot segment, so `%2e%2e` cannot climb a path               |
 | a segment that decodes to hold `/`, `\` or a control character | an encoded separator, so `%2F` cannot create another segment |
 
+A control character is U+0000 to U+001F or U+007F to U+009F, so `%0A` and `%C2%85` both refuse a path. A query value may hold any character once it is decoded, a line break or a `/` too: it is text, and the intent's schema says what it may be.
+
 A refused URL is `rejected` with `invalid-url` when its source has URL routes, and the issue names the rule it broke.
 
 ## Matching

@@ -188,6 +188,11 @@ test.each([
   ["https://a.com/documents/a%5Cb"],
   ["https://a.com/documents/a%00b"],
   ["https://a.com/documents/a%0Ab"],
+  ["https://a.com/documents/a%1Fb"],
+  ["https://a.com/documents/a%7Fb"],
+  ["https://a.com/documents/a%C2%80b"],
+  ["https://a.com/documents/a%C2%85b"],
+  ["https://a.com/documents/a%c2%9fb"],
 ])(
   "an encoded separator or control character in a segment is refused: %s",
   (raw) => {
@@ -196,6 +201,22 @@ test.each([
     );
   },
 );
+
+test("the characters beside the control characters stay text: a space, a tilde and a no-break space", () => {
+  expect(getUrl("https://a.com/documents/a%20b%7Ec%C2%A0d").segments).toEqual([
+    "documents",
+    "a b~c\u00a0d",
+  ]);
+});
+
+test("a query value holds what a path segment may not, so a prefilled text keeps its lines", () => {
+  expect(
+    getUrl("https://a.com/?text=one%0Atwo%C2%85three&path=a%2Fb").query,
+  ).toEqual([
+    ["text", "one\ntwo\u0085three"],
+    ["path", "a/b"],
+  ]);
+});
 
 test("a URL longer than 8 KiB is refused before it is parsed, and one at the limit is not", () => {
   const prefix = "https://a.com/";

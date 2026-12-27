@@ -354,6 +354,12 @@ export const mutants = [
     describes: "an encoded separator smuggled into a route parameter",
   },
   {
+    file: "packages/core/src/utils/internal/url/isControlCharacter.ts",
+    find: "(code >= 0x7f && code <= 0x9f)",
+    replace: "code === 0x7f",
+    describes: "a control character of the second block that a link may hold",
+  },
+  {
     file: "packages/core/src/utils/internal/payload/getCanonicalValue.ts",
     find: "  if (!Array.isArray(value) && !isPlainObject(value)) {",
     replace: "  if (false) {",
