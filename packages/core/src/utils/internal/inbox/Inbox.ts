@@ -268,7 +268,8 @@ export class Inbox {
       };
     }
 
-    const expiresAt = candidate.timestamp + prepared.definition.expires.in;
+    const timestamp = candidate.timestamp - candidate.age;
+    const expiresAt = timestamp + prepared.definition.expires.in;
 
     if (expiresAt <= this.#now()) {
       return {
@@ -305,7 +306,7 @@ export class Inbox {
       definition: prepared.definition,
       payload: prepared.payload,
       size: prepared.size,
-      timestamp: candidate.timestamp,
+      timestamp,
       expiresAt,
       provenance: candidate.provenance,
       binding: getBinding({

@@ -45,12 +45,27 @@ export const pushPresses = (sdk: PushSdk): IncomingSource<Press, PushSdk> => ({
 
 - `name` names the adapter in diagnostics. `native` is the SDK, typed as your own, which `junction.source(key).native` returns. `resource` is the exclusive native feed it listens to, or `null`: two sources of one Junction may not claim the same one.
 - `attach(sink)` is called once by `start()`, synchronously. It installs the listener before it returns, so an SDK that needs its listener early gets it, and it may push or fail from inside `attach`: what it pushes is admitted, and what it reports shows on the status, once it returns.
-- `sink.push(observation)` answers with the admission. An observation is `{ input, deferred?, interaction? }`: the input under the provider's own names, the provider's claim about deferral, and an occurrence key when the provider documents one.
+- `sink.push(observation)` answers with the admission. An observation is `{ input, deferred?, age?, interaction? }`: the input under the provider's own names, the provider's claim about deferral, how old it is when the source knows, and an occurrence key when the provider documents one.
 - `sink.fail(error)` reports a provider error on the source's status and keeps it attached.
-- `initial()` is the launch read: the entry point that launched the app, as an observation, `null` for none, a throw for a failed read. Junction calls it once, after the listener exists, stamps the receipt when the read starts, and times it out with `timeout.initial`; a late answer is still admitted, as the launch.
+- `initial()` is the launch read: the entry point that launched the app, as an observation, `null` for none, a throw for a failed read. Junction calls it once, after the listener exists, counts the deadline from the moment the read starts unless the observation claims an `age`, and times it out with `timeout.initial`; a late answer is still admitted, as the launch.
 - `dispose()` removes every listener `attach` installed. It never shuts the SDK down, and Junction ignores whatever arrives after it anyway.
 
-A breach of the contract is contained: an `attach` that throws or answers something other than an attachment fails that source alone, a launch read that answers something other than an observation fails the read, a push that is not an observation, or whose fields throw when read, is refused as `invalid-input`, and a `deferred` that is not a boolean is kept as no claim.
+A breach of the contract is contained: an `attach` that throws or answers something other than an attachment fails that source alone, a launch read that answers something other than an observation fails the read, a push that is not an observation, or whose fields throw when read, is refused as `invalid-input`, and a `deferred` that is not a boolean, or an `age` that is not a finite number, is kept as no claim.
+
+## When it came
+
+An intent's deadline counts from the moment its entry point came. Junction takes the push for that moment, and the start of a launch read, so a slow read never earns a fresher deadline. A source that knows better says so with `age`, the milliseconds since it came, counted back from the push or from the answer of the launch read:
+
+<!-- snippet: fragment -->
+
+```ts
+sink.push({ input: press, age: Date.now() - press.pressedAt });
+```
+
+- A launch read that waits for something, such as Android's activity or a provider that mounts later, answers `age: 0`: the link came with the answer. Without it, a link that comes more than its `expires.in` after the read began is refused as `expired`.
+- An age past the intent's `expires.in` is `rejected` as `expired`, and a negative one counts as `0`, so a claim never gives a link more than its whole lifetime.
+- It is a duration, so it needs no clock of Junction's. Take both moments from the same clock: a provider's server time and the phone's `Date.now()` can be minutes apart.
+- It says nothing about the occurrence: a replay with the same interaction key is a duplicate at any age.
 
 ## The rules
 

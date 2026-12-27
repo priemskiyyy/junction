@@ -21,7 +21,7 @@ import type { SourceObservation } from "src/types/SourceObservation";
  * ```
  */
 export type SourceAttachment<TInput> = {
-  /** The launch snapshot, as an observation that may claim deferral or an occurrence: `null` for an empty launch; a throw is a failed read. */
+  /** The launch snapshot, as an observation that may claim deferral, an age or an occurrence: `null` for an empty launch; a throw is a failed read. */
   initial?:
     | (() =>
         | SourceObservation<TInput>

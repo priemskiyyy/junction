@@ -43,7 +43,8 @@ export const linking = <TSdk extends LinkingLike>({
           return null;
         }
 
-        return { input: { url } };
+        // On Android a read that begins without an activity waits for one, so the link comes with the answer.
+        return { input: { url }, age: 0 };
       },
       dispose: () => subscription.remove(),
     };

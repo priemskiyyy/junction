@@ -152,7 +152,11 @@ export class SourceLifetime {
       0,
     )) {
       admission.resolve(
-        this.#contain(observation, { timestamp, initial: false }),
+        this.#contain(observation, {
+          timestamp,
+          startedAt: timestamp,
+          initial: false,
+        }),
       );
     }
 
@@ -218,7 +222,11 @@ export class SourceLifetime {
       }
 
       return Promise.resolve(
-        this.#contain(observation, { timestamp, initial: false }),
+        this.#contain(observation, {
+          timestamp,
+          startedAt: timestamp,
+          initial: false,
+        }),
       );
     },
     fail: (error: unknown) => {
@@ -252,8 +260,7 @@ export class SourceLifetime {
   });
 
   #readInitial(read: NonNullable<SourceAttachment<unknown>["initial"]>) {
-    // The receipt is stamped when the read starts, so a slow read never earns a fresher deadline.
-    const timestamp = this.#now();
+    const startedAt = this.#now();
 
     let settled = false;
 
@@ -301,7 +308,11 @@ export class SourceLifetime {
           return;
         }
 
-        this.#contain(observation, { timestamp, initial: true });
+        this.#contain(observation, {
+          timestamp: this.#now(),
+          startedAt,
+          initial: true,
+        });
 
         this.#setInitial({ initial: "received", late, failure: null });
       },

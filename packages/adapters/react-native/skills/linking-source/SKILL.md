@@ -126,6 +126,7 @@ if (links?.initial === "failed") {
 | outlives `timeout.initial`     | `timed-out`       | The URL is still admitted as the launch when it resolves        |
 
 - A link that brings a backgrounded app forward is a live `url` event, with `provenance.initial: false`.
+- On Android a launch read that begins without an activity, as in a background task, waits until there is one. The source pushes the launch URL with `age: 0`, so its deadline counts from the answer and not from the background task.
 - Linking never sees a deferred link, one opened before the app was installed, so `provenance.deferred` is always `null`. Use a provider source for deferred links.
 
 ### Expect every open to be a new intent

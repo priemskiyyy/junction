@@ -6,5 +6,6 @@ export type Candidate = {
   prepared: Extract<PreparedIntent, { kind: "PREPARED" }>;
   provenance: IntentProvenance;
   timestamp: number;
+  age: number;
   interaction: string | null;
 };

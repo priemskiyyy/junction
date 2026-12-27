@@ -172,7 +172,7 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/sources/SourceLifetime.ts",
-    find: "      admission.resolve(\n        this.#contain(observation, { timestamp, initial: false }),\n      );\n    }\n\n    // A listener that heard",
+    find: "      admission.resolve(\n        this.#contain(observation, {\n          timestamp,\n          startedAt: timestamp,\n          initial: false,\n        }),\n      );\n    }\n\n    // A listener that heard",
     replace:
       "      admission.resolve(\n        SILENCED,\n      );\n    }\n\n    // A listener that heard",
     describes: "a link pushed while its source attaches, lost",
@@ -390,6 +390,63 @@ export const mutants = [
     find: "  useLayoutEffect(() => {\n    junction.refresh();\n  });",
     replace: "",
     describes: "a consumer's changed match or ready never evaluated again",
+  },
+  {
+    file: "packages/core/src/utils/Junction.ts",
+    find: "age === null ? receipt.startedAt : receipt.timestamp",
+    replace: "receipt.startedAt",
+    describes:
+      "a launch read that waited, counted from its start whatever it says",
+  },
+  {
+    file: "packages/core/src/utils/Junction.ts",
+    find: "age === null ? receipt.startedAt : receipt.timestamp",
+    replace: "receipt.timestamp",
+    describes: "a slow launch read that earns a fresher deadline",
+  },
+  {
+    file: "packages/core/src/utils/internal/inbox/Inbox.ts",
+    find: "candidate.timestamp - candidate.age",
+    replace: "candidate.timestamp",
+    describes: "an old link that lives as long as a new one",
+  },
+  {
+    file: "packages/core/src/utils/Junction.ts",
+    find: "      timestamp: Math.max(candidate.timestamp, this.#checkpoint),",
+    replace:
+      "      timestamp: Math.max(candidate.timestamp - candidate.age, this.#checkpoint) + candidate.age,",
+    describes: "an old link made younger by the clock of the storage",
+  },
+  {
+    file: "packages/core/src/utils/internal/sources/getClaimedAge.ts",
+    find: "  return Math.max(age, 0);",
+    replace: "  return age;",
+    describes: "a link that comes from the future and lives longer",
+  },
+  {
+    file: "packages/core/src/utils/internal/sources/getClaimedAge.ts",
+    find: " || !Number.isFinite(age)",
+    replace: "",
+    describes: "an age that is no number written into a deadline",
+  },
+  {
+    file: "packages/core/src/utils/internal/sources/SourceLifetime.ts",
+    find: "        this.#contain(observation, {\n          timestamp,\n          startedAt: timestamp,\n          initial: false,\n        }),\n      );\n    }\n\n    // A listener that heard",
+    replace:
+      "        this.#contain(observation, {\n          timestamp: this.#now(),\n          startedAt: timestamp,\n          initial: false,\n        }),\n      );\n    }\n\n    // A listener that heard",
+    describes: "an age counted from the end of attach",
+  },
+  {
+    file: "packages/adapters/react-native/src/linking.ts",
+    find: "{ input: { url }, age: 0 }",
+    replace: "{ input: { url } }",
+    describes: "a link refused because a background task began the read",
+  },
+  {
+    file: "packages/adapters/detour/src/detour.ts",
+    find: ", age: 0 }",
+    replace: " }",
+    describes: "a Detour link refused because its provider mounted late",
   },
   {
     file: "packages/adapters/react-native/src/linking.ts",

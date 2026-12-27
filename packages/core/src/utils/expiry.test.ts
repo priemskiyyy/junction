@@ -172,6 +172,48 @@ test.each([
   },
 );
 
+test("a link that says how old it is has only the rest of its lifetime, and one past it is refused as expired", async () => {
+  const { junction, links } = start();
+  const input = { url: "myapp://announcements/a-1" };
+
+  await expect(links.emit({ input, age: 599_999 })).resolves.toMatchObject({
+    status: "accepted",
+  });
+  await expect(links.emit({ input, age: 600_000 })).resolves.toMatchObject({
+    status: "rejected",
+    reason: "expired",
+    retryable: false,
+  });
+  await vi.advanceTimersByTimeAsync(0);
+
+  expect(junction.inbox.get()).toMatchObject([
+    { timestamp: 400_001, expires: { at: 1_000_001 } },
+  ]);
+
+  await vi.advanceTimersByTimeAsync(1);
+
+  expect(junction.inbox.get()).toEqual([]);
+});
+
+test("an age is counted back from Junction's time, so a wall clock set back in between neither expires the link nor grows its lifetime", async () => {
+  const { junction, links } = start();
+
+  const observation = {
+    input: { url: "myapp://announcements/a-1" },
+    age: 60_000,
+  };
+
+  await links.emit(observation);
+  vi.setSystemTime(500_000);
+  await links.emit(observation);
+  await vi.advanceTimersByTimeAsync(0);
+
+  expect(junction.inbox.get()).toMatchObject([
+    { timestamp: 940_000, expires: { at: 1_540_000 } },
+    { timestamp: 940_000, expires: { at: 1_540_000 } },
+  ]);
+});
+
 test("a wall clock set backwards never moves Junction's time back: each deadline stays where it was, and comes due once its lifetime has passed", async () => {
   const { junction } = start();
 

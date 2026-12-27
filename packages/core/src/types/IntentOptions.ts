@@ -12,7 +12,7 @@ import type { StandardSchema } from "src/types/StandardSchema";
 export type IntentOptions<TPayload> = {
   /** Makes the intent account-bound: to the account a function names from the payload, or else to the one signed in when it is accepted, or at its first attempt while nobody is. */
   account?: true | ((payload: TPayload) => string | undefined);
-  /** How long an accepted intent may wait, from its receipt: 10 minutes by default. */
+  /** How long an accepted intent may wait, from its receipt or from when its source says it came: 10 minutes by default. */
   expires?: { in: number } | undefined;
   /** How many attempts it may take: 3 by default, from 1 to 10. */
   attempts?: number | undefined;

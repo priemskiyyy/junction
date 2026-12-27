@@ -33,13 +33,13 @@ What the schema produces is copied into a canonical payload before anything else
 
 ## Options
 
-| Option                | Default     | Meaning                                                                                                                                                                                                                 |
-| --------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `account`             | public      | A function returns the account the payload targets; without a target, as with `true`, the intent binds to whoever is signed in when it is accepted, or at its first attempt while nobody is. See [Identity](/identity). |
-| `expires: { in }`     | 10 minutes  | How long an accepted intent may wait, from when it was received, up to 2 147 483 647 milliseconds (about 24.8 days, the longest timer delay). Past it, the intent ends expired, even mid-attempt.                       |
-| `attempts`            | 3           | How many attempts it may take, from 1 to 10. A handler asking for another attempt past the last one fails the intent with `ATTEMPTS_EXHAUSTED`.                                                                         |
-| `version`             | 1           | The payload's version. A stored intent of another version is quarantined when it is restored, never migrated.                                                                                                           |
-| `persist: { schema }` | memory only | Keeps accepted intents across restarts. `schema` validates a stored payload when it comes back. See [Persistence](/persistence).                                                                                        |
+| Option                | Default     | Meaning                                                                                                                                                                                                                               |
+| --------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `account`             | public      | A function returns the account the payload targets; without a target, as with `true`, the intent binds to whoever is signed in when it is accepted, or at its first attempt while nobody is. See [Identity](/identity).               |
+| `expires: { in }`     | 10 minutes  | How long an accepted intent may wait, from when it was received, or came if its source knows better, up to 2 147 483 647 milliseconds (about 24.8 days, the longest timer delay). Past it, the intent ends expired, even mid-attempt. |
+| `attempts`            | 3           | How many attempts it may take, from 1 to 10. A handler asking for another attempt past the last one fails the intent with `ATTEMPTS_EXHAUSTED`.                                                                                       |
+| `version`             | 1           | The payload's version. A stored intent of another version is quarantined when it is restored, never migrated.                                                                                                                         |
+| `persist: { schema }` | memory only | Keeps accepted intents across restarts. `schema` validates a stored payload when it comes back. See [Persistence](/persistence).                                                                                                      |
 
 An account selector's answer comes from the payload, so it is checked like any value from outside: an account id is a string of 1 to 160 characters, and anything else refuses the intent as `invalid-payload`.
 

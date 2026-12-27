@@ -42,7 +42,7 @@ The inbox holds at most 32 open intents and 256 KiB of payload. Past either, an 
 
 ## Expiry
 
-Every intent has a deadline, 10 minutes after it was received unless its definition says otherwise. Past it, a waiting intent ends expired, and a running one is invalidated and ends expired once its handler settles. A retry never extends a deadline, and neither does a wall clock set back: Junction time moves only with the wall clock's forward steps, so it never runs back and never stops.
+Every intent has a deadline, 10 minutes after it was received unless its definition says otherwise. A source that knows how long ago the link came [says so](/writing-a-source#when-it-came), and the deadline counts from then. Past it, a waiting intent ends expired, and a running one is invalidated and ends expired once its handler settles. A retry never extends a deadline, and neither does a wall clock set back: Junction time moves only with the wall clock's forward steps, so it never runs back and never stops.
 
 ## Recovery
 

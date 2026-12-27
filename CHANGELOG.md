@@ -11,6 +11,9 @@
 - Core: the launch read of an attachment is called with its object, as its `dispose` is, so a class works.
 - Core: a path segment that decodes to a control character from U+0080 to U+009F refuses its URL, as every other control character does. `%C2%85` used to pass.
 - Core: an encoded colon in a URL pattern is text. `/people/%3Ame` was taken for a parameter and matched every segment; it matches `:me` alone, as its type always said. A pattern that encodes a part of a parameter's name, such as `/:i%64`, is misconfiguration.
+- Core: a source can say how old its observation is with the optional `age`, in milliseconds, and the intent's deadline and `timestamp` count from then. Without it nothing changes: a push counts from the push, and a launch read from its start.
+- React Native Linking: a launch link counts from the answer of `getInitialURL()`. On Android a read that a background task began waits for an activity, and a link tapped more than `expires.in` later was refused as `expired`.
+- Detour: a launch link counts from the moment the provider hands it on, as a live one does. A `DetourProvider` that mounted late made it expire.
 - Conformance suite: `testInboxStorage` waits for a storage whose writes take time.
 - Detour: a link with a `linkType` or `fromDeepLink` of its own keeps it, and its claim about deferral, over React Native's `URLSearchParams` too.
 - Expo notifications: the `category` of a press without one is `null` on Android too, where it was missing.

@@ -39,7 +39,8 @@ export const detour = <TSdk extends DetourLike>({
           return null;
         }
 
-        return getDetourObservation(url);
+        // The read waits for the provider to mount and to resolve, so the link comes with the answer, as it does for the listener.
+        return { ...getDetourObservation(url), age: 0 };
       },
       dispose: () => subscription.remove(),
     };
