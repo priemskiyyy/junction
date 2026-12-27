@@ -41,6 +41,7 @@ A refused URL is `rejected` with `invalid-url` when its source has URL routes, a
 
 - Literal segments compare case-sensitively, after decoding.
 - A `:name` segment captures one nonempty segment. A parameter is always a whole segment: `doc-:id` is misconfiguration.
+- An encoded colon in a pattern is text and never a parameter: `/people/%3Ame` matches the one segment `:me`, however the URL writes it, and `params` holds nothing for it.
 - The number of segments must be equal, so a trailing slash is a different path: `/documents/42/` matches `/documents/:id/`, never `/documents/:id`.
 - The root path is the same with or without its slash.
 

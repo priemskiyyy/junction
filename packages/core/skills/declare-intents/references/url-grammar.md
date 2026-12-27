@@ -35,6 +35,7 @@ A refused URL is `rejected` with `invalid-url` when its source has URL routes an
 
 - Literal segments compare case-sensitively, after decoding.
 - A `:name` segment captures one nonempty segment. A name holds letters, digits and underscores, and starts with a letter or an underscore.
+- An encoded colon in a pattern is text and never a parameter: `/people/%3Ame` matches the one segment `:me`, however the URL writes it.
 - The number of segments must be equal, so a trailing slash makes a different path.
 - The root path is the same with or without its slash.
 - Hosts and ports compare exactly after lowercasing and default-port removal; there are no wildcards, so declare one route per host.

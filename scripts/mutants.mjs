@@ -360,6 +360,12 @@ export const mutants = [
     describes: "a control character of the second block that a link may hold",
   },
   {
+    file: "packages/core/src/utils/internal/url/parsePattern.ts",
+    find: 'const raw = written[index] ?? "";',
+    replace: "const raw = segment;",
+    describes: "an encoded colon in a pattern taken for a parameter",
+  },
+  {
     file: "packages/core/src/utils/internal/payload/getCanonicalValue.ts",
     find: "  if (!Array.isArray(value) && !isPlainObject(value)) {",
     replace: "  if (false) {",

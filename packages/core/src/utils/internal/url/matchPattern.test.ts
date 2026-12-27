@@ -1,3 +1,4 @@
+import fc from "fast-check";
 import { matchPattern } from "src/utils/internal/url/matchPattern";
 import { parsePattern } from "src/utils/internal/url/parsePattern";
 import { parseUrl } from "src/utils/internal/url/parseUrl";
@@ -81,4 +82,30 @@ test("a pattern that ends in a slash matches the URLs that end in one, and only 
   });
   expect(match("https://www.example.com/invite/abc", invite)).toBeNull();
   expect(match("https://www.example.com/invite/abc/", DOCUMENT)).toBeNull();
+});
+
+test("an encoded colon in a pattern matches only the text it stands for, however the URL writes it", () => {
+  const own = parsePattern("own", "myapp://people/%3Ame");
+
+  expect(match("myapp://people/:me", own)).toEqual({});
+  expect(match("myapp://people/%3Ame", own)).toEqual({});
+  expect(match("myapp://people/%3ame", own)).toEqual({});
+  expect(match("myapp://people/ada", own)).toBeNull();
+  expect(match("myapp://people/me", own)).toBeNull();
+});
+
+test("a text that encodeURIComponent writes into a pattern is that text and no other: no parameter, no second segment", () => {
+  fc.assert(
+    fc.property(fc.string({ minLength: 1, unit: "grapheme" }), (text) => {
+      const url = `myapp://people/${encodeURIComponent(text)}`;
+
+      fc.pre(text !== "ada" && parseUrl(url).kind === "PARSED");
+
+      const pattern = parsePattern("own", url);
+
+      expect(match(url, pattern)).toEqual({});
+      expect(match("myapp://people/ada", pattern)).toBeNull();
+    }),
+    { examples: [[":me"], [":"], ["a:b"]] },
+  );
 });
