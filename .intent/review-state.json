@@ -361,27 +361,27 @@
       ]
     },
     "skill:packages/react/skills/react-intents/SKILL.md": {
-      "fingerprint": "67cf94989ae2b0836daffe8f977ae47a26956c04573fbfcdd401c737ded13a33",
+      "fingerprint": "66d3e5c5779fc834a6d0fcf6169547b3544fb950d4a8b8acd8d347a8bb64a049",
       "snapshot": {
         "packages/react/README.md": "2d4b9b2c091973d30c3731d638c3110717b67a64fae79183784cc1ccca50388f",
         "packages/react/skills/react-intents/SKILL.md": "98bf94823ec66a78831f8d8028735d23bcb8e18907d35710c5bff6e91c81af95",
         "packages/react/src/context/JunctionProvider.tsx": "5d1929a5d67a4d8fd87bbc95465ad1bdd0b86aa36df6d14be2b70229ea72395b",
         "packages/react/src/hooks/internal/useObservableValue.ts": "d39c73bdd2a76d8c74755019ebc6ea2c1919d77c170602eedfe702a99eb4dfed",
         "packages/react/src/hooks/useInbox.ts": "557f0b5b170d030a7738aef218022d3e42b9d854417525d669b957e5dd7af43c",
-        "packages/react/src/hooks/useIntent.ts": "4b9441288e69a9bc481b2c1797682267b9e7be49f6e09b25c74dd7ee8c58d752",
+        "packages/react/src/hooks/useIntent.ts": "3112b96fa44f0c761139dc094f34357f531ce0af39955cc0e3db656dc59453b6",
         "packages/react/src/hooks/useJunction.ts": "9f4d657b83c505a9e83b8b79ba2216b74c7da4fb624fad6e145c0e2277137ff1",
         "packages/react/src/hooks/useSourceStatus.ts": "bb7a8b83f2227d2ae492be450acee864539a0716616b645c9eff1ef394dc6000",
         "packages/react/src/types/Register.ts": "e4de0a23a71cfbe262bba0e2311e0bbb28d52d8e5913969a5b6a4cddf1824d15"
       },
-      "head": "3d29eb666b2146a1d32b1de6e6db85198ec62329",
-      "outcome": "updated",
-      "reason": "react-intents says that a Suspense fallback keeps the consumer and a hidden Activity gives it back; no other skill teaches either",
+      "head": "e7a4c22dcd8ea2c0e84a3dec32613c4f6ca9d055",
+      "outcome": "no-change",
+      "reason": "How the hook closes its consumer in Strict Mode. react-intents already says that a Suspense fallback changes nothing and that Strict Mode handles an intent once",
       "evidence": [
-        "Changed: packages/react/README.md, packages/react/skills/react-intents/SKILL.md, packages/react/src/hooks/useIntent.ts at 3d29eb666b2146a1d32b1de6e6db85198ec62329"
+        "Changed: packages/react/src/hooks/useIntent.ts at e7a4c22dcd8ea2c0e84a3dec32613c4f6ca9d055"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "8f5b24ceb058c8e49f8a1ee4db297d11cad29d06d9da7300552fc4a02a5297ad",
+      "fingerprint": "2668b0fb123461cb028af37732adc3224e078865690a1288d6e8f8d66d510ace",
       "snapshot": {
         "_artifacts/domain_map.yaml": "061086daed9f23dd40ea5585fe4b10c67c17587f0be1ab2a035895b24f7241e4",
         "_artifacts/skill_spec.md": "45da4266bf02f9ce36f74f9fae295cdefba1cdd675685e2c46ca8ef324c44867",
@@ -556,16 +556,16 @@
         "packages/react/src/context/JunctionProvider.tsx": "5d1929a5d67a4d8fd87bbc95465ad1bdd0b86aa36df6d14be2b70229ea72395b",
         "packages/react/src/hooks/internal/useObservableValue.ts": "d39c73bdd2a76d8c74755019ebc6ea2c1919d77c170602eedfe702a99eb4dfed",
         "packages/react/src/hooks/useInbox.ts": "557f0b5b170d030a7738aef218022d3e42b9d854417525d669b957e5dd7af43c",
-        "packages/react/src/hooks/useIntent.ts": "4b9441288e69a9bc481b2c1797682267b9e7be49f6e09b25c74dd7ee8c58d752",
+        "packages/react/src/hooks/useIntent.ts": "3112b96fa44f0c761139dc094f34357f531ce0af39955cc0e3db656dc59453b6",
         "packages/react/src/hooks/useJunction.ts": "9f4d657b83c505a9e83b8b79ba2216b74c7da4fb624fad6e145c0e2277137ff1",
         "packages/react/src/hooks/useSourceStatus.ts": "bb7a8b83f2227d2ae492be450acee864539a0716616b645c9eff1ef394dc6000",
         "packages/react/src/types/Register.ts": "e4de0a23a71cfbe262bba0e2311e0bbb28d52d8e5913969a5b6a4cddf1824d15"
       },
-      "head": "3d29eb666b2146a1d32b1de6e6db85198ec62329",
-      "outcome": "updated",
-      "reason": "react-intents says that a Suspense fallback keeps the consumer and a hidden Activity gives it back; no other skill teaches either",
+      "head": "e7a4c22dcd8ea2c0e84a3dec32613c4f6ca9d055",
+      "outcome": "no-change",
+      "reason": "How the hook closes its consumer in Strict Mode. react-intents already says that a Suspense fallback changes nothing and that Strict Mode handles an intent once",
       "evidence": [
-        "Changed: packages/react/README.md, packages/react/skills/react-intents/SKILL.md, packages/react/src/hooks/useIntent.ts at 3d29eb666b2146a1d32b1de6e6db85198ec62329"
+        "Changed: packages/react/src/hooks/useIntent.ts at e7a4c22dcd8ea2c0e84a3dec32613c4f6ca9d055"
       ]
     },
     "source:CONTRIBUTING.md": {
@@ -1051,15 +1051,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "74828962d5c703da8598bad80b794db6cff439cc9bf42dd4224c2150be420e48",
+      "fingerprint": "55a34a0dd34c5183c144328f0381dfb62195dc9312228eb434d87e47f03525b1",
       "snapshot": {
-        "scripts/mutants.mjs": "be3b8a3e5a10887c2b8eb8a9fd23adbb14eec954835caae4246c74df506ef043"
+        "scripts/mutants.mjs": "82010262688a723b4c5953a5c6ec439177a1773c39bdee5b82c7699daa59de89"
       },
-      "head": "3d29eb666b2146a1d32b1de6e6db85198ec62329",
-      "outcome": "updated",
-      "reason": "react-intents says that a Suspense fallback keeps the consumer and a hidden Activity gives it back; no other skill teaches either",
+      "head": "e7a4c22dcd8ea2c0e84a3dec32613c4f6ca9d055",
+      "outcome": "no-change",
+      "reason": "How the hook closes its consumer in Strict Mode. react-intents already says that a Suspense fallback changes nothing and that Strict Mode handles an intent once",
       "evidence": [
-        "Changed: scripts/mutants.mjs at 3d29eb666b2146a1d32b1de6e6db85198ec62329"
+        "Changed: scripts/mutants.mjs at e7a4c22dcd8ea2c0e84a3dec32613c4f6ca9d055"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -3619,15 +3619,15 @@
       ]
     },
     "source:packages/react/src/hooks/hooks.test.tsx": {
-      "fingerprint": "68077327ad741c945e6c835f8961f1defca5ee4423ecad14088fc92c2da71ad6",
+      "fingerprint": "55562e630d4e7f0634056451631cee5c1b542cea3a300746da669d269378ad95",
       "snapshot": {
-        "packages/react/src/hooks/hooks.test.tsx": "3c74027181e3a6a17c30bbfee4c682de0e2d419503ed8efc74b977ea0f8ca811"
+        "packages/react/src/hooks/hooks.test.tsx": "8c5fe8745fb7bddd0116c37ecc63421bdca73b4f28a1b2deaa1f286f50744a6c"
       },
-      "head": "3d29eb666b2146a1d32b1de6e6db85198ec62329",
-      "outcome": "updated",
-      "reason": "react-intents says that a Suspense fallback keeps the consumer and a hidden Activity gives it back; no other skill teaches either",
+      "head": "e7a4c22dcd8ea2c0e84a3dec32613c4f6ca9d055",
+      "outcome": "no-change",
+      "reason": "How the hook closes its consumer in Strict Mode. react-intents already says that a Suspense fallback changes nothing and that Strict Mode handles an intent once",
       "evidence": [
-        "Changed: packages/react/src/hooks/hooks.test.tsx at 3d29eb666b2146a1d32b1de6e6db85198ec62329"
+        "Changed: packages/react/src/hooks/hooks.test.tsx at e7a4c22dcd8ea2c0e84a3dec32613c4f6ca9d055"
       ]
     },
     "source:packages/react/src/hooks/internal/SelectionMemo.test.ts": {
@@ -4159,15 +4159,15 @@
       ]
     },
     "source:packages/react/src/hooks/internal/ConsumerSlot.ts": {
-      "fingerprint": "15235bc1de120d0272eda9d15853be9759c048e29a27fb97eca040d1863cb581",
+      "fingerprint": "448a943c7873ed9d761df232c24edd92f86a6170ca6966460281411614bfc84e",
       "snapshot": {
-        "packages/react/src/hooks/internal/ConsumerSlot.ts": "3444121d50b1a343cdd08b88c78f99ec849b9a1fe86491154a65b84c113fd81d"
+        "packages/react/src/hooks/internal/ConsumerSlot.ts": "69e4c1de706a6944a89f8d2a75888091353fe43b4ae43726392c46016f5df41d"
       },
-      "head": "3d29eb666b2146a1d32b1de6e6db85198ec62329",
-      "outcome": "updated",
-      "reason": "react-intents says that a Suspense fallback keeps the consumer and a hidden Activity gives it back; no other skill teaches either",
+      "head": "e7a4c22dcd8ea2c0e84a3dec32613c4f6ca9d055",
+      "outcome": "no-change",
+      "reason": "How the hook closes its consumer in Strict Mode. react-intents already says that a Suspense fallback changes nothing and that Strict Mode handles an intent once",
       "evidence": [
-        "Changed: packages/react/src/hooks/internal/ConsumerSlot.ts at 3d29eb666b2146a1d32b1de6e6db85198ec62329"
+        "Changed: packages/react/src/hooks/internal/ConsumerSlot.ts at e7a4c22dcd8ea2c0e84a3dec32613c4f6ca9d055"
       ]
     }
   }
