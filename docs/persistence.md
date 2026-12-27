@@ -44,7 +44,7 @@ While the last write is unconfirmed, persistent intents wait with `storage` inst
 
 ## What a restart restores
 
-`start()` reads the storage while the sources attach. What arrives meanwhile waits for the stored inbox, keeping its receipt time, and is admitted after it. A receipt stamped before the storage restored, a launch read that lands later included, is clamped to the stored clock, so a clock set back never expires the link that opened the app.
+`start()` reads the storage while the sources attach. What arrives meanwhile waits for the stored inbox, keeping its receipt time, and is admitted after it. A receipt stamped before the storage restored, a launch read that lands later included, is clamped to the stored clock, so a clock set back never expires the link that opened the app. An age its source claims is taken off after that.
 
 - A waiting intent comes back waiting, with its id, payload, account and deadline.
 - An intent whose lease was stored comes back `interrupted` with `PROCESS_RESTARTED`: its effect may have happened, so Junction never replays it, and `retry(id)` is your call.

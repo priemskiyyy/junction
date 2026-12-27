@@ -174,6 +174,99 @@ test("a launch read that lands after its timeout is still admitted, with the rec
   ]);
 });
 
+test.each([
+  { claim: "an age of 0", age: 0, timestamp: 4_600_000 },
+  { claim: "an age of a minute", age: 60_000, timestamp: 4_540_000 },
+  { claim: "an age from the future", age: -5_000, timestamp: 4_600_000 },
+])(
+  "a launch read that waited an hour and claims $claim counts from its answer, and its link is not refused as expired",
+  async ({ age, timestamp }) => {
+    const clock = { now: 1_000_000 };
+
+    const { junction, links } = createJunction({
+      initial: "hold",
+      now: () => clock.now,
+    });
+
+    const started = junction.start();
+
+    clock.now += 3_600_000;
+    links.initial.settle({ input: { url: ANNOUNCEMENT_URL }, age });
+    await started;
+    await tick();
+
+    expect(junction.inbox.get()).toMatchObject([
+      {
+        timestamp,
+        expires: { at: timestamp + 600_000 },
+        provenance: { initial: true },
+      },
+    ]);
+  },
+);
+
+test.each([
+  { claim: "nothing", age: undefined },
+  { claim: "NaN", age: Number.NaN },
+  { claim: "an endless age", age: Number.POSITIVE_INFINITY },
+])(
+  "a launch read that waited an hour and claims $claim counts from its start, so its link is refused as expired",
+  async ({ age }) => {
+    const clock = { now: 1_000_000 };
+    const reasons: unknown[] = [];
+
+    const { junction, links } = createJunction({
+      initial: "hold",
+      now: () => clock.now,
+    });
+
+    junction.diagnostics.events.subscribe(({ type, context }) => {
+      if (type === "observation rejected") {
+        reasons.push(context);
+      }
+    });
+
+    const started = junction.start();
+
+    clock.now += 3_600_000;
+    links.initial.settle({ input: { url: ANNOUNCEMENT_URL }, age });
+    await started;
+    await tick();
+
+    expect(junction.inbox.get()).toEqual([]);
+    expect(reasons).toEqual([{ reason: "expired" }]);
+  },
+);
+
+test("an age pushed while the source attaches counts from the push, not from the moment attach returned", async () => {
+  const clock = { now: 1_000_000 };
+
+  const links = createMockSource<{ url: string }>({
+    onAttach: (sink) => {
+      sink.push({ input: { url: ANNOUNCEMENT_URL }, age: 60_000 });
+      clock.now += 5_000;
+    },
+  });
+
+  const junction = new Junction({
+    intents: { showAnnouncement: intents.showAnnouncement },
+    sources: { links: links.source },
+    routes: ({ from }) => ({
+      announcementUrl: from.links.url({
+        url: "myapp://announcements/:announcementId",
+        intent: "showAnnouncement",
+        payload: ({ params }) => ({ announcementId: params.announcementId }),
+      }),
+    }),
+    now: () => clock.now,
+  });
+
+  await junction.start();
+  await tick();
+
+  expect(junction.inbox.get()).toMatchObject([{ timestamp: 940_000 }]);
+});
+
 test("a source that pushes while attaching is admitted in order once attach returns", async () => {
   const links = createMockSource<{ url: string }>({
     onAttach: (sink) => {

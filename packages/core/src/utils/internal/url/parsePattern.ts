@@ -23,6 +23,7 @@ export const parsePattern = (route: string, pattern: string): UrlPattern => {
   }
 
   const { scheme, host, port, segments } = parsed.url;
+  const written = pattern.split("/").slice(3);
   const names = new Set<string>();
 
   return Object.freeze({
@@ -36,13 +37,15 @@ export const parsePattern = (route: string, pattern: string): UrlPattern => {
         throw createInvalid(route, "a URL pattern has no empty path segment.");
       }
 
-      const name = PARAMETER.exec(segment)?.[1];
+      // Read as it is written: an encoded colon stands for itself, as it does in a URL.
+      const raw = written[index] ?? "";
+      const name = PARAMETER.exec(raw)?.[1];
 
       if (name === undefined) {
-        if (segment.includes(":")) {
+        if (raw.includes(":")) {
           throw createInvalid(
             route,
-            `"${segment}" is not a parameter: a parameter is a whole segment such as ":documentId".`,
+            `"${raw}" is not a parameter: a parameter is a whole segment such as ":documentId".`,
           );
         }
 

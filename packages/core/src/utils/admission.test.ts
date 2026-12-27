@@ -119,6 +119,33 @@ test("the same occurrence key with the same payload is one intent, before and af
   ).resolves.toEqual(replay);
 });
 
+test("a replay is the same occurrence whatever age it claims, also one past its lifetime, and an age never makes two links one", async () => {
+  const { junction, links } = createJunction();
+
+  junction.start();
+
+  const observation = { input: { url: ANNOUNCEMENT_URL }, age: 1_000 };
+  const press: Interaction = { key: "press-1", scope: "installation" };
+
+  const first = await links.emit({ ...observation, interaction: press });
+
+  for (const age of [undefined, 0, 1_000, 600_000]) {
+    await expect(
+      links.emit({ ...observation, age, interaction: press }),
+    ).resolves.toEqual({
+      status: "duplicate",
+      intent: first.status === "accepted" ? first.intent : { id: "" },
+      durability: "memory",
+    });
+  }
+
+  await links.emit(observation);
+  await links.emit(observation);
+  await tick();
+
+  expect(junction.inbox.get()).toHaveLength(3);
+});
+
 test("an occurrence key settled a day ago is forgotten even when nothing else settles, so the next press with that id is a new intent", async () => {
   let now = 0;
 

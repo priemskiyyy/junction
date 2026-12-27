@@ -94,13 +94,13 @@ export const openReport = intent(
 );
 ```
 
-| Option                | Default     | Meaning                                                                                                                                                   |
-| --------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `account`             | public      | `true`, or a function of the payload that returns an account id or `undefined`. It makes the intent account-bound and needs `identity`; see bind-accounts |
-| `expires: { in }`     | 600 000 ms  | How long an accepted intent may wait from its receipt, a whole number of milliseconds up to 2 147 483 647. Past it, the intent ends expired               |
-| `attempts`            | 3           | How many attempts it may take, from 1 to 10                                                                                                               |
-| `version`             | 1           | The payload's version. A stored intent of another version is quarantined on restore, never migrated                                                       |
-| `persist: { schema }` | memory only | Keeps accepted intents across restarts and needs `storage` on the Junction; see persist-intents                                                           |
+| Option                | Default     | Meaning                                                                                                                                                                           |
+| --------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `account`             | public      | `true`, or a function of the payload that returns an account id or `undefined`. It makes the intent account-bound and needs `identity`; see bind-accounts                         |
+| `expires: { in }`     | 600 000 ms  | How long an accepted intent may wait from its receipt, or from when its source says it came, a whole number of milliseconds up to 2 147 483 647. Past it, the intent ends expired |
+| `attempts`            | 3           | How many attempts it may take, from 1 to 10                                                                                                                                       |
+| `version`             | 1           | The payload's version. A stored intent of another version is quarantined on restore, never migrated                                                                               |
+| `persist: { schema }` | memory only | Keeps accepted intents across restarts and needs `storage` on the Junction; see persist-intents                                                                                   |
 
 - A schema that answers with a promise is refused when it runs, never awaited, so `z.object(...).refine(async ...)` refuses every payload.
 - A value outside its range throws `JunctionError` `INVALID_CONFIGURATION` when `intent()` runs.

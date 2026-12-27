@@ -33,12 +33,15 @@ Custom schemes are written as they arrive: `myapp://documents/:id` (host `docume
 | a segment that decodes to `.` or `..`                          | a dot segment, so `%2e%2e` cannot climb a path               |
 | a segment that decodes to hold `/`, `\` or a control character | an encoded separator, so `%2F` cannot create another segment |
 
+A control character is U+0000 to U+001F or U+007F to U+009F, so `%0A` and `%C2%85` both refuse a path. A query value may hold any character once it is decoded, a line break or a `/` too: it is text, and the intent's schema says what it may be.
+
 A refused URL is `rejected` with `invalid-url` when its source has URL routes, and the issue names the rule it broke.
 
 ## Matching
 
 - Literal segments compare case-sensitively, after decoding.
 - A `:name` segment captures one nonempty segment. A parameter is always a whole segment: `doc-:id` is misconfiguration.
+- An encoded colon in a pattern is text and never a parameter: `/people/%3Ame` matches the one segment `:me`, however the URL writes it, and `params` holds nothing for it.
 - The number of segments must be equal, so a trailing slash is a different path: `/documents/42/` matches `/documents/:id/`, never `/documents/:id`.
 - The root path is the same with or without its slash.
 

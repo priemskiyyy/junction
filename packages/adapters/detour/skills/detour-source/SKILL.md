@@ -138,7 +138,7 @@ Use this when a handler treats a launch or a deferred link differently, or when 
 
 - The launch read is `Detour.getInitialURL()`. It settles once the mounted provider finished its launch processing, with the link that opened the app, the deferred link Detour matched for a new install, or nothing (`empty`). Its intent has `provenance.initial: true`.
 - Every link the provider resolves while the app runs arrives through the listener, with `provenance.initial: false`.
-- Past `timeout.initial`, `start()` resolves with the launch read `timed-out`, and the link is still admitted as initial when the provider finishes. The default 2 seconds is often too short for a deferred match; 10 seconds delays only code that awaits `start()`.
+- Past `timeout.initial`, `start()` resolves with the launch read `timed-out`, and the link is still admitted as initial when the provider finishes. The default 2 seconds is often too short for a deferred match; 10 seconds delays only code that awaits `start()`. The intent's deadline counts from the moment the provider hands the link on, however long the read waited.
 - Detour reports no occurrence id, so every link is a new intent. A link Detour refuses, such as a Universal Link past its click limit, never reaches the source.
 
 ### Make Junction the only reader of Detour

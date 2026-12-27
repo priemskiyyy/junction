@@ -11,6 +11,7 @@ import type {
   JunctionErrorCode,
   JunctionIdentity,
   ObservableValue,
+  SourceObservation,
   SourceSink,
   StorageStatus,
 } from "@priemskiyyy/junction";
@@ -47,6 +48,14 @@ const scanner = (): IncomingSource<{ url: string }, ScannerLike> => ({
     }),
   }),
 });
+
+export const observations: SourceObservation<{ url: string }>[] = [
+  { input: { url: "https://tickets.example.com/t-1" } },
+  { input: { url: "https://tickets.example.com/t-1" }, age: 60_000 },
+  { input: { url: "https://tickets.example.com/t-1" }, age: undefined },
+  // @ts-expect-error An age is a number of milliseconds, never a moment.
+  { input: { url: "https://tickets.example.com/t-1" }, age: new Date() },
+];
 
 const intents = {
   openTicket: intent(

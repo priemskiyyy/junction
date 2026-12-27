@@ -6,7 +6,10 @@ import { z } from "zod";
 
 const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-const createJunction = (fake: ReturnType<typeof createFakeDetour>) =>
+const createJunction = (
+  fake: ReturnType<typeof createFakeDetour>,
+  now?: () => number,
+) =>
   new Junction({
     intents: {
       openDocument: intent(
@@ -26,6 +29,7 @@ const createJunction = (fake: ReturnType<typeof createFakeDetour>) =>
         }),
       }),
     }),
+    now,
   });
 
 test("creating the source listens to nothing and reads no launch URL", () => {
@@ -65,6 +69,29 @@ test("the launch read waits for the provider's launch processing, and the deferr
         initial: true,
         deferred: true,
       },
+    },
+  ]);
+  junction.dispose();
+});
+
+test("a launch read that began an hour before the provider mounted admits the link it answers, with its whole lifetime", async () => {
+  const fake = createFakeDetour();
+  const clock = { now: 1_000_000 };
+  const junction = createJunction(fake, () => clock.now);
+  const started = junction.start();
+
+  clock.now += 3_600_000;
+  fake.resolve("/documents/document-42", "verified");
+  fake.finish();
+  await started;
+  await tick();
+
+  expect(junction.inbox.get()).toMatchObject([
+    {
+      payload: { documentId: "document-42" },
+      timestamp: 4_600_000,
+      expires: { at: 5_200_000 },
+      provenance: { initial: true, deferred: false },
     },
   ]);
   junction.dispose();

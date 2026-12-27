@@ -30,7 +30,7 @@ export type InboxEntry<TName extends string, TPayload> = {
     | { kind: "public" }
     | { kind: "unbound" }
     | { kind: "bound"; account: { id: string } };
-  /** When the intent was received, in epoch milliseconds. */
+  /** When the intent was received, in epoch milliseconds, or when it came if its source knows better. */
   timestamp: number;
   expires: { at: number };
   provenance: IntentProvenance;

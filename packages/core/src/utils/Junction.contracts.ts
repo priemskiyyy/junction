@@ -72,6 +72,16 @@ const junction = new Junction({
         };
       },
     }),
+    ownDocumentUrl: from.links.url({
+      url: "https://app.example.com/people/%3Ame/documents/:documentId",
+      intent: "openDocument",
+      payload: ({ params }) => {
+        // An encoded colon is text, so the pattern captures no "me".
+        expectTypeOf(params).toEqualTypeOf<{ documentId: string }>();
+
+        return { workspaceId: "own", documentId: params.documentId };
+      },
+    }),
     announcementReferral: from.referrals.event({
       intent: "showAnnouncement",
       match: ({ params }) => params.kind === "announcement",

@@ -1,1 +1,5 @@
-export type Receipt = { timestamp: number; initial: boolean };
+export type Receipt = {
+  timestamp: number;
+  startedAt: number;
+  initial: boolean;
+};

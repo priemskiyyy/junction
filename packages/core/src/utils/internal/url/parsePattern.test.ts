@@ -22,6 +22,17 @@ test("a pattern compiles into its origin, its literal segments and its parameter
   });
 });
 
+test("a parameter is what the pattern writes with a colon, and an encoded one is the text it decodes to", () => {
+  expect(
+    parsePattern("a", "myapp://open/%3Ame/:me/doc-%3aid/%2541").segments,
+  ).toEqual([
+    { kind: "LITERAL", value: ":me" },
+    { kind: "PARAMETER", name: "me" },
+    { kind: "LITERAL", value: "doc-:id" },
+    { kind: "LITERAL", value: "%41" },
+  ]);
+});
+
 test("the origin names the port only when it is not the scheme's default", () => {
   expect(parsePattern("a", "https://app.example.com:443/a").origin).toBe(
     "https://app.example.com",
@@ -54,6 +65,10 @@ test.each([
   [
     "https://app.example.com/documents/:1d",
     'routes.search: ":1d" is not a parameter: a parameter is a whole segment such as ":documentId".',
+  ],
+  [
+    "https://app.example.com/documents/:i%64",
+    'routes.search: ":i%64" is not a parameter: a parameter is a whole segment such as ":documentId".',
   ],
   [
     "https://app.example.com/:id/:id",

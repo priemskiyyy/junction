@@ -495,6 +495,94 @@ test("a launch read that lands after the storage restored is clamped to the stor
   ]);
 });
 
+test.each([
+  { wall: "that went on", set: 10_300_000, timestamp: 10_240_000 },
+  { wall: "set back since", set: 6_400_000, timestamp: 9_940_000 },
+])(
+  "the age of a link survives the restoration, with a wall clock $wall: it is taken off after the receipt was lifted to the stored clock",
+  async ({ set, timestamp }) => {
+    const clock = { now: 10_000_000 };
+
+    const { junction, control } = createPersistentJunction({
+      now: () => clock.now,
+    });
+
+    await junction.start();
+    await junction.dispatch("showAnnouncement", { announcementId: "a-1" });
+    await junction.dispatch("openDocument", { documentId: "stored" });
+    junction.dispose();
+
+    clock.now = set;
+
+    const storage = createMockStorage({
+      stored: control.stored(),
+      read: "hold",
+    });
+
+    const restarted = createPersistentJunction({
+      storage,
+      now: () => clock.now,
+    });
+
+    restarted.junction.start();
+
+    const input = { url: "https://app.example.com/documents/staged" };
+    const young = restarted.links.control.emit({ input, age: 60_000 });
+    const old = restarted.links.control.emit({ input, age: 600_000 });
+
+    storage.control.read.settle();
+
+    await expect(young).resolves.toMatchObject({ status: "accepted" });
+    await expect(old).resolves.toMatchObject({
+      status: "rejected",
+      reason: "expired",
+    });
+    await tick();
+
+    expect(restarted.junction.inbox.get()).toMatchObject([
+      { payload: { documentId: "stored" } },
+      {
+        payload: { documentId: "staged" },
+        timestamp,
+        expires: { at: timestamp + 600_000 },
+      },
+    ]);
+
+    const again = restart(storage.control, { now: () => clock.now });
+
+    await again.junction.start();
+    await tick();
+
+    expect(again.junction.inbox.get()).toMatchObject([
+      { payload: { documentId: "stored" } },
+      { timestamp, expires: { at: timestamp + 600_000 } },
+    ]);
+  },
+);
+
+test("an age that is not a number is kept as no claim, so the stored inbox restores", async () => {
+  const { junction, links, control } = createPersistentJunction({
+    now: () => 10_000_000,
+  });
+
+  await junction.start();
+  await links.control.emit({
+    input: { url: "https://app.example.com/documents/d-1" },
+    // @ts-expect-error A JavaScript source can claim anything.
+    age: "60000",
+  });
+  await tick();
+
+  expect(junction.inbox.get()).toMatchObject([{ timestamp: 10_000_000 }]);
+
+  const restarted = restart(control, { now: () => 10_000_000 });
+
+  await restarted.junction.start();
+  await tick();
+
+  expect(getIds(restarted.junction)).toEqual(getIds(junction));
+});
+
 test("a claim of deferral that is not a boolean is kept as no claim, so the stored inbox restores", async () => {
   const { junction, links, control } = createPersistentJunction();
 

@@ -1,3 +1,5 @@
-// A space, a C0 or C1 control character, DEL or a backslash: none belongs raw in a routable URL.
+import { isControlCharacter } from "src/utils/internal/url/isControlCharacter";
+
+// A space, a backslash or a control character: none belongs raw in a routable URL.
 export const isUnroutableCharacter = (code: number) =>
-  code <= 0x20 || (code >= 0x7f && code <= 0x9f) || code === 0x5c;
+  code === 0x20 || code === 0x5c || isControlCharacter(code);

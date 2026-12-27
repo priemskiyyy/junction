@@ -36,7 +36,7 @@ const admission = await links.control.emit({
 });
 ```
 
-- `initial` gives it a launch read: an observation, `null` for an empty launch, or `"hold"` to settle it later with `control.initial.settle(observation)` or `control.initial.fail(error)`. As an observation, it can claim a deferral or an interaction key, as a real launch read does.
+- `initial` gives it a launch read: an observation, `null` for an empty launch, or `"hold"` to settle it later with `control.initial.settle(observation)` or `control.initial.fail(error)`. As an observation, it can claim a deferral, an age or an interaction key, as a real launch read does.
 - `control.emit(observation)` pushes as the provider would, and answers the admission; `control.fail(error)` reports a provider error.
 - `control.attachments` and `control.listeners()` show what Junction attached and disposed.
 - `onAttach` and `onDispose` let it misbehave on purpose: push while attaching, throw, fail its cleanup.

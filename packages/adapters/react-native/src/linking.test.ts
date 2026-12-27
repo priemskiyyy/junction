@@ -10,7 +10,10 @@ const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 const DOCUMENT_URL = "https://app.example.com/documents/document-42";
 
-const createJunction = <TSdk extends LinkingLike>(sdk: TSdk) =>
+const createJunction = <TSdk extends LinkingLike>(
+  sdk: TSdk,
+  now?: () => number,
+) =>
   new Junction({
     intents: {
       openDocument: intent(
@@ -25,6 +28,7 @@ const createJunction = <TSdk extends LinkingLike>(sdk: TSdk) =>
         payload: ({ params }) => ({ documentId: params.documentId }),
       }),
     }),
+    now,
   });
 
 test("creating the source subscribes to nothing and reads no launch URL", () => {
@@ -111,6 +115,35 @@ test("a launch read that rejects is a failed read, and later links still arrive"
   expect(report.sources).toEqual([{ name: "links", initial: "failed" }]);
   expect(junction.inbox.get()).toMatchObject([
     { payload: { documentId: "document-42" } },
+  ]);
+  junction.dispose();
+});
+
+test("a launch read that a background task began admits the link that opens the app an hour later, with its whole lifetime", async () => {
+  const fake = createFakeLinking();
+  const clock = { now: 1_000_000 };
+  const junction = createJunction(fake.sdk, () => clock.now);
+
+  fake.startInBackground();
+
+  const started = junction.start();
+
+  clock.now += 3_600_000;
+  fake.launch(DOCUMENT_URL);
+  fake.resumeActivity();
+
+  await expect(started).resolves.toMatchObject({
+    sources: [{ name: "links", initial: "received" }],
+  });
+  await tick();
+
+  expect(junction.inbox.get()).toMatchObject([
+    {
+      payload: { documentId: "document-42" },
+      timestamp: 4_600_000,
+      expires: { at: 5_200_000 },
+      provenance: { initial: true },
+    },
   ]);
   junction.dispose();
 });

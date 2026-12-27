@@ -31,7 +31,7 @@ Every piece of state has one owner. Only `Junction`, `JunctionError`, `intent`, 
 3. A URL whose origin another source's routes own is ignored as `owned-by-other-source`. Every route of the source is evaluated; none is `no-route`, two are `ambiguous-route`.
 4. The one route's `payload` builds the candidate, the intent's schema validates it, and the output is copied into a frozen canonical payload of at most 16 KiB. The account selector names the target of an account-bound intent.
 5. The ledger turns a repeated occurrence key into a duplicate of the known intent, or a conflict when the payload differs. Without a key, every observation is a new intent.
-6. The deadline is fixed from the receipt time, the moment the launch read started for a launch intent, and the record waits in the inbox.
+6. The deadline is fixed from the moment the entry point came, and the record waits in the inbox. That moment is the receipt less the `age` the source claims; without a claim, a launch intent counts from the moment its launch read started.
 
 ## The path of an intent
 
@@ -45,7 +45,7 @@ The slot is held until the handler's promise settles, even after its attempt was
 
 ## The path of a persistent intent
 
-1. `start()` attaches the sources, then reads the storage. Admissions stage until the stored inbox is restored, then are admitted in order with their receipt times, clamped to the snapshot's; the clock ratchet starts at the snapshot's timestamp.
+1. `start()` attaches the sources, then reads the storage. Admissions stage until the stored inbox is restored, then are admitted in order with their receipt times, clamped to the snapshot's before a claimed age is taken off; the clock ratchet starts at the snapshot's timestamp.
 2. An admission is decided in memory and answers `committed` once the write holding it landed. The writer runs one write at a time, and every write carries every earlier change.
 3. A lease holds the slot while its write lands. Then the handler runs only if the write committed, the attempt is still current and selection still picks its owner; otherwise the intent waits again with its attempt undone, or ends when it was cancelled or expired, since no handler ran.
 4. A settlement is applied in memory at once, and its write follows. A failed write leaves the storage unconfirmed; persistent intents wait with `storage` until a write, from `flush()` or the next change, succeeds.
