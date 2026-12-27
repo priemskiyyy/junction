@@ -126,6 +126,52 @@ test("a commit that came before the deadline still counts after it", async () =>
   expect(events).toContain('intent acknowledged {"ignored":null}');
 });
 
+test.each([
+  {
+    first: "a cancel",
+    then: "the deadline",
+    ends: 'intent cancelled {"running":true}',
+  },
+  {
+    first: "the deadline",
+    then: "a cancel",
+    ends: 'intent expired {"running":true}',
+  },
+])(
+  "$first and then $then, both before the handler settles: the first of the two says how the intent ends",
+  async ({ first, ends }) => {
+    const { junction, events } = start();
+    const held = createDeferred();
+
+    junction.subscribe("showAnnouncement", () => held.promise, {
+      timeout: 2_147_483_647,
+    });
+    await junction.dispatch("showAnnouncement", { announcementId: "a-1" });
+    await vi.advanceTimersByTimeAsync(0);
+
+    const id = junction.inbox.get()[0]?.id ?? "";
+
+    if (first === "the deadline") {
+      await vi.advanceTimersByTimeAsync(600_000);
+    }
+
+    await expect(junction.cancel(id)).resolves.toEqual({
+      status: "requested",
+    });
+    await vi.advanceTimersByTimeAsync(600_000);
+
+    expect(junction.inbox.get()).toMatchObject([{ state: "leased" }]);
+
+    held.resolve();
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect(junction.inbox.get()).toEqual([]);
+    expect(
+      events.filter((event) => /^intent (?:cancelled|expired)/.test(event)),
+    ).toEqual([ends]);
+  },
+);
+
 test("a wall clock set backwards never moves Junction's time back: each deadline stays where it was, and comes due once its lifetime has passed", async () => {
   const { junction } = start();
 

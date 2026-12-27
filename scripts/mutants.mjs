@@ -234,6 +234,19 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/execution/Attempt.ts",
+    find: '      (invalidation.kind !== "CANCELLED" ||',
+    replace:
+      '      invalidation.kind !== "EXPIRED" &&\n      (invalidation.kind !== "CANCELLED" ||',
+    describes: "a cancelled intent told as expired",
+  },
+  {
+    file: "packages/core/src/utils/internal/execution/Attempt.ts",
+    find: ' || current.kind !== "INTERRUPTED")',
+    replace: ")",
+    describes: "an intent that had expired told as cancelled",
+  },
+  {
+    file: "packages/core/src/utils/internal/execution/Attempt.ts",
     find: "    if (this.#latch !== null) {",
     replace: "    if (false) {",
     describes: "a second effect in one attempt",

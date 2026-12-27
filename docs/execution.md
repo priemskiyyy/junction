@@ -72,7 +72,7 @@ The execution slot stays taken until the handler's promise settles, even after i
 | ---------------- | ------------------------------------------------------------------------------------- |
 | a commit latched | is acknowledged, whatever invalidated it afterwards                                   |
 | an interruption  | is `interrupted` with the interruption's code, for [recovery](/delivery-and-recovery) |
-| a cancellation   | is cancelled, even if an interruption came first                                      |
+| a cancellation   | is cancelled, even if an interruption came first or the deadline passes afterwards    |
 | an expiry        | is expired                                                                            |
 
 ## Timeouts

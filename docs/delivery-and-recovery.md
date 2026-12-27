@@ -61,6 +61,6 @@ if (entry?.state === "interrupted") {
 ```
 
 - `retry(id, { after })` moves it back to waiting, with its id, payload, account and deadline unchanged, once its old handler settled, before its deadline and within its attempts. Retrying an interrupted intent is your call about an effect that may have happened.
-- `cancel(id)` ends a waiting, failed or interrupted intent as cancelled and answers `applied`. A running one is invalidated and answers `requested`: when its handler settles, a committed effect still counts as handled, an intent whose deadline passed meanwhile ends expired, and anything else ends cancelled.
+- `cancel(id)` ends a waiting, failed or interrupted intent as cancelled and answers `applied`. A running one is invalidated and answers `requested`: when its handler settles, a committed effect still counts as handled, an intent that had expired before the cancel ends expired, and anything else ends cancelled, also when its deadline passes in between.
 
 Both answer with a result and never throw at runtime; `retry()` throws only for an `after` outside its range, which is misconfiguration. While the storage restores, both wait for it, so they find the intents it brings back. A refusal names its reason: `unknown`, `not-started`, `disposed`, `not-recoverable`, `running`, `expired` or `attempts-exhausted`.
