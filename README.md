@@ -11,8 +11,8 @@ pnpm add @priemskiyyy/junction @priemskiyyy/junction-react @priemskiyyy/junction
 ```
 
 The preview includes the core, the React binding, every source and the Silo
-storage. Native delivery has not been certified on physical devices; see
-[verification](docs/verification.md). The API may change during the preview.
+storage. Links were checked by hand on an iPhone and an Android phone, and no
+other source was; see [verification](docs/verification.md). The API may change during the preview.
 
 ```ts
 import { intent, Junction } from "@priemskiyyy/junction";
