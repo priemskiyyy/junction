@@ -157,13 +157,16 @@ export const createWorld = (
       identity: {
         get: identity.get,
         // The system ended the older ones, so they hear nothing any more.
-        subscribe: (listener) =>
-          identity.subscribe(() => {
+        subscribe: (listener) => {
+          heard = JSON.stringify(identity.get());
+
+          return identity.subscribe(() => {
             if (number === processes) {
               hearChange();
               listener();
             }
-          }),
+          });
+        },
       },
       storage: {
         ...storage.storage,
