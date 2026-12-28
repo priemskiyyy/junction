@@ -13,6 +13,7 @@ export class IdentityBinding {
   #current: JunctionIdentity;
   #revision = 0;
   #release: () => void = () => {};
+  #refresh: () => void = () => {};
 
   constructor(store: ObservableValue<JunctionIdentity> | undefined) {
     this.#store = store ?? null;
@@ -25,6 +26,9 @@ export class IdentityBinding {
   // Another number after each change, so ada, grace and ada again are three.
   revision = () => this.#revision;
 
+  // A listener of the store that is older than Junction hears of a change first, and what it does belongs to who is there now.
+  refresh = () => this.#refresh();
+
   // Subscribing before the first read means no change can fall between the two.
   start = (onChange: (previous: JunctionIdentity) => void) => {
     const store = this.#store;
@@ -33,25 +37,30 @@ export class IdentityBinding {
       return;
     }
 
-    try {
-      this.#release = store.subscribe(() => {
-        const previous = this.#current;
+    const refresh = () => {
+      const previous = this.#current;
 
-        if (this.#read(store)) {
-          onChange(previous);
-        }
-      });
+      if (this.#read(store)) {
+        onChange(previous);
+      }
+    };
+
+    try {
+      this.#release = store.subscribe(refresh);
     } catch {
       return;
     }
 
     this.#read(store);
+    this.#refresh = refresh;
   };
 
   dispose = () => {
     const release = this.#release;
 
     this.#release = () => {};
+
+    this.#refresh = () => {};
 
     callContained(release, () => {});
   };

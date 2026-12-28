@@ -184,6 +184,20 @@ export const mutants = [
     describes: "an identity that is read once and never again",
   },
   {
+    file: "packages/core/src/utils/internal/inbox/Inbox.ts",
+    find: "    this.#identity.refresh();\n\n    const refusal",
+    replace: "    const refusal",
+    describes:
+      "an intent bound to the account that left, because Junction had not heard yet",
+  },
+  {
+    file: "packages/core/src/utils/internal/inbox/Inbox.ts",
+    find: "    this.#identity.refresh();\n\n    if (attempt.invalidation() !== null)",
+    replace: "    if (attempt.invalidation() !== null)",
+    describes:
+      "an effect for the account that left, because Junction had not heard yet",
+  },
+  {
     file: "packages/core/src/utils/Junction.ts",
     find: "    this.#hydration = hydration.promise;\n",
     replace:

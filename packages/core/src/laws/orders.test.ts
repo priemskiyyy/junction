@@ -32,6 +32,19 @@ const BEGINNINGS: Pick<Story, "isSlow" | "acts">[] = [
     isSlow: false,
     acts: ["ada signs in", "mount", "press", "store", "store", "commit"],
   },
+  {
+    isSlow: false,
+    acts: [
+      "ada signs in",
+      "mount",
+      "grace signs in",
+      "ada signs in",
+      "press",
+      "store",
+      "store",
+      "grace signs in",
+    ],
+  },
   { isSlow: false, acts: ["press", "store", "restart"] },
   { isSlow: true, acts: ["press"] },
   {

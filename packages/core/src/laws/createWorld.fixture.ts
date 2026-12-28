@@ -98,6 +98,8 @@ export const createWorld = (
   let processes = 0;
   /** Counts what ends the lease of whoever runs: another person, or an owner that is not ready. */
   let changes = 0;
+  /** Who was signed in when Junction heard of it last. */
+  let heard = JSON.stringify(identity.get());
   const cancelled = new Set<string>();
 
   const handleCallback = (from: number) => {
@@ -118,6 +120,16 @@ export const createWorld = (
 
       planned = null;
       performSafely(act);
+    }
+  };
+
+  /** Whoever comes and is gone again before Junction could hear of it has changed nothing. */
+  const hearChange = () => {
+    const next = JSON.stringify(identity.get());
+
+    if (next !== heard) {
+      heard = next;
+      changes += 1;
     }
   };
 
@@ -148,6 +160,7 @@ export const createWorld = (
         subscribe: (listener) =>
           identity.subscribe(() => {
             if (number === processes) {
+              hearChange();
               listener();
             }
           }),
@@ -178,6 +191,9 @@ export const createWorld = (
   };
 
   let app = launch(undefined);
+
+  // The application listened to its own store long before Junction did, so it hears of each change first.
+  identity.subscribe(() => handleCallback(processes));
 
   /** Hears everything, and starts. Apart from `launch`, so that a callback finds the new application already. */
   const boot = () => {
@@ -480,6 +496,13 @@ export const createWorld = (
                 problems.push("a handler that lost its lease commits nothing");
               }
 
+              if (
+                execution.account !== null &&
+                execution.account.id !== getAccount(identity.get())
+              ) {
+                problems.push("nothing happens for somebody who is not here");
+              }
+
               const entry = known.get(execution.intent.id);
 
               if (entry !== undefined) {
@@ -617,10 +640,6 @@ export const createWorld = (
   };
 
   const signIn = (next: JunctionIdentity) => {
-    if (JSON.stringify(next) !== JSON.stringify(identity.get())) {
-      changes += 1;
-    }
-
     identity.set(next);
   };
 
