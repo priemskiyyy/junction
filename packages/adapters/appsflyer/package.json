@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/junction-appsflyer",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "AppsFlyer entry points for Junction: every deep link AppsFlyer resolves, deferred ones after an install included, over the react-native-appsflyer 7 module you inject.",
   "type": "module",
   "license": "MIT",

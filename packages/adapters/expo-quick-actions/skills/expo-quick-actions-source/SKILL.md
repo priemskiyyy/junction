@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to route the quick action that launched the app and every later one through Junction by the item's id, and why a handler must tolerate the same action arriving twice, since expo-quick-actions never clears its launch action and iOS can perform it again."
   type: core
   library: "@priemskiyyy/junction-expo-quick-actions"
-  library_version: "0.1.0"
+  library_version: "0.1.2"
 sources:
   - src/quickActions.ts
   - src/utils/getActionObservation.ts

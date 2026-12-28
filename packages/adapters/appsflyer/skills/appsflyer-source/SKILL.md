@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to make Junction the owner of react-native-appsflyer 7's one deep link callback, registered before init() so no OneLink result is dropped, and how found, deferred and failed results reach routes, provenance and the source's status."
   type: core
   library: "@priemskiyyy/junction-appsflyer"
-  library_version: "0.1.0"
+  library_version: "0.1.2"
 sources:
   - src/appsFlyer.ts
   - src/types/AppsFlyerDeepLinkLike.ts

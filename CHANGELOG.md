@@ -1,25 +1,61 @@
 # Changelog
 
-## Unreleased
+## @priemskiyyy/junction 0.1.2 - 2026-12-29
 
-- Core: `@priemskiyyy/junction/testing` accepts Vitest 5 beside Vitest 4.
-- Core: a Junction that a listener disposes while its storage restores stays disposed. It used to come back to life: it accepted intents, ran handlers and could lease one intent again without end.
-- Core: `dispatch()` and a source's push are refused as `disposed` while `dispose()` runs. They used to be accepted and lost.
-- Core: `commit()` runs no effect when a listener of `effect committed` switches the account or disposes the Junction, and throws `STALE_EXECUTION` as soon as `identity changed` is told. The effect used to run for the account that had left.
-- Core: an intent dispatched by a listener of your identity store that is older than `junction.start()` binds to the account that came. It bound to the account that left, because Junction had not heard of the change yet, and `commit()` in such a listener still ran its effect.
-- Core: `retry()`, `cancel()`, `storage.flush()` and `storage.reset()` wait for the storage from inside a listener of `start()` too. They used to answer `not-started` or `hydrating` there.
-- Core: an identity store that changes its object in place is noticed. The attempt of the account that left used to go on.
-- Core: an identity `status` that is none of the three reads as `restoring`. Account-bound intents used to run without an account, or stopped every intent behind them.
-- Core: the launch read of an attachment is called with its object, as its `dispose` is, so a class works.
-- Core: a path segment that decodes to a control character from U+0080 to U+009F refuses its URL, as every other control character does. `%C2%85` used to pass.
-- Core: an encoded colon in a URL pattern is text. `/people/%3Ame` was taken for a parameter and matched every segment; it matches `:me` alone, as its type always said. A pattern that encodes a part of a parameter's name, such as `/:i%64`, is misconfiguration.
-- Core: a source can say how old its observation is with the optional `age`, in milliseconds, and the intent's deadline and `timestamp` count from then. Without it nothing changes: a push counts from the push, and a launch read from its start.
-- React Native Linking: a launch link counts from the answer of `getInitialURL()`. On Android a read that a background task began waits for an activity, and a link tapped more than `expires.in` later was refused as `expired`.
-- Detour: a launch link counts from the moment the provider hands it on, as a live one does. A `DetourProvider` that mounted late made it expire.
-- Conformance suite: `testInboxStorage` waits for a storage whose writes take time.
-- Detour: a link with a `linkType` or `fromDeepLink` of its own keeps it, and its claim about deferral, over React Native's `URLSearchParams` too.
-- Expo notifications: the `category` of a press without one is `null` on Android too, where it was missing.
-- React: a Suspense fallback shown in place of a component no longer ends its `useIntent` consumer. A handler that opened something that suspends used to interrupt its own attempt, and the next intent waited as `no-consumer`.
+- `@priemskiyyy/junction/testing` accepts Vitest 5 beside Vitest 4.
+- A Junction that a listener disposes while its storage restores stays disposed. It used to come back to life: it accepted intents, ran handlers and could lease one intent again without end.
+- `dispatch()` and a source's push are refused as `disposed` while `dispose()` runs. They used to be accepted and lost.
+- `commit()` runs no effect when a listener of `effect committed` switches the account or disposes the Junction, and throws `STALE_EXECUTION` as soon as `identity changed` is told. The effect used to run for the account that had left.
+- An intent dispatched by a listener of your identity store that is older than `junction.start()` binds to the account that came. It bound to the account that left, because Junction had not heard of the change yet, and `commit()` in such a listener still ran its effect.
+- `retry()`, `cancel()`, `storage.flush()` and `storage.reset()` wait for the storage from inside a listener of `start()` too. They used to answer `not-started` or `hydrating` there.
+- An identity store that changes its object in place is noticed. The attempt of the account that left used to go on.
+- An identity `status` that is none of the three reads as `restoring`. Account-bound intents used to run without an account, or stopped every intent behind them.
+- The launch read of an attachment is called with its object, as its `dispose` is, so a class works.
+- A path segment that decodes to a control character from U+0080 to U+009F refuses its URL, as every other control character does. `%C2%85` used to pass.
+- An encoded colon in a URL pattern is text. `/people/%3Ame` was taken for a parameter and matched every segment; it matches `:me` alone, as its type always said. A pattern that encodes a part of a parameter's name, such as `/:i%64`, is misconfiguration.
+- A source can say how old its observation is with the optional `age`, in milliseconds, and the intent's deadline and `timestamp` count from then. Without it nothing changes: a push counts from the push, and a launch read from its start.
+- `testInboxStorage` waits for a storage whose writes take time.
+
+## @priemskiyyy/junction-react-native 0.1.2 - 2026-12-29
+
+- A launch link counts from the answer of `getInitialURL()`. On Android a read that a background task began waits for an activity, and a link tapped more than `expires.in` later was refused as `expired`.
+
+## @priemskiyyy/junction-detour 0.1.2 - 2026-12-29
+
+- A launch link counts from the moment the provider hands it on, as a live one does. A `DetourProvider` that mounted late made it expire.
+- A link with a `linkType` or `fromDeepLink` of its own keeps it, and its claim about deferral, over React Native's `URLSearchParams` too.
+
+## @priemskiyyy/junction-expo-notifications 0.1.2 - 2026-12-29
+
+- The `category` of a press without one is `null` on Android too, where it was missing.
+
+## @priemskiyyy/junction-react 0.1.2 - 2026-12-29
+
+- A Suspense fallback shown in place of a component no longer ends its `useIntent` consumer. A handler that opened something that suspends used to interrupt its own attempt, and the next intent waited as `no-consumer`.
+
+## @priemskiyyy/junction-adjust 0.1.2 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/junction-appsflyer-v6 0.1.2 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/junction-appsflyer 0.1.2 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/junction-branch 0.1.2 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/junction-expo-quick-actions 0.1.2 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/junction-silo 0.1.2 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
 
 ## @priemskiyyy/junction 0.1.1 - 2026-12-14
 
