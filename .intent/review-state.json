@@ -600,9 +600,7 @@
       "head": "18366740d112c3c05d6243e1be858066884705ea",
       "outcome": "no-change",
       "reason": "Snippet verifier tooling and its CI trigger; no skill guidance depends on them",
-      "evidence": [
-        "intent maintainer validate passes; verify-snippets passes"
-      ]
+      "evidence": ["intent maintainer validate passes; verify-snippets passes"]
     },
     "source:scripts/snippets.app/assertNever.d.ts": {
       "fingerprint": "6035558ba4182dc0154debdec10f4c3aac14441a255b8a14b66fc73bf7b9c659",
@@ -612,9 +610,7 @@
       "head": "18366740d112c3c05d6243e1be858066884705ea",
       "outcome": "no-change",
       "reason": "Snippet verifier tooling and its CI trigger; no skill guidance depends on them",
-      "evidence": [
-        "intent maintainer validate passes; verify-snippets passes"
-      ]
+      "evidence": ["intent maintainer validate passes; verify-snippets passes"]
     },
     "source:scripts/snippets.app/auth.d.ts": {
       "fingerprint": "85e09f955b221b20149830fac5aaafd6aaa2003eface6a70b1d08c7176fc3c48",
@@ -624,9 +620,7 @@
       "head": "18366740d112c3c05d6243e1be858066884705ea",
       "outcome": "no-change",
       "reason": "Snippet verifier tooling and its CI trigger; no skill guidance depends on them",
-      "evidence": [
-        "intent maintainer validate passes; verify-snippets passes"
-      ]
+      "evidence": ["intent maintainer validate passes; verify-snippets passes"]
     },
     "source:scripts/snippets.app/badge.d.ts": {
       "fingerprint": "6b616464fdd1dfc24057562c2440c93874dcbe8522b011f25f45999ad1553b9d",
@@ -636,9 +630,7 @@
       "head": "18366740d112c3c05d6243e1be858066884705ea",
       "outcome": "no-change",
       "reason": "Snippet verifier tooling and its CI trigger; no skill guidance depends on them",
-      "evidence": [
-        "intent maintainer validate passes; verify-snippets passes"
-      ]
+      "evidence": ["intent maintainer validate passes; verify-snippets passes"]
     },
     "source:scripts/snippets.app/dialogs.d.ts": {
       "fingerprint": "a737b80cf92430ef750f97dcf2be362af6849683840d092ad6d384dbc614107c",
@@ -648,9 +640,7 @@
       "head": "18366740d112c3c05d6243e1be858066884705ea",
       "outcome": "no-change",
       "reason": "Snippet verifier tooling and its CI trigger; no skill guidance depends on them",
-      "evidence": [
-        "intent maintainer validate passes; verify-snippets passes"
-      ]
+      "evidence": ["intent maintainer validate passes; verify-snippets passes"]
     },
     "source:scripts/snippets.app/identity.d.ts": {
       "fingerprint": "718ff9f8eacbadb7f8a1b1be868b9c018dc19546c03c015a6e9b2c4396dcd82a",
@@ -660,9 +650,7 @@
       "head": "18366740d112c3c05d6243e1be858066884705ea",
       "outcome": "no-change",
       "reason": "Snippet verifier tooling and its CI trigger; no skill guidance depends on them",
-      "evidence": [
-        "intent maintainer validate passes; verify-snippets passes"
-      ]
+      "evidence": ["intent maintainer validate passes; verify-snippets passes"]
     },
     "source:scripts/snippets.app/junction.d.ts": {
       "fingerprint": "c5cf9c42d7e43abaf40760dbe2a4cdc075742d4820ef047c0e7f2edebfda9543",
@@ -672,9 +660,7 @@
       "head": "18366740d112c3c05d6243e1be858066884705ea",
       "outcome": "no-change",
       "reason": "Snippet verifier tooling and its CI trigger; no skill guidance depends on them",
-      "evidence": [
-        "intent maintainer validate passes; verify-snippets passes"
-      ]
+      "evidence": ["intent maintainer validate passes; verify-snippets passes"]
     },
     "source:scripts/snippets.app/keyValue.d.ts": {
       "fingerprint": "fe5a85fbfeb60ff1d8a92a5e5ca05a3608ee560db85906ae720fcc5acbd232a9",
@@ -684,9 +670,7 @@
       "head": "18366740d112c3c05d6243e1be858066884705ea",
       "outcome": "no-change",
       "reason": "Snippet verifier tooling and its CI trigger; no skill guidance depends on them",
-      "evidence": [
-        "intent maintainer validate passes; verify-snippets passes"
-      ]
+      "evidence": ["intent maintainer validate passes; verify-snippets passes"]
     },
     "source:scripts/snippets.app/navigation.d.ts": {
       "fingerprint": "10e9e665ef9b10b8ea6a256e59513710e5aa1c7553b9fd319203398afb7522e2",
@@ -696,9 +680,7 @@
       "head": "18366740d112c3c05d6243e1be858066884705ea",
       "outcome": "no-change",
       "reason": "Snippet verifier tooling and its CI trigger; no skill guidance depends on them",
-      "evidence": [
-        "intent maintainer validate passes; verify-snippets passes"
-      ]
+      "evidence": ["intent maintainer validate passes; verify-snippets passes"]
     },
     "source:scripts/snippets.app/testJunction.d.ts": {
       "fingerprint": "0ab9ee0e0d2a48ba10ba55695add7b5d6dde997ae122d478005e61ebb1eb455a",
@@ -708,9 +690,7 @@
       "head": "18366740d112c3c05d6243e1be858066884705ea",
       "outcome": "no-change",
       "reason": "Snippet verifier tooling and its CI trigger; no skill guidance depends on them",
-      "evidence": [
-        "intent maintainer validate passes; verify-snippets passes"
-      ]
+      "evidence": ["intent maintainer validate passes; verify-snippets passes"]
     },
     "source:scripts/snippets.app/workspace.d.ts": {
       "fingerprint": "daba4e0e01c188707156390378cfeca60722d94508bf45df298068c42876ffc5",
@@ -720,9 +700,7 @@
       "head": "18366740d112c3c05d6243e1be858066884705ea",
       "outcome": "no-change",
       "reason": "Snippet verifier tooling and its CI trigger; no skill guidance depends on them",
-      "evidence": [
-        "intent maintainer validate passes; verify-snippets passes"
-      ]
+      "evidence": ["intent maintainer validate passes; verify-snippets passes"]
     },
     "source:scripts/verify-snippets.mjs": {
       "fingerprint": "70b5a34fa96380c53e897a8722a9a578341752b0010bd2c818f4d94f184e6764",
