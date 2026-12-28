@@ -281,6 +281,11 @@ export class Junction<
       return started.promise;
     }
 
+    const hydration = createDeferred<BootstrapReport["storage"]>();
+
+    // Kept before a listener hears of the restore, so what it recovers or flushes waits for it.
+    this.#hydration = hydration.promise;
+
     // Sources attach before the storage is read, so what they observe meanwhile stages instead of being missed.
     if (this.#storage === null) {
       this.#inbox.start();
@@ -304,15 +309,14 @@ export class Junction<
         ),
     );
 
-    const hydration =
+    hydration.resolve(
       this.#storage === null || this.#state !== "STARTED"
-        ? Promise.resolve<BootstrapReport["storage"]>("none")
-        : this.#hydrate(this.#storage);
-
-    this.#hydration = hydration;
+        ? "none"
+        : this.#hydrate(this.#storage),
+    );
     this.#diagnostics.changed();
     started.resolve(
-      Promise.all([hydration, Promise.all(reads)]).then(
+      Promise.all([hydration.promise, Promise.all(reads)]).then(
         ([storage, sources]) => {
           Object.freeze(sources);
 

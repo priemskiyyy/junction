@@ -184,6 +184,14 @@ export const mutants = [
     describes: "an identity that is read once and never again",
   },
   {
+    file: "packages/core/src/utils/Junction.ts",
+    find: "    this.#hydration = hydration.promise;\n",
+    replace:
+      "    queueMicrotask(() => {\n      this.#hydration = hydration.promise;\n    });\n",
+    describes:
+      "a cancel from the notice that the storage restores, refused as not started",
+  },
+  {
     file: "packages/core/src/utils/internal/inbox/Inbox.ts",
     find: "      running.identity !== this.#identity.revision()",
     replace: "      false",

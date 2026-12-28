@@ -608,6 +608,14 @@ export const createWorld = (
     }
   };
 
+  const flushStorage = () => {
+    app.junction.storage.flush().then(({ state }) => {
+      if (state === "hydrating") {
+        problems.push("a flush waits until the storage restored");
+      }
+    });
+  };
+
   const signIn = (next: JunctionIdentity) => {
     if (JSON.stringify(next) !== JSON.stringify(identity.get())) {
       changes += 1;
@@ -750,7 +758,7 @@ export const createWorld = (
     } else if (act === "lose" || act === "store unsure") {
       settleWrite((write) => write.fail({ committed: act !== "lose" }));
     } else if (act === "flush") {
-      app.junction.storage.flush();
+      flushStorage();
     } else if (act === "restart") {
       restart();
     } else if (act === "wait" || act === "expire") {
