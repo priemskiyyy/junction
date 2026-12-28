@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to attach Junction to react-native-appsflyer 6's onDeepLink before initSdk(), with the option that makes AppsFlyer deliver deep links at all, and how found, deferred and failed results reach routes, provenance and the source's status."
   type: core
   library: "@priemskiyyy/junction-appsflyer-v6"
-  library_version: "0.1.0"
+  library_version: "0.1.2"
 sources:
   - src/appsFlyer.ts
   - src/types/AppsFlyerDeepLinkLike.ts

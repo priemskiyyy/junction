@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/junction-branch",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Branch entry points for Junction: every Branch link the app opens with, the launch and deferred ones included, over the react-native-branch module you inject.",
   "type": "module",
   "license": "MIT",

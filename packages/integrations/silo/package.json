@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/junction-silo",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Silo storage for Junction: the persistent inbox kept in one Silo value, over the value handle you inject.",
   "type": "module",
   "license": "MIT",

@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to make Junction the one reader of the links Detour resolves, the deferred one after an install included, by starting it before DetourProvider mounts, routing Detour's detour:// URLs, and giving Detour's launch processing time, so every Detour link becomes exactly one intent with Detour's own claim about deferral."
   type: core
   library: "@priemskiyyy/junction-detour"
-  library_version: "0.1.0"
+  library_version: "0.1.2"
 sources:
   - src/detour.ts
   - src/types/DetourLike.ts

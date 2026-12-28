@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to hand the app's own react-native-branch module to Junction so every clicked Branch link, the launch and deferred ones included, becomes one routed intent, and why Junction has to be Branch's first subscriber to receive the link that launched the app."
   type: core
   library: "@priemskiyyy/junction-branch"
-  library_version: "0.1.0"
+  library_version: "0.1.2"
 sources:
   - src/branch.ts
   - src/types/BranchInput.ts

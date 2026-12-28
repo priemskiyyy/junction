@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to hand Adjust's deferred deep link to Junction through the AdjustConfig the app already builds, in the one order react-native-adjust wires it, so the link a new install came through becomes exactly one deferred intent and never a second one through the operating system."
   type: core
   library: "@priemskiyyy/junction-adjust"
-  library_version: "0.1.0"
+  library_version: "0.1.2"
 sources:
   - src/adjust.ts
   - src/types/AdjustConfigLike.ts

@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/junction-detour",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Detour entry points for Junction: every link Detour resolves, the deferred one after an install included, over the Detour module you inject.",
   "type": "module",
   "license": "MIT",
