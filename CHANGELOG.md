@@ -6,6 +6,8 @@
 - Core: a Junction that a listener disposes while its storage restores stays disposed. It used to come back to life: it accepted intents, ran handlers and could lease one intent again without end.
 - Core: `dispatch()` and a source's push are refused as `disposed` while `dispose()` runs. They used to be accepted and lost.
 - Core: `commit()` runs no effect when a listener of `effect committed` switches the account or disposes the Junction, and throws `STALE_EXECUTION` as soon as `identity changed` is told. The effect used to run for the account that had left.
+- Core: an intent dispatched by a listener of your identity store that is older than `junction.start()` binds to the account that came. It bound to the account that left, because Junction had not heard of the change yet, and `commit()` in such a listener still ran its effect.
+- Core: `retry()`, `cancel()`, `storage.flush()` and `storage.reset()` wait for the storage from inside a listener of `start()` too. They used to answer `not-started` or `hydrating` there.
 - Core: an identity store that changes its object in place is noticed. The attempt of the account that left used to go on.
 - Core: an identity `status` that is none of the three reads as `restoring`. Account-bound intents used to run without an account, or stopped every intent behind them.
 - Core: the launch read of an attachment is called with its object, as its `dispose` is, so a class works.

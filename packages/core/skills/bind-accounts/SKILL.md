@@ -108,7 +108,7 @@ Use this when writing the identity store over your auth state, as in the setup.
 | `anonymous`     | Nobody is signed in                                  |
 | `authenticated` | Someone is signed in; `account` holds their `{ id }` |
 
-- `subscribe` must call its listener on every change. Junction reads `get()` only at `start()` and when that listener fires.
+- `subscribe` must call its listener on every change. Junction reads `get()` at `start()`, when that listener fires, and again when an intent is admitted and at each guard of an attempt, so your own older listener can dispatch for the account that came. Nothing else wakes an intent that waits.
 - Junction compares the status and the account id, so returning a new object for the same account is not a change.
 
 ### Bind to the account the payload targets
@@ -313,7 +313,7 @@ export const identity = {
 } satisfies ObservableValue<JunctionIdentity>;
 ```
 
-A no-op `subscribe` compiles, but Junction then reads the identity once, at `start()`. If the session was still loading, account-bound intents wait as `identity-restoring` forever, and a later sign-in never reaches Junction. Source: src/utils/internal/identity/IdentityBinding.ts.
+A no-op `subscribe` compiles, but no sign-in or sign-out then reaches Junction when it happens. If the session was still loading at `start()`, account-bound intents wait as `identity-restoring` until something else, such as another intent, makes Junction read the store again. Source: src/utils/internal/identity/IdentityBinding.ts.
 
 ### MEDIUM: Reporting `anonymous` while the session restores
 

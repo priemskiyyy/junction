@@ -179,26 +179,26 @@
       ]
     },
     "skill:packages/core/skills/bind-accounts/SKILL.md": {
-      "fingerprint": "6128bfa1beede7d0c807a53fc15eeecf447f23008fb26131e7638af6816a911e",
+      "fingerprint": "58faed8aa02a0be7b0b7266919e3be3815746df9289255d623e29e6115faddcb",
       "snapshot": {
         "docs/identity.md": "8c1ea2eb48e2373a92b71dce8181c2e03f854af74378fdd27cc676b258185432",
         "docs/security.md": "7c7908a4d6279e6f0f334ff899e01c5bf120286fdd40678c4e64ab0617cf168c",
-        "packages/core/skills/bind-accounts/SKILL.md": "be65528d7ea7cb0da97cb087bd0384d0aea28870414d2003b79d07b892c15557",
+        "packages/core/skills/bind-accounts/SKILL.md": "a0a1d19b71108c9628701dda5e3b335f636a335f8a32075ad3e3ca515cd94d0f",
         "packages/core/src/types/IntentOptions.ts": "4588815a58964caf87ce35a8a0e3b7bb6fcc8e7d29b962ffdda140c5401534cf",
         "packages/core/src/types/JunctionIdentity.ts": "cae2713459fd9ef46b4677aee1d9f3ca16fbfafd7834887726c2c4021ebcd5aa",
-        "packages/core/src/utils/internal/identity/IdentityBinding.ts": "330a6e11eb7279fbcd9c7ccde81394f30e80ba7e0a40430f3ba8cbe9268bfb3d",
+        "packages/core/src/utils/internal/identity/IdentityBinding.ts": "19d8cdaf8ac683ee33946ce303e22ff86a34c5f5158af4da362233667cfb239a",
         "packages/core/src/utils/internal/inbox/getBinding.ts": "a0d8f3bc64a8111c5f57acc32b968aa58e9eedac7725652013040404eab66028",
         "packages/core/src/utils/internal/routes/prepareIntent.ts": "6194e6afbc9b16ebfaae942e85f10880458f412d553441e312519b33c09f21c0"
       },
-      "head": "6b7f76af858685744696612f3055a87692cfd352",
-      "outcome": "no-change",
-      "reason": "One line of the expires option's documentation. The skill says that a cancelled intent ends cancelled once its handler settles, which is what the code does.",
+      "head": "5fa56c4bf179528436a3d73961b65997b4cc19b9",
+      "outcome": "updated",
+      "reason": "The skill about accounts says when Junction reads the identity store: at start, when the store calls, at each admission and at each guard. The other skills describe what did not change.",
       "evidence": [
-        "Changed: packages/core/src/types/IntentOptions.ts at 6b7f76af858685744696612f3055a87692cfd352"
+        "Changed: packages/core/skills/bind-accounts/SKILL.md, packages/core/src/utils/internal/identity/IdentityBinding.ts at 5fa56c4bf179528436a3d73961b65997b4cc19b9"
       ]
     },
     "skill:packages/core/skills/consume-intents/SKILL.md": {
-      "fingerprint": "0696982cefed658061338ecd5a41100f65b619870d82c62cc91226c385be2f6e",
+      "fingerprint": "61fc6906464f02b5440723337465beca29344038f4fada95a0823016dd914fed",
       "snapshot": {
         "docs/consumers.md": "120c49159d2f33e796defcce4e8724cd5f7422c61d6c5a3f560a73d3634a742f",
         "docs/execution.md": "f60bf258b5f32fc5129cbaad9da5ccbc1f464e44719b2f39c52f8c483f599b47",
@@ -206,18 +206,18 @@
         "packages/core/skills/consume-intents/SKILL.md": "7d0ea68dfb39b7e085f41d8edca5f93c8e643f830d623c80b20c6d87858c3a60",
         "packages/core/src/types/ConsumerOptions.ts": "9dea27876bd2a1250e3f24b7932c1f152dd150967b2d05d1987fd99e62df74e0",
         "packages/core/src/types/IntentExecution.ts": "33271ee876dd2c54d0c47cf461ac09166777246ca981613af3ca03af139d07e3",
-        "packages/core/src/utils/Junction.ts": "70b272a8f6406692e2276802626ae0d6cb38e25443b3c5dd5a4b3a8834ea8875",
+        "packages/core/src/utils/Junction.ts": "674e1f94d35a7570173c6a1d69fdd0e5a4f28c45cb8478d4890f3269d2cc8daa",
         "packages/core/src/utils/internal/consumers/getReadiness.ts": "b8ccc99613b01a5d371d2951dc019f18425ef09ff2c4bfc28622c8525eec4d13",
         "packages/core/src/utils/internal/consumers/selectOwner.ts": "5cbe2e0dd1d37834c702ab8d128020aef9bfbd4e171223b7d37b4437449db097",
         "packages/core/src/utils/internal/execution/Attempt.ts": "2e67ee8db16230d65fd523c803afc8fc9e65687754f6f3243be7fd76ec1f0d76",
         "packages/core/src/utils/internal/execution/getSettlement.ts": "53116d5bbe792614cca5ce018f503ece704812f8c0af25d972afdc6e19155a02",
-        "packages/core/src/utils/internal/inbox/Inbox.ts": "c6550c0fb5223df030b41e99f1ce274caee1878201a3f03965d210b03fe29f01"
+        "packages/core/src/utils/internal/inbox/Inbox.ts": "c16dc5c1d922a31ab470b169e441533c05e7b462e0439bab74afebccd966727f"
       },
-      "head": "6b7f76af858685744696612f3055a87692cfd352",
-      "outcome": "no-change",
-      "reason": "The settlement table names a deadline that passes after a cancel. The skill's own row, that an intent ends expired or cancelled by what invalidated it, still holds.",
+      "head": "5fa56c4bf179528436a3d73961b65997b4cc19b9",
+      "outcome": "updated",
+      "reason": "The skill about accounts says when Junction reads the identity store: at start, when the store calls, at each admission and at each guard. The other skills describe what did not change.",
       "evidence": [
-        "Changed: docs/execution.md, packages/core/src/utils/Junction.ts, packages/core/src/utils/internal/inbox/Inbox.ts at 6b7f76af858685744696612f3055a87692cfd352"
+        "Changed: packages/core/src/utils/Junction.ts, packages/core/src/utils/internal/inbox/Inbox.ts at 5fa56c4bf179528436a3d73961b65997b4cc19b9"
       ]
     },
     "skill:packages/core/skills/debug-intents/SKILL.md": {
@@ -265,7 +265,7 @@
       ]
     },
     "skill:packages/core/skills/junction-runtime/SKILL.md": {
-      "fingerprint": "458132107ed13b2fe3bc4ec33acdffae298f3741d8490acf6382266fdb725503",
+      "fingerprint": "722497b5717c92011efcbe946990178c455e23b75a1871b4a8e16b0ce89e9393",
       "snapshot": {
         "docs/delivery-and-recovery.md": "1bc9fc3b293665d86584e793ec9837384be9cabc581693f666c4b8084f51cdf5",
         "docs/mental-model.md": "f26045afc83329a1226386068e10a665f1788e36f46601703b4bf92aa6404016",
@@ -275,35 +275,35 @@
         "packages/core/src/types/JunctionOptions.ts": "70a19fd044ecac1ee226d0014228b722791e295a689eff62fc4f4e1ca8903d3d",
         "packages/core/src/types/ObservableValue.ts": "278ba375aadbdf9c01e83d07550c84eda00621d9ed944f50be3488c206fb55ab",
         "packages/core/src/types/RecoveryResult.ts": "6f21d952126450737d001ddce107244194cbfe67bee474be8f3b46e88343aea1",
-        "packages/core/src/utils/Junction.ts": "70b272a8f6406692e2276802626ae0d6cb38e25443b3c5dd5a4b3a8834ea8875",
+        "packages/core/src/utils/Junction.ts": "674e1f94d35a7570173c6a1d69fdd0e5a4f28c45cb8478d4890f3269d2cc8daa",
         "packages/core/src/utils/common/ValueStore.ts": "8861cdf64ff4db43a9ffc440be46769c2f88d91b2e50c1b0170a582a6b6b2e8a"
       },
-      "head": "6b7f76af858685744696612f3055a87692cfd352",
-      "outcome": "no-change",
-      "reason": "What a cancel answers did not change, and start() still reports a late launch read the same way.",
+      "head": "5fa56c4bf179528436a3d73961b65997b4cc19b9",
+      "outcome": "updated",
+      "reason": "The skill about accounts says when Junction reads the identity store: at start, when the store calls, at each admission and at each guard. The other skills describe what did not change.",
       "evidence": [
-        "Changed: docs/delivery-and-recovery.md, packages/core/src/utils/Junction.ts at 6b7f76af858685744696612f3055a87692cfd352"
+        "Changed: packages/core/src/utils/Junction.ts at 5fa56c4bf179528436a3d73961b65997b4cc19b9"
       ]
     },
     "skill:packages/core/skills/migrate-to-junction/SKILL.md": {
-      "fingerprint": "2d1fe48a1351c45d9f5f70dd1a1cf9f74e41c2bfac37f896648ae7de08361874",
+      "fingerprint": "a4e3d863b1922b0a3648e9e758c7999f1072b042e47ca61c5a968f144658cde5",
       "snapshot": {
         "docs/getting-started.md": "3c6c4e04d8ff053a4ab3951d8f8f474b02e455d071800b0ed2b0fc2ae1eee5a8",
         "docs/react-native.md": "15410ac19f7e1e457e5c6700d230d9ef21104d37fb304ac1464ff20f79fc936b",
         "docs/routers.md": "a0d536ec3e50f32cb52c54eef626fe2c4759f0011b56ca6fc54bf55a9512a958",
         "docs/sources.md": "c907923a0333fac496241ee520d43d3dca7fe30af84e5a6a9464c384c1bebd39",
         "packages/core/skills/migrate-to-junction/SKILL.md": "10b8642903410c37a477add7f29151cc4b3bf5c3e9b8ff30e1f502c0cc89f09d",
-        "packages/core/src/utils/Junction.ts": "70b272a8f6406692e2276802626ae0d6cb38e25443b3c5dd5a4b3a8834ea8875"
+        "packages/core/src/utils/Junction.ts": "674e1f94d35a7570173c6a1d69fdd0e5a4f28c45cb8478d4890f3269d2cc8daa"
       },
-      "head": "6b7f76af858685744696612f3055a87692cfd352",
-      "outcome": "no-change",
-      "reason": "The age of an observation is for authors of sources. Nothing about moving an app changed.",
+      "head": "5fa56c4bf179528436a3d73961b65997b4cc19b9",
+      "outcome": "updated",
+      "reason": "The skill about accounts says when Junction reads the identity store: at start, when the store calls, at each admission and at each guard. The other skills describe what did not change.",
       "evidence": [
-        "Changed: packages/core/src/utils/Junction.ts at 6b7f76af858685744696612f3055a87692cfd352"
+        "Changed: packages/core/src/utils/Junction.ts at 5fa56c4bf179528436a3d73961b65997b4cc19b9"
       ]
     },
     "skill:packages/core/skills/persist-intents/SKILL.md": {
-      "fingerprint": "79bfe95aca4147be58abc0e54a6d11290e6e4efb6f9a99ce400877ed79b39440",
+      "fingerprint": "b4cfac2dc75c90ea26d7fa012fcedb71e4bb7e876c3093f2b0adc940fcff9620",
       "snapshot": {
         "docs/persistence.md": "2a8705d95d831c8cb1cdde41a205e86f6a4dc7889e759c010ed1686b68cd49c2",
         "docs/writing-a-storage.md": "d60e9ab92bf429556cbe0d407188d4e00c984418eec609a409828ab58c373504",
@@ -311,14 +311,14 @@
         "packages/core/src/testing/testInboxStorage.ts": "cb6f4981995ef24b7a59d8df3edd84d0fd5de468bd8e27dfc2d54df07817325f",
         "packages/core/src/types/InboxStorage.ts": "ab3f1a9f940cbca33ac4530870115495a41045d810f0af2cef613edf06be2414",
         "packages/core/src/types/StorageStatus.ts": "cd0c4485a35fbd4b5606e26bf6dd7bcde2be39cf0f1c5a4cf659be054e2bcb85",
-        "packages/core/src/utils/Junction.ts": "70b272a8f6406692e2276802626ae0d6cb38e25443b3c5dd5a4b3a8834ea8875",
+        "packages/core/src/utils/Junction.ts": "674e1f94d35a7570173c6a1d69fdd0e5a4f28c45cb8478d4890f3269d2cc8daa",
         "packages/core/src/utils/internal/storage/StorageWriter.ts": "24bb9b6f6fb78662fb28d3b2dfb371c329ff6d9e5a37d269fb25e5b2235626f1"
       },
-      "head": "6b7f76af858685744696612f3055a87692cfd352",
-      "outcome": "no-change",
-      "reason": "Deadlines still survive a restart unchanged, and the stored format is the same.",
+      "head": "5fa56c4bf179528436a3d73961b65997b4cc19b9",
+      "outcome": "updated",
+      "reason": "The skill about accounts says when Junction reads the identity store: at start, when the store calls, at each admission and at each guard. The other skills describe what did not change.",
       "evidence": [
-        "Changed: docs/persistence.md, packages/core/src/utils/Junction.ts at 6b7f76af858685744696612f3055a87692cfd352"
+        "Changed: packages/core/src/utils/Junction.ts at 5fa56c4bf179528436a3d73961b65997b4cc19b9"
       ]
     },
     "skill:packages/core/skills/test-intents/SKILL.md": {
@@ -381,7 +381,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "90f59c7de211b2ea16714d1e849b412b1fd45e0df1c51a56b2de6fd9a58ea863",
+      "fingerprint": "ec5958849d3a0a8a434ad0cc988177ea86c7fce36b794dde9ae43df0b7dc510b",
       "snapshot": {
         "_artifacts/domain_map.yaml": "061086daed9f23dd40ea5585fe4b10c67c17587f0be1ab2a035895b24f7241e4",
         "_artifacts/skill_spec.md": "45da4266bf02f9ce36f74f9fae295cdefba1cdd675685e2c46ca8ef324c44867",
@@ -494,7 +494,7 @@
         "packages/adapters/react-native/src/types/LinkingLike.ts": "ff47f8f73975b1f9c9873234849ae96eb3ccb0f800eadc55496cb00037dea05b",
         "packages/adapters/react-native/src/types/LinkingSourceOptions.ts": "c8b64f0ee7dafbabbb9579c1c3899f8c0f01399b6281b91a52715d8d29e512c1",
         "packages/adapters/react-native/src/utils/constants/linking.ts": "8c0f97e3ff9980afbf8b622f29afb24e06ecd36e91a196b250484bfde14e0bdd",
-        "packages/core/skills/bind-accounts/SKILL.md": "be65528d7ea7cb0da97cb087bd0384d0aea28870414d2003b79d07b892c15557",
+        "packages/core/skills/bind-accounts/SKILL.md": "a0a1d19b71108c9628701dda5e3b335f636a335f8a32075ad3e3ca515cd94d0f",
         "packages/core/skills/consume-intents/SKILL.md": "7d0ea68dfb39b7e085f41d8edca5f93c8e643f830d623c80b20c6d87858c3a60",
         "packages/core/skills/debug-intents/SKILL.md": "52c835b310b45de63aef083c15017a41da6064e1e09370a18fbebec8c30dafae",
         "packages/core/skills/debug-intents/references/events.md": "689bebb568dd766ac09b181ac5972d15f514c27bebfe96cf015554e495e8c244",
@@ -535,7 +535,7 @@
         "packages/core/src/types/StorageStatus.ts": "cd0c4485a35fbd4b5606e26bf6dd7bcde2be39cf0f1c5a4cf659be054e2bcb85",
         "packages/core/src/types/UrlRouteOptions.ts": "fbf2257a1e525585e014e2e31f6f31416242e9eeec4c909621bdf330541dfc24",
         "packages/core/src/types/WaitingReason.ts": "b732a54bdc964010e0a4a21ffa9e647b8fa7c5ee3d1bde7b5397930045736d75",
-        "packages/core/src/utils/Junction.ts": "70b272a8f6406692e2276802626ae0d6cb38e25443b3c5dd5a4b3a8834ea8875",
+        "packages/core/src/utils/Junction.ts": "674e1f94d35a7570173c6a1d69fdd0e5a4f28c45cb8478d4890f3269d2cc8daa",
         "packages/core/src/utils/common/ValueStore.ts": "8861cdf64ff4db43a9ffc440be46769c2f88d91b2e50c1b0170a582a6b6b2e8a",
         "packages/core/src/utils/constants/diagnostics.ts": "3d4da6d3015a83137f65d005fe5be192a408484839cd58b0941125db07bb7d8a",
         "packages/core/src/utils/intent.ts": "4b7e1ece27d87d72ac1f29579e5b27bbff4749cd9031d8cb6bf37fc4b69d721e",
@@ -544,8 +544,8 @@
         "packages/core/src/utils/internal/diagnostics/Diagnostics.ts": "7035e1b65d45b152e80bc662c5c406f26da35caf96e5283bf06b2e2b717a5af5",
         "packages/core/src/utils/internal/execution/Attempt.ts": "2e67ee8db16230d65fd523c803afc8fc9e65687754f6f3243be7fd76ec1f0d76",
         "packages/core/src/utils/internal/execution/getSettlement.ts": "53116d5bbe792614cca5ce018f503ece704812f8c0af25d972afdc6e19155a02",
-        "packages/core/src/utils/internal/identity/IdentityBinding.ts": "330a6e11eb7279fbcd9c7ccde81394f30e80ba7e0a40430f3ba8cbe9268bfb3d",
-        "packages/core/src/utils/internal/inbox/Inbox.ts": "c6550c0fb5223df030b41e99f1ce274caee1878201a3f03965d210b03fe29f01",
+        "packages/core/src/utils/internal/identity/IdentityBinding.ts": "19d8cdaf8ac683ee33946ce303e22ff86a34c5f5158af4da362233667cfb239a",
+        "packages/core/src/utils/internal/inbox/Inbox.ts": "c16dc5c1d922a31ab470b169e441533c05e7b462e0439bab74afebccd966727f",
         "packages/core/src/utils/internal/inbox/getBinding.ts": "a0d8f3bc64a8111c5f57acc32b968aa58e9eedac7725652013040404eab66028",
         "packages/core/src/utils/internal/routes/RouteTable.ts": "289fd09cd53ada71ba6ad7f9bbd912fa3ab49d8deb5d6b9cd729b2f740c128eb",
         "packages/core/src/utils/internal/routes/prepareIntent.ts": "6194e6afbc9b16ebfaae942e85f10880458f412d553441e312519b33c09f21c0",
@@ -561,11 +561,11 @@
         "packages/react/src/hooks/useSourceStatus.ts": "bb7a8b83f2227d2ae492be450acee864539a0716616b645c9eff1ef394dc6000",
         "packages/react/src/types/Register.ts": "e4de0a23a71cfbe262bba0e2311e0bbb28d52d8e5913969a5b6a4cddf1824d15"
       },
-      "head": "6b7f76af858685744696612f3055a87692cfd352",
-      "outcome": "no-change",
-      "reason": "The skills cover the same tasks and mistakes. The age of an observation is one more section of write-source.",
+      "head": "5fa56c4bf179528436a3d73961b65997b4cc19b9",
+      "outcome": "updated",
+      "reason": "The skill about accounts says when Junction reads the identity store: at start, when the store calls, at each admission and at each guard. The other skills describe what did not change.",
       "evidence": [
-        "Changed: docs/delivery-and-recovery.md, docs/execution.md, docs/intents.md, docs/persistence.md, docs/testing.md, docs/url-grammar.md, docs/writing-a-source.md, packages/adapters/appsflyer/skills/appsflyer-source/SKILL.md, packages/adapters/detour/README.md, packages/adapters/detour/skills/detour-source/SKILL.md, packages/adapters/detour/src/detour.test.ts, packages/adapters/detour/src/detour.ts, packages/adapters/react-native/README.md, packages/adapters/react-native/skills/linking-source/SKILL.md, packages/adapters/react-native/src/linking.test.ts, packages/adapters/react-native/src/linking.ts, packages/core/skills/declare-intents/SKILL.md, packages/core/skills/declare-intents/references/url-grammar.md, packages/core/skills/write-source/SKILL.md, packages/core/src/types/IntentOptions.ts, packages/core/src/types/SourceAttachment.ts, packages/core/src/types/SourceObservation.ts, packages/core/src/utils/Junction.ts, packages/core/src/utils/internal/inbox/Inbox.ts, packages/core/src/utils/internal/sources/SourceLifetime.ts at 6b7f76af858685744696612f3055a87692cfd352"
+        "Changed: packages/core/skills/bind-accounts/SKILL.md, packages/core/src/utils/Junction.ts, packages/core/src/utils/internal/identity/IdentityBinding.ts, packages/core/src/utils/internal/inbox/Inbox.ts at 5fa56c4bf179528436a3d73961b65997b4cc19b9"
       ]
     },
     "source:CONTRIBUTING.md": {
@@ -715,15 +715,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "88b73a4b0a1c3271aa33597692fb4a99decf3981b1eab68b3e4470d02b131c32",
+      "fingerprint": "7abd38178925741dff0cbf62fdf46c3b28cf7c18cd9ccfb3ed27da1acdb81b36",
       "snapshot": {
-        "CHANGELOG.md": "7a1ef27ee3364bcec65aedf75e6f4a54b5abc550514d61be378d6e694f342ef5"
+        "CHANGELOG.md": "d8f9157c9a7b0d01e446d9c1a97c0845e4c20277b85c045bd987bd53efd808e1"
       },
-      "head": "6b7f76af858685744696612f3055a87692cfd352",
-      "outcome": "no-change",
-      "reason": "Read with its topic. What it changes for an application or a source is in declare-intents, write-source, linking-source and detour-source.",
+      "head": "5fa56c4bf179528436a3d73961b65997b4cc19b9",
+      "outcome": "updated",
+      "reason": "The skill about accounts says when Junction reads the identity store: at start, when the store calls, at each admission and at each guard. The other skills describe what did not change.",
       "evidence": [
-        "Changed: CHANGELOG.md at 6b7f76af858685744696612f3055a87692cfd352"
+        "Changed: CHANGELOG.md at 5fa56c4bf179528436a3d73961b65997b4cc19b9"
       ]
     },
     "source:README.md": {
@@ -1051,15 +1051,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "c6a6a22c36e35ad434837bce2de3da3d6fce954b1b45ea5801113229ba64f556",
+      "fingerprint": "fa2538f3d1a93afb8c865d374d345304ba18a09ebb07f77fbf61330a8f8eb52e",
       "snapshot": {
-        "scripts/mutants.mjs": "80a063fcbaaa96e061a8a514dcc58e2931ab1354b9fe523115436566c9df717c"
+        "scripts/mutants.mjs": "94345ffb9d20e7cefe0df128d56bcd19cb998df1131889ac29a6ab0d8039019d"
       },
-      "head": "6b7f76af858685744696612f3055a87692cfd352",
-      "outcome": "no-change",
-      "reason": "Read with its topic. What it changes for an application or a source is in declare-intents, write-source, linking-source and detour-source.",
+      "head": "5fa56c4bf179528436a3d73961b65997b4cc19b9",
+      "outcome": "updated",
+      "reason": "The skill about accounts says when Junction reads the identity store: at start, when the store calls, at each admission and at each guard. The other skills describe what did not change.",
       "evidence": [
-        "Changed: scripts/mutants.mjs at 6b7f76af858685744696612f3055a87692cfd352"
+        "Changed: scripts/mutants.mjs at 5fa56c4bf179528436a3d73961b65997b4cc19b9"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -3151,15 +3151,15 @@
       ]
     },
     "source:packages/core/src/utils/identity.test.ts": {
-      "fingerprint": "232bf97b4dfa0600a74044adedff0e4920890fbf23e6a789977de7698cb866cd",
+      "fingerprint": "004ba90dd90aeff3187e72e30037d8b00c2ea476e590918df94605ddda2cafce",
       "snapshot": {
-        "packages/core/src/utils/identity.test.ts": "bf3d7bacd4ac60893b05aaa83f8ea8063e09ef91f45b08919fc09ffeba02b52c"
+        "packages/core/src/utils/identity.test.ts": "e6ff9b40ec7d7f905d04e5594022038c56388095002a5727b1e620ad40a5541a"
       },
-      "head": "6c313b8f5f0695b4148f027831012b93ad08546f",
-      "outcome": "no-change",
-      "reason": "Six tests dispose what they opened, and the mutation runner has a longer limit when a mistake runs alone.",
+      "head": "5fa56c4bf179528436a3d73961b65997b4cc19b9",
+      "outcome": "updated",
+      "reason": "The skill about accounts says when Junction reads the identity store: at start, when the store calls, at each admission and at each guard. The other skills describe what did not change.",
       "evidence": [
-        "Changed: packages/core/src/utils/identity.test.ts at 6c313b8f5f0695b4148f027831012b93ad08546f"
+        "Changed: packages/core/src/utils/identity.test.ts at 5fa56c4bf179528436a3d73961b65997b4cc19b9"
       ]
     },
     "source:packages/core/src/utils/intent.test.ts": {
@@ -3499,15 +3499,15 @@
       ]
     },
     "source:packages/core/src/utils/persistence.test.ts": {
-      "fingerprint": "38787e86cf3edac9593ed65074b2bca4fcd5f771ae353a8b9b520f64ec091e81",
+      "fingerprint": "95cc7af572580a122a0bfc0aff193aba030dc1e748765040bb54f4ab59d09120",
       "snapshot": {
-        "packages/core/src/utils/persistence.test.ts": "ac22534a341510cd3b2c65618f135e8bf25277d1645bffa1cb88e55591819ffd"
+        "packages/core/src/utils/persistence.test.ts": "e6a7f451ee49666340c58b4e1ff75136b3dfe43647f362f92f3afa88157c49c9"
       },
-      "head": "6b7f76af858685744696612f3055a87692cfd352",
-      "outcome": "no-change",
-      "reason": "Read with its topic. What it changes for an application or a source is in declare-intents, write-source, linking-source and detour-source.",
+      "head": "5fa56c4bf179528436a3d73961b65997b4cc19b9",
+      "outcome": "updated",
+      "reason": "The skill about accounts says when Junction reads the identity store: at start, when the store calls, at each admission and at each guard. The other skills describe what did not change.",
       "evidence": [
-        "Changed: packages/core/src/utils/persistence.test.ts at 6b7f76af858685744696612f3055a87692cfd352"
+        "Changed: packages/core/src/utils/persistence.test.ts at 5fa56c4bf179528436a3d73961b65997b4cc19b9"
       ]
     },
     "source:packages/core/src/utils/races.test.ts": {
@@ -3919,15 +3919,15 @@
       ]
     },
     "source:packages/core/src/laws/createWorld.fixture.ts": {
-      "fingerprint": "a9d21ebec4654839ed42252d38a81d722e56bae742c75b6f2189a2ed49e71035",
+      "fingerprint": "db1677c3a8b0b315ecd739c7e4247545927f1432f1ba9aac4cea197a95504ac0",
       "snapshot": {
-        "packages/core/src/laws/createWorld.fixture.ts": "d3dcea58f38f4f4cfc80580f011b03a2d6cf6a5c3391b1927ef67e3c85fd8d65"
+        "packages/core/src/laws/createWorld.fixture.ts": "fb603362679a5e4160881225d22d17385ba055f59199d634fde2adce69d44e38"
       },
-      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
+      "head": "04b4446073e78f81fbdf3c545a2995547d9df6ca",
       "outcome": "no-change",
-      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "reason": "A fixture of the laws. No skill describes it.",
       "evidence": [
-        "Changed: packages/core/src/laws/createWorld.fixture.ts at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+        "Changed: packages/core/src/laws/createWorld.fixture.ts at 04b4446073e78f81fbdf3c545a2995547d9df6ca"
       ]
     },
     "source:packages/core/src/laws/findBroken.fixture.ts": {
@@ -3991,15 +3991,15 @@
       ]
     },
     "source:packages/core/src/laws/orders.test.ts": {
-      "fingerprint": "c410411a1eeeb943349bf3c50c73730ee01d16ad467960b8d3c6a6aded855443",
+      "fingerprint": "87d3e4ec424d8f1d25bb3d2c7fcd14fc4093a5395886cc97e8aa95942692cd4b",
       "snapshot": {
-        "packages/core/src/laws/orders.test.ts": "f12018c21489058faf2295140314f707e25a09916f0468e0469ec848f9bedb0a"
+        "packages/core/src/laws/orders.test.ts": "28877ad88eb74e23612f9ae7e532f6c648dff5f5ead43f09cf88ce1a61dd01dc"
       },
-      "head": "98dadc62a6af6cb67fa42f16b42aaef7b6eab531",
-      "outcome": "no-change",
-      "reason": "Tests, laws, planted mistakes, workflows and two pages about how Junction is checked. No package changed, so nothing that a skill describes did.",
+      "head": "5fa56c4bf179528436a3d73961b65997b4cc19b9",
+      "outcome": "updated",
+      "reason": "The skill about accounts says when Junction reads the identity store: at start, when the store calls, at each admission and at each guard. The other skills describe what did not change.",
       "evidence": [
-        "Changed: packages/core/src/laws/orders.test.ts at 98dadc62a6af6cb67fa42f16b42aaef7b6eab531"
+        "Changed: packages/core/src/laws/orders.test.ts at 5fa56c4bf179528436a3d73961b65997b4cc19b9"
       ]
     },
     "source:packages/core/src/laws/playStory.fixture.ts": {

@@ -230,6 +230,8 @@ export class Inbox {
   admit = (
     candidate: Candidate,
   ): { admission: Admission; write: Promise<WriteResult> | null } => {
+    this.#identity.refresh();
+
     const refusal = this.#getAdmissionRefusal(candidate);
 
     if (refusal !== null) {
@@ -1017,6 +1019,8 @@ export class Inbox {
   }
 
   #invalidateIfStale = (attempt: Attempt): Invalidation | null => {
+    this.#identity.refresh();
+
     if (attempt.invalidation() !== null) {
       return attempt.invalidation();
     }

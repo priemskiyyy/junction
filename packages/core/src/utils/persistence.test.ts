@@ -1328,6 +1328,43 @@ test("a retry and a cancel made while the storage restores wait for it, and act 
   expect(junction.inbox.get()).toEqual([]);
 });
 
+test("a flush and a cancel made in the notice that the storage restores wait for it too", async () => {
+  const first = createPersistentJunction();
+
+  await first.junction.start();
+  await first.junction.dispatch("openDocument", { documentId: "d" });
+  await first.junction.storage.flush();
+
+  const [waiting] = first.junction.inbox.get();
+
+  first.junction.dispose();
+
+  if (waiting === undefined) {
+    throw new Error("The intent does not wait.");
+  }
+
+  const { junction } = createPersistentJunction({
+    storage: createMockStorage({ stored: first.control.stored() }),
+  });
+
+  const answers: Promise<unknown>[] = [];
+
+  junction.storage.status.subscribe(() => {
+    if (junction.storage.status.get().state !== "hydrating") {
+      return;
+    }
+
+    answers.push(junction.cancel(waiting.id), junction.storage.flush());
+  });
+  junction.start();
+
+  expect(await Promise.all(answers)).toEqual([
+    { status: "applied" },
+    { state: "ready", durability: "committed" },
+  ]);
+  expect(junction.inbox.get()).toEqual([]);
+});
+
 test("a restart from a checkpoint a year ahead of the wall clock keeps Junction time moving, so intents still expire after their own lifetime", async () => {
   vi.useFakeTimers();
   vi.setSystemTime(1_000_000 + 365 * 86_400_000);

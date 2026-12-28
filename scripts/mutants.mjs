@@ -185,6 +185,28 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/inbox/Inbox.ts",
+    find: "    this.#identity.refresh();\n\n    const refusal",
+    replace: "    const refusal",
+    describes:
+      "an intent bound to the account that left, because Junction had not heard yet",
+  },
+  {
+    file: "packages/core/src/utils/internal/inbox/Inbox.ts",
+    find: "    this.#identity.refresh();\n\n    if (attempt.invalidation() !== null)",
+    replace: "    if (attempt.invalidation() !== null)",
+    describes:
+      "an effect for the account that left, because Junction had not heard yet",
+  },
+  {
+    file: "packages/core/src/utils/Junction.ts",
+    find: "    this.#hydration = hydration.promise;\n",
+    replace:
+      "    queueMicrotask(() => {\n      this.#hydration = hydration.promise;\n    });\n",
+    describes:
+      "a cancel from the notice that the storage restores, refused as not started",
+  },
+  {
+    file: "packages/core/src/utils/internal/inbox/Inbox.ts",
     find: "      running.identity !== this.#identity.revision()",
     replace: "      false",
     describes: "a commit for the person before, from a listener of the change",

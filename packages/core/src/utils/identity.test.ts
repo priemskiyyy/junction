@@ -235,6 +235,58 @@ test("A then B then A invalidates the attempt that started under the first A, al
   ]);
 });
 
+test("an intent dispatched by a listener that hears of the account before Junction belongs to the account that came", async () => {
+  const { junction, identity } = createJunction();
+
+  // An application listens to its own store before the Junction starts.
+  identity.identity.subscribe(() => {
+    junction.dispatch("openDocument", { workspaceId: "w", documentId: "d" });
+  });
+  junction.start();
+  identity.set(authenticated("account-4"));
+  await tick();
+
+  expect(junction.inbox.get()).toMatchObject([
+    { binding: { kind: "bound", account: { id: "account-4" } } },
+  ]);
+});
+
+test("the guard fails in a listener that hears of the account before Junction", async () => {
+  const { junction, identity } = createJunction();
+  const held = createDeferred();
+  const navigate = vi.fn();
+  const executions: IntentExecution<string, boolean>[] = [];
+  const codes: string[] = [];
+
+  identity.identity.subscribe(() => {
+    try {
+      executions[0]?.commit(navigate);
+    } catch (error) {
+      if (!(error instanceof JunctionError)) {
+        throw error;
+      }
+
+      codes.push(error.code);
+    }
+  });
+  junction.start();
+  junction.subscribe("openDocument", (_payload, execution) => {
+    executions.push(execution);
+
+    return held.promise;
+  });
+  await junction.dispatch("openDocument", {
+    workspaceId: "w",
+    documentId: "d",
+  });
+  await tick();
+  identity.set(authenticated("account-4"));
+
+  expect(navigate).not.toHaveBeenCalled();
+  expect(codes).toEqual(["STALE_EXECUTION"]);
+  held.resolve();
+});
+
 test("the guard fails the moment the identity store changes, before anything renders again", async () => {
   const { junction, identity } = createJunction();
   const held = createDeferred();
