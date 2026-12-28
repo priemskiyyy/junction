@@ -29,6 +29,8 @@ Every claim these pages make is checked by something that runs. `pnpm check` run
 
 No test runs on a device, a simulator or a provider's servers. Whether a Universal Link verifies, a deferred link matches or a notification is delivered is decided by the operating system and the provider; the fakes model what their SDKs hand the app once they do. The Expo lab is typechecked and bundled for web, iOS and Android, and was run by hand in Expo Go on a simulator.
 
+On 2026-12-28 it also ran by hand, as Release builds, on an iPhone 12 Pro (iOS 18.3) and a Samsung Galaxy A14 (Android 15), with links sent by `devicectl` and `adb`. On both, a link that started the closed app waited in the inbox until somebody signed in and then opened its document, links to the running app opened theirs, and a link that no route takes was ignored. On Android, the first link after the back button was lost and the one after it arrived, which is the limit that the Linking source names. Notifications, shortcuts and the invite were simulated there too.
+
 ## Ten minutes with a phone
 
 What a person with an iPhone and an Android phone can check, in an app of your own with one route, one handler that shows the payload, and `junction.diagnostics.events` on the screen. Each line says what these pages promise.

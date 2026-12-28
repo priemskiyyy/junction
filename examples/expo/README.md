@@ -30,4 +30,4 @@ On a device the OS owns the launch URL, so a link opens Folio's lab only while t
 
 ## Tests
 
-Expo is typechecked (`pnpm --filter example-expo lint:typescript`) and bundled (`pnpm --filter example-expo build` for the web, `build:native` for iOS and Android); `pnpm check` runs neither on a device. It was last run by hand in Expo Go on an iOS 26 simulator, with links opened through the OS, and on the web at a phone's size.
+Expo is typechecked (`pnpm --filter example-expo lint:typescript`) and bundled (`pnpm --filter example-expo build` for the web, `build:native` for iOS and Android); `pnpm check` runs neither on a device. It was last run by hand as Release builds on an iPhone and an Android phone, with [links opened through the OS](../../docs/verification.md#what-was-never-run).
