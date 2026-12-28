@@ -3919,15 +3919,15 @@
       ]
     },
     "source:packages/core/src/laws/createWorld.fixture.ts": {
-      "fingerprint": "b0db6b7be485cc84cecfe2e977d246327fc3272f94fa03b4d4df97c863dfd60e",
+      "fingerprint": "db1677c3a8b0b315ecd739c7e4247545927f1432f1ba9aac4cea197a95504ac0",
       "snapshot": {
-        "packages/core/src/laws/createWorld.fixture.ts": "f0fb98e3dcf0d2d6fa75e73b4e26a3ec1657871c9bb3214a9a2eb4476298e946"
+        "packages/core/src/laws/createWorld.fixture.ts": "fb603362679a5e4160881225d22d17385ba055f59199d634fde2adce69d44e38"
       },
-      "head": "5fa56c4bf179528436a3d73961b65997b4cc19b9",
-      "outcome": "updated",
-      "reason": "The skill about accounts says when Junction reads the identity store: at start, when the store calls, at each admission and at each guard. The other skills describe what did not change.",
+      "head": "04b4446073e78f81fbdf3c545a2995547d9df6ca",
+      "outcome": "no-change",
+      "reason": "A fixture of the laws. No skill describes it.",
       "evidence": [
-        "Changed: packages/core/src/laws/createWorld.fixture.ts at 5fa56c4bf179528436a3d73961b65997b4cc19b9"
+        "Changed: packages/core/src/laws/createWorld.fixture.ts at 04b4446073e78f81fbdf3c545a2995547d9df6ca"
       ]
     },
     "source:packages/core/src/laws/findBroken.fixture.ts": {
