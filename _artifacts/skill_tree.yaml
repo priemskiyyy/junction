@@ -22,6 +22,8 @@ skills:
       - src/utils/intent.ts
       - src/types/IntentOptions.ts
       - src/types/UrlRouteOptions.ts
+      - src/types/EventRouteOptions.ts
+      - src/chime/notifications.ts
       - src/types/QueryReader.ts
       - src/types/Admission.ts
       - src/utils/internal/routes/RouteTable.ts
@@ -29,6 +31,7 @@ skills:
       - priemskiyyy/junction:docs/intents.md
       - priemskiyyy/junction:docs/sources-and-routes.md
       - priemskiyyy/junction:docs/url-grammar.md
+      - priemskiyyy/junction:docs/sources/chime.md
     requires: []
     purpose: Teach how to declare every intent once, with the schema that is its
       trust boundary, and how routes turn what a source observed into exactly
