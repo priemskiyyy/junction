@@ -1,3 +1,4 @@
+import * as chime from "src/chime";
 import * as api from "src/index";
 import * as mock from "src/mock";
 import * as testing from "src/testing";
@@ -9,6 +10,7 @@ test("every entry exports exactly its public runtime names", () => {
     "JunctionError",
     "intent",
   ]);
+  expect(Object.keys(chime)).toEqual(["notifications"]);
   expect(Object.keys(mock).sort()).toEqual([
     "createMockSource",
     "createMockStorage",

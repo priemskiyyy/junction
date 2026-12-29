@@ -11,6 +11,7 @@ sources:
   - src/types/IntentOptions.ts
   - src/types/UrlRouteOptions.ts
   - src/types/EventRouteOptions.ts
+  - src/chime/notifications.ts
   - src/types/QueryReader.ts
   - src/types/Admission.ts
   - src/utils/internal/routes/RouteTable.ts
@@ -18,6 +19,7 @@ sources:
   - priemskiyyy/junction:docs/intents.md
   - priemskiyyy/junction:docs/sources-and-routes.md
   - priemskiyyy/junction:docs/url-grammar.md
+  - priemskiyyy/junction:docs/sources/chime.md
 requires: []
 ---
 
@@ -202,6 +204,7 @@ export const app = new Junction({
 ```
 
 - `match` and `payload` receive the source's input. `match` defaults to always, and one that compares a field narrows the input of `payload`: write `(press) => press.type === "message"`, not `({ type }) => type === "message"`.
+- An app with a Chime from `@priemskiyyy/chime` takes its presses from there: `sources: { presses: notifications({ chime }) }`, with `notifications` from `@priemskiyyy/junction/chime`. Do not call `chime.interactions.consume()` yourself, and do not add the expo-notifications source.
 - Give the event routes of one source `match` functions that cannot overlap.
 - Each source skill documents its input shape and names.
 

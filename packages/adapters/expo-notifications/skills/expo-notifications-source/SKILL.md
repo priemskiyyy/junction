@@ -30,6 +30,7 @@ This skill builds on `@priemskiyyy/junction#declare-intents` and `@priemskiyyy/j
 
 ## Rules
 
+- Do not use it in an app that has a Chime: `notifications({ chime })` from `@priemskiyyy/junction/chime` takes the presses from there, and both would listen to the same ones.
 - Give every route a `match` on `action.id` (see Route each press by its action).
 - Handle presses only through Junction, with no response listener or `useLastNotificationResponse()` of your own (see Handling presses in a listener of your own too).
 - Write handlers that land on the same screen when the launch press arrives twice (see Read the launch press, and expect it twice).

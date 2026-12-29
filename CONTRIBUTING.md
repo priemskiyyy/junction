@@ -4,7 +4,7 @@ Use Node 22.18 or newer and the pnpm version in `package.json`. Run `pnpm instal
 
 ## Layout
 
-- `packages/core`: the runtime, published as `@priemskiyyy/junction` with the `./mock` and `./testing` subpaths.
+- `packages/core`: the runtime, published as `@priemskiyyy/junction` with the `./chime`, `./mock` and `./testing` subpaths. `src/chime/` is the source over a Chime, a sibling that it only knows by its shape.
 - `packages/react`: the React and React Native binding.
 - `packages/adapters/*`: one source package per provider SDK API, published as `@priemskiyyy/junction-<name>`. Packages share nothing privately.
 - `packages/integrations/*`: bridges to sibling libraries, such as the Silo storage.
@@ -15,7 +15,7 @@ Use Node 22.18 or newer and the pnpm version in `package.json`. Run `pnpm instal
 
 Runtime owners and helpers live in `src/utils/`, shared helpers in `src/utils/common/`, constants in `src/utils/constants/<topic>.ts` as UPPER_SNAKE values, and public types in `src/types/`, one type per file. Internal contracts belong in each folder's `internal/` directory, so `src/types/internal/` holds the types no consumer sees and `src/utils/internal/<topic>/` the machinery no consumer may import. The core's mock source and storage live in `src/mock/` and the conformance suites in `src/testing/`. Typecheck-only expectations sit beside their sources as `*.contracts.ts`, and `tests/types/` holds the consumer-view type tests that the root `tsc` checks.
 
-Package roots export the supported public API explicitly, one export per file and no `export *`, and no other file is a barrel. The entry points are `src/index.ts` and the core's `src/mock.ts` and `src/testing.ts`. `src/index.test.ts` pins each entry's runtime names with `Object.keys`.
+Package roots export the supported public API explicitly, one export per file and no `export *`, and no other file is a barrel. The entry points are `src/index.ts` and the core's `src/chime.ts`, `src/mock.ts` and `src/testing.ts`. `src/index.test.ts` pins each entry's runtime names with `Object.keys`.
 
 Every `exports` entry is `types`, then `import`, then `default`, with `import` and `default` on the same ESM file, because React Native consumers run Jest, which needs a resolvable condition. Every package is version `0.1.0` under the MIT license, and the core has zero runtime dependencies.
 

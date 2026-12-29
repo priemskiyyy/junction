@@ -2,6 +2,8 @@
 
 Expo notification entry points for Junction: every press on a notification or one of its actions, the press that launched the app included, through the expo-notifications module your app already set up. The source only listens: it never schedules, presents, dismisses or badges a notification, and never clears the response Expo keeps.
 
+An app with a [Chime](https://github.com/priemskiyyy/chime) takes its presses from there instead, with `notifications` from `@priemskiyyy/junction/chime`: see [the Chime source](https://priemskiyyy.github.io/junction/sources/chime). Both would listen to the same presses.
+
 ## Installation
 
 ```sh

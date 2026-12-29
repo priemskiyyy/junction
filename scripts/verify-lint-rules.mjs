@@ -214,6 +214,7 @@ const probes = [
 
 const reexportingEntries = [
   "packages/core/src/index.ts",
+  "packages/core/src/chime.ts",
   "packages/core/src/mock.ts",
   "packages/core/src/testing.ts",
   "packages/react/src/index.ts",

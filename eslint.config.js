@@ -123,13 +123,17 @@ const testFiles = [
   "packages/**/src/**/*.contracts.ts",
 ];
 
-// The clock is the one place that may read the system time, as the default of the now option.
-const clockDefault = "packages/core/src/utils/internal/runtime/Clock.ts";
+// Only these may read the system time, as the default of their now option.
+const clockDefaults = [
+  "packages/core/src/utils/internal/runtime/Clock.ts",
+  "packages/core/src/chime/notifications.ts",
+];
 
 const entryPoints = [
   "packages/*/src/index.ts",
   "packages/adapters/*/src/index.ts",
   "packages/integrations/*/src/index.ts",
+  "packages/core/src/chime.ts",
   "packages/core/src/mock.ts",
   "packages/core/src/testing.ts",
 ];
@@ -216,7 +220,7 @@ export default tseslint.config(
   },
   {
     files: ["packages/**/src/**/*.{ts,tsx}"],
-    ignores: [...entryPoints, ...testFiles, clockDefault],
+    ignores: [...entryPoints, ...testFiles, ...clockDefaults],
     rules: {
       "no-restricted-syntax": [
         "error",

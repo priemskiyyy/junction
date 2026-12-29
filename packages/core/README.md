@@ -71,7 +71,7 @@ junction.subscribe(
 
 ## Sources and routes
 
-A source is a plain `{ name, native, resource, attach }` over an SDK your application set up; the adapter packages export one per provider. Routes turn a source's input into an intent's payload, keyed by route id:
+A source is a plain `{ name, native, resource, attach }` over an SDK your application set up; the adapter packages export one per provider, and `@priemskiyyy/junction/chime` exports [one over a Chime](https://priemskiyyy.github.io/junction/sources/chime). Routes turn a source's input into an intent's payload, keyed by route id:
 
 - `from.<source>.url({ url, intent, payload })` for sources whose input carries a URL. The pattern holds the scheme, host, optional port and path; each `:name` segment captures one segment into typed `params`, and `query.single(key)`, `query.all(key)` and `query.has(key)` read the query explicitly.
 - `from.<source>.event({ intent, match, payload })` for any input.

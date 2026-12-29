@@ -8,6 +8,7 @@ import type {
   JunctionIdentity,
   ObservableValue,
 } from "@priemskiyyy/junction";
+import type { ChimeLike, ChimePress } from "@priemskiyyy/junction/chime";
 import type { LinkingInput } from "@priemskiyyy/junction-react-native";
 import type { ReactNode } from "react";
 
@@ -17,6 +18,22 @@ type OpenDocument = {
 };
 
 type ShowAnnouncement = { announcementId: string };
+
+type Message = ChimePress & {
+  type: "message";
+  data: { conversationId: string };
+} & (
+    | { kind: "press"; action: null; input: undefined }
+    | { kind: "action"; action: "reply"; input: string }
+  );
+
+type Reminder = ChimePress & {
+  type: "reminder";
+  data: { taskId: string };
+  kind: "press";
+  action: null;
+  input: undefined;
+};
 
 declare global {
   /** The intents most examples declare or extend. */
@@ -33,6 +50,8 @@ declare global {
     typeof intents,
     { links: IncomingSource<LinkingInput, unknown> }
   >;
+  /** The application's own Chime, with a schema of two types. */
+  const chime: ChimeLike<Message | Reminder>;
   /** The application's own identity store. */
   const identity: ObservableValue<JunctionIdentity>;
   /** The application's own storage for persistent intents. */
