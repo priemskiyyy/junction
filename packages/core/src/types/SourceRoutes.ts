@@ -12,8 +12,11 @@ import type { UrlRouteOptions } from "src/types/UrlRouteOptions";
  * ```
  */
 export type SourceRoutes<TIntents, TInput> = {
-  event: <TName extends keyof TIntents & string>(
-    route: EventRouteOptions<TIntents, TInput, TName>,
+  event: <
+    TName extends keyof TIntents & string,
+    TMatched extends TInput = TInput,
+  >(
+    route: EventRouteOptions<TIntents, TInput, TName, TMatched>,
   ) => Route;
   url: <
     TName extends keyof TIntents & string,

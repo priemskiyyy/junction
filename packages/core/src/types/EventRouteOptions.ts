@@ -3,7 +3,8 @@ import type { RouteCandidate } from "src/types/internal/RouteCandidate";
 
 /**
  * An event route: which inputs it takes, the intent it produces, and the
- * payload it builds, which the intent's schema then validates.
+ * payload it builds, which the intent's schema then validates. A `match` that
+ * compares a discriminant of the input narrows what `payload` gets.
  *
  * @example
  * ```ts
@@ -18,10 +19,11 @@ export type EventRouteOptions<
   TIntents,
   TInput,
   TName extends keyof TIntents & string,
+  TMatched extends TInput = TInput,
 > = {
   intent: TName;
-  // A method, so that one route table holds the routes of every intent; every input matches without it.
-  match?(input: TInput): boolean;
-  // A method, for the same reason.
-  payload(input: TInput): RouteCandidate<IntentInput<TIntents[TName]>>;
+  /** Every input matches without it. */
+  match?: ((input: TInput) => input is TMatched) | ((input: TInput) => boolean);
+  // A method, so that one route table holds the routes of every intent.
+  payload(input: TMatched): RouteCandidate<IntentInput<TIntents[TName]>>;
 };

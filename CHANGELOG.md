@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The `match` of an event route narrows what its `payload` gets: `match: (press) => press.type === "message"`.
+
 ## @priemskiyyy/junction 0.1.2 - 2026-12-29
 
 - `@priemskiyyy/junction/testing` accepts Vitest 5 beside Vitest 4.

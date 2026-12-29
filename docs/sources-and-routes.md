@@ -43,7 +43,7 @@ Two sources may not claim the same native feed: React Native's `Linking` and `ex
 `routes` is called once with typed builders and returns an object keyed by route id, so a duplicate id cannot exist:
 
 - `from.<source>.url({ url, intent, payload })` exists when the source's input has a `url`. `url` is one pattern: a scheme, a host, an optional port and a path, where each `:name` segment captures one segment into `params`. `payload` receives `{ params, query, input }`.
-- `from.<source>.event({ intent, match, payload })` exists for every source. `match` and `payload` receive the source's input, and `match` defaults to always.
+- `from.<source>.event({ intent, match, payload })` exists for every source. `match` and `payload` receive the source's input, and `match` defaults to always. A `match` that compares a field, such as `(press) => press.type === "message"`, narrows what `payload` gets.
 
 A route's `payload` returns the payload before validation. Its keys are checked against the intent's input type, and its values stay `unknown`: only the schema can prove them. `query.single(key)` reads one value and throws on a repeated key, so a link that repeats it fails its route instead of picking one; `query.all(key)` and `query.has(key)` read the rest.
 
