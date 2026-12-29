@@ -10,6 +10,7 @@ sources:
   - src/utils/intent.ts
   - src/types/IntentOptions.ts
   - src/types/UrlRouteOptions.ts
+  - src/types/EventRouteOptions.ts
   - src/types/QueryReader.ts
   - src/types/Admission.ts
   - src/utils/internal/routes/RouteTable.ts
@@ -200,7 +201,7 @@ export const app = new Junction({
 });
 ```
 
-- `match` and `payload` receive the source's input. `match` defaults to always.
+- `match` and `payload` receive the source's input. `match` defaults to always, and one that compares a field narrows the input of `payload`: write `(press) => press.type === "message"`, not `({ type }) => type === "message"`.
 - Give the event routes of one source `match` functions that cannot overlap.
 - Each source skill documents its input shape and names.
 

@@ -304,3 +304,42 @@ export const optionalInputs = new Junction({
   now: undefined,
   timeout: { initial: backoff, execution: undefined },
 });
+
+type Press =
+  | { type: "mention"; action: null; data: { announcement: string } }
+  | { type: "reminder"; action: "open"; data: { minutes: number } };
+
+export const narrowedInputs = new Junction({
+  intents: { showAnnouncement: intents.showAnnouncement },
+  sources: { presses: createMockSource<Press>().source },
+  routes: ({ from }) => ({
+    mention: from.presses.event({
+      intent: "showAnnouncement",
+      match: (press) => press.type === "mention",
+      payload: ({ data }) => {
+        expectTypeOf(data).toEqualTypeOf<{ announcement: string }>();
+
+        return { announcementId: data.announcement, count: "1" };
+      },
+    }),
+    reminder: from.presses.event({
+      intent: "showAnnouncement",
+      match: (press) => press.type === "reminder" && press.action === "open",
+      payload: ({ data }) => ({
+        // @ts-expect-error The matched press has no announcement.
+        announcementId: data.announcement,
+        count: String(data.minutes),
+      }),
+    }),
+    destructured: from.presses.event({
+      intent: "showAnnouncement",
+      // A parameter taken apart narrows nothing, and still matches.
+      match: ({ type }) => type === "mention",
+      payload: (press) => {
+        expectTypeOf(press).toEqualTypeOf<Press>();
+
+        return { announcementId: press.type, count: "1" };
+      },
+    }),
+  }),
+});
