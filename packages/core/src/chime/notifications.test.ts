@@ -372,6 +372,100 @@ test("a Junction disposed before it could take a press leaves it to the next one
   expect(fake.chime.interactions.get()).toEqual([]);
 });
 
+test("a press whose write fails after the Junction was disposed stays in the Chime, and the next Junction gets it", async () => {
+  const { storage, control } = createMockStorage();
+  const fake = createFakeChime();
+  const first = createApplication({ fake, storage });
+
+  await first.junction.start();
+  control.hold();
+
+  const id = fake.press();
+
+  await tick();
+  first.junction.dispose();
+  control.writes.at(-1)?.fail({ committed: false });
+  control.release();
+  await tick();
+
+  expect(fake.chime.interactions.get()).toEqual([{ id, state: "uncertain" }]);
+
+  const second = createApplication({ fake, storage });
+
+  second.open();
+  await second.junction.start();
+  await fake.chime.interactions.retry(id, { uncertain: true });
+  await tick();
+
+  expect(second.opened).toEqual(["d-1"]);
+  expect(fake.chime.interactions.get()).toEqual([]);
+});
+
+test("a press whose write lands after the Junction was disposed is handled once, also when it is retried in the Chime", async () => {
+  const { storage, control } = createMockStorage();
+  const fake = createFakeChime();
+  const first = createApplication({ fake, storage });
+
+  await first.junction.start();
+  control.hold();
+
+  const id = fake.press();
+
+  await tick();
+  first.junction.dispose();
+  control.release();
+  await tick();
+
+  const second = createApplication({ fake, storage });
+
+  second.open();
+  await second.junction.start();
+  await tick();
+  await fake.chime.interactions.retry(id, { uncertain: true });
+  await tick();
+
+  expect(second.opened).toEqual(["d-1"]);
+  expect(fake.chime.interactions.get()).toEqual([]);
+});
+
+test("a press that a disposed Junction had only in memory stays in the Chime", async () => {
+  const { junction, chime, press } = createApplication();
+
+  await junction.start();
+
+  const id = press();
+
+  junction.dispose();
+  await tick();
+
+  expect(chime.interactions.get()).toEqual([{ id, state: "uncertain" }]);
+});
+
+test("the app goes to the background while a write fails: Junction keeps the press, and the Chime keeps nothing of it", async () => {
+  const { storage, control } = createMockStorage();
+
+  const { junction, opened, open, chime, press, goBehind, comeBack } =
+    createApplication({ storage });
+
+  await junction.start();
+  control.hold();
+  press();
+  await tick();
+  goBehind();
+  control.writes.at(-1)?.fail({ committed: false });
+  control.release();
+  await tick();
+  comeBack();
+
+  expect(chime.interactions.get()).toEqual([]);
+
+  open();
+  await junction.storage.flush();
+  await tick();
+
+  expect(opened).toEqual(["d-1"]);
+});
+
 test("a Chime that has another consumer fails the source and says so, and that consumer keeps the presses", async () => {
   const fake = createFakeChime();
   const consumer = vi.fn();

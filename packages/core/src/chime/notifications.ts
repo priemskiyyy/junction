@@ -1,7 +1,9 @@
 import type { ChimePress } from "src/chime/types/ChimePress";
 import type { ChimeSourceOptions } from "src/chime/types/ChimeSourceOptions";
+import type { Admission } from "src/types/Admission";
 import type { IncomingSource } from "src/types/IncomingSource";
 import type { SourceObservation } from "src/types/SourceObservation";
+import { assertUnreachable } from "src/utils/common/assertUnreachable";
 import { IDENTIFIER_LENGTH } from "src/utils/constants/limits";
 
 const getOccurrence = (
@@ -22,6 +24,27 @@ const getUnroutedError = ({ type, action }: ChimePress) => {
   }
 
   return new Error(`No route takes the action "${action}" of "${type}".`);
+};
+
+// Whether Junction answers for the press from here on. One disposed meanwhile may have lost what it took.
+const isSettled = (admission: Admission, isDisposed: boolean) => {
+  if (
+    admission.status === "accepted" ||
+    admission.status === "duplicate" ||
+    admission.status === "unconfirmed"
+  ) {
+    return !isDisposed;
+  }
+
+  if (admission.status === "rejected") {
+    return !admission.retryable && admission.reason !== "disposed";
+  }
+
+  if (admission.status === "ignored") {
+    return true;
+  }
+
+  return assertUnreachable(admission);
 };
 
 /**
@@ -45,6 +68,8 @@ export const notifications = <TPress extends ChimePress, TChime>({
   native: chime,
   resource: "notifications",
   attach: (sink) => {
+    const state = { disposed: false };
+
     const registration = chime.interactions.consume(
       async (press, { signal, idempotency }) => {
         const timestamp = now();
@@ -63,13 +88,9 @@ export const notifications = <TPress extends ChimePress, TChime>({
           sink.fail(getUnroutedError(press));
         }
 
-        if (
-          admission.status === "rejected" &&
-          (admission.retryable || admission.reason === "disposed")
-        ) {
-          throw new Error(
-            `Junction did not take the press: ${admission.reason}.`,
-          );
+        // Thrown so that the press stays in the Chime: as failed, or as the uncertain one it already is.
+        if (!isSettled(admission, state.disposed)) {
+          throw new Error("Junction does not keep the press.");
         }
 
         // The Chime gave up on this attempt meanwhile and keeps the press as uncertain, but it is settled here.
@@ -80,6 +101,11 @@ export const notifications = <TPress extends ChimePress, TChime>({
       { ready: true },
     );
 
-    return { dispose: registration.dispose };
+    return {
+      dispose: () => {
+        state.disposed = true;
+        registration.dispose();
+      },
+    };
   },
 });
