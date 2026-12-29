@@ -248,7 +248,7 @@ export class SourceLifetime {
         ...status,
         error: new JunctionError({
           code: "SOURCE_ERROR",
-          message: "The provider reported an error.",
+          message: "The source reported an error.",
           cause: error,
         }),
       });

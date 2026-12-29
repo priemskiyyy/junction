@@ -537,6 +537,12 @@ export const mutants = [
     describes: "a press that grows younger on its way out of the Chime",
   },
   {
+    file: "packages/core/src/chime/notifications.ts",
+    find: "          sink.fail(getUnroutedError(press));\n",
+    replace: "",
+    describes: "a press that no route takes and nobody hears of",
+  },
+  {
     file: "packages/core/src/utils/internal/inbox/Inbox.ts",
     find: "      candidate.timestamp + candidate.lifetime,\n",
     replace: "",

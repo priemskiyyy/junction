@@ -46,7 +46,7 @@ export const pushPresses = (sdk: PushSdk): IncomingSource<Press, PushSdk> => ({
 - `name` names the adapter in diagnostics. `native` is the SDK, typed as your own, which `junction.source(key).native` returns. `resource` is the exclusive native feed it listens to, or `null`: two sources of one Junction may not claim the same one.
 - `attach(sink)` is called once by `start()`, synchronously. It installs the listener before it returns, so an SDK that needs its listener early gets it, and it may push or fail from inside `attach`: what it pushes is admitted, and what it reports shows on the status, once it returns.
 - `sink.push(observation)` answers with the admission. An observation is `{ input, deferred?, age?, expires?, interaction? }`: the input under the provider's own names, the provider's claim about deferral, how old it is and how long it stays valid when the source knows, and an occurrence key when the provider documents one.
-- `sink.fail(error)` reports a provider error on the source's status and keeps it attached.
+- `sink.fail(error)` reports an error, such as the provider's, on the source's status and keeps it attached.
 - `initial()` is the launch read: the entry point that launched the app, as an observation, `null` for none, a throw for a failed read. Junction calls it once, after the listener exists, counts the deadline from the moment the read starts unless the observation claims an `age`, and times it out with `timeout.initial`; a late answer is still admitted, as the launch.
 - `dispose()` removes every listener `attach` installed. It never shuts the SDK down, and Junction ignores whatever arrives after it anyway.
 

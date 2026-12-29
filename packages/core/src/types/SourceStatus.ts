@@ -16,7 +16,7 @@ export type SourceStatus =
       state: "attached";
       initial:
         "pending" | "received" | "empty" | "failed" | "timed-out" | "none";
-      /** The last error that left the source attached: the provider's, or its launch read's failure or timeout, which a late answer clears. */
+      /** The last error that left the source attached: the one it reported, or its launch read's failure or timeout, which a late answer clears. */
       error: JunctionError<
         "SOURCE_ERROR" | "INITIAL_READ_FAILED" | "INITIAL_READ_TIMED_OUT"
       > | null;

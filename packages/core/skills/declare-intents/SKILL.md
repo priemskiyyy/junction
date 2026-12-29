@@ -204,7 +204,7 @@ export const app = new Junction({
 ```
 
 - `match` and `payload` receive the source's input. `match` defaults to always, and one that compares a field narrows the input of `payload`: write `(press) => press.type === "message"`, not `({ type }) => type === "message"`.
-- An app with a Chime from `@priemskiyyy/chime` takes its presses from there: `sources: { presses: notifications({ chime }) }`, with `notifications` from `@priemskiyyy/junction/chime`. Do not call `chime.interactions.consume()` yourself, and do not add the expo-notifications source.
+- An app with a Chime from `@priemskiyyy/chime` takes its presses from there: `sources: { presses: notifications({ chime }) }`, with `notifications` from `@priemskiyyy/junction/chime`. Do not call `chime.interactions.consume()` yourself, and do not add the expo-notifications source. Let one route of each notification take what the others do not, such as `press.type === "message" && press.action !== "reply"`: a press without a route does nothing, and only the `error` of `junction.source("presses").status` names it.
 - Give the event routes of one source `match` functions that cannot overlap.
 - Each source skill documents its input shape and names.
 

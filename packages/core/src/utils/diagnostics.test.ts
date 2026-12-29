@@ -72,7 +72,7 @@ test("the snapshot carries no provider error or stored text: its statuses keep e
 
   expect(sources[0]?.status).toMatchObject({
     state: "attached",
-    error: { code: "SOURCE_ERROR", message: "The provider reported an error." },
+    error: { code: "SOURCE_ERROR", message: "The source reported an error." },
   });
   expect(sources[0]?.status).not.toHaveProperty("error.cause");
   expect(storage).toMatchObject({

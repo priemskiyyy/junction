@@ -15,10 +15,19 @@ const getOccurrence = (
   return { key: interaction.id, scope: "runtime" };
 };
 
+const getUnroutedError = ({ type, action }: ChimePress) => {
+  if (action === null) {
+    return new Error(`No route takes a press of "${type}".`);
+  }
+
+  return new Error(`No route takes the action "${action}" of "${type}".`);
+};
+
 /**
  * A source over the presses and actions of a Chime. It is the one consumer of
  * the Chime's queue and only passes them on, so everything that waits, waits
- * in Junction. What Junction cannot take now stays in the Chime as `failed`.
+ * in Junction. What Junction cannot take now stays in the Chime as `failed`,
+ * and a press that no route takes is named by the error of the source's status.
  *
  * @example
  * ```ts
@@ -48,6 +57,10 @@ export const notifications = <TPress extends ChimePress, TChime>({
               : { in: press.expires.at - timestamp },
           interaction: getOccurrence(press, idempotency),
         });
+
+        if (admission.status === "ignored") {
+          sink.fail(getUnroutedError(press));
+        }
 
         if (
           admission.status === "rejected" &&
