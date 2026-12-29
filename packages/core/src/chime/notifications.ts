@@ -12,7 +12,8 @@ const getOccurrence = (
     return { key: idempotency.key, scope: "installation" };
   }
 
-  return { key: interaction.id, scope: "runtime" };
+  // The Chime's own id is random for each run, and the next Junction may get the same press with it.
+  return { key: interaction.id, scope: "installation" };
 };
 
 const getUnroutedError = ({ type, action }: ChimePress) => {
