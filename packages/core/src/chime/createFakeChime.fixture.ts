@@ -1,4 +1,5 @@
 import type { ChimePress } from "src/chime/types/ChimePress";
+import { createId } from "src/utils/common/createId";
 
 export type Press = ChimePress & {
   type: "document";
@@ -21,6 +22,8 @@ const TIMEOUT = 30_000;
 // Modelled on the queue of Chime 0.1.1: one consumer, one press at a time and oldest first, a press handed over only while the app is in front, a handler that returns removes its press, one that throws parks it as failed, and one abandoned by the background, its own disposal or the timeout parks it as uncertain and aborts.
 export const createFakeChime = () => {
   const entries = new Map<string, Entry>();
+  // Two of them never name two presses alike, not even after a restart.
+  const runtime = createId();
 
   const state: {
     consumer: Handler | null;
@@ -169,7 +172,7 @@ export const createFakeChime = () => {
     } = {}) => {
       state.presses += 1;
 
-      const id = `interaction-${state.presses}`;
+      const id = `interaction-${runtime}-${state.presses}`;
 
       entries.set(id, {
         press: {

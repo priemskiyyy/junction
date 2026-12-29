@@ -514,15 +514,21 @@ export const mutants = [
   },
   {
     file: "packages/core/src/chime/notifications.ts",
-    find: '  return { key: interaction.id, scope: "runtime" };',
+    find: '  return { key: interaction.id, scope: "installation" };',
     replace: "  return undefined;",
     describes: "a press retried in the Chime and handled twice",
   },
   {
     file: "packages/core/src/chime/notifications.ts",
-    find: 'scope: "installation"',
-    replace: 'scope: "runtime"',
+    find: 'idempotency.key, scope: "installation"',
+    replace: 'idempotency.key, scope: "runtime"',
     describes: "a press of a Chime handled again after a restart",
+  },
+  {
+    file: "packages/core/src/chime/notifications.ts",
+    find: 'interaction.id, scope: "installation"',
+    replace: 'interaction.id, scope: "runtime"',
+    describes: "a press of a Chime handled again by the next Junction",
   },
   {
     file: "packages/core/src/chime/notifications.ts",

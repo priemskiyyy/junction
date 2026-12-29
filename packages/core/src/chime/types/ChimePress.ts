@@ -12,7 +12,7 @@ export type ChimePress = {
   type: string;
   /** The button that was pressed, `null` for the notification itself. */
   action: string | null;
-  /** The Chime's own name of this one press, the same when it is retried. */
+  /** The Chime's own name of this one press, the same when it is retried. No other press has it, not even after a restart. */
   interaction: { id: string };
   captured: { at: number };
   /** When the sender of the notification says it stops being valid. */
