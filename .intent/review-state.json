@@ -344,9 +344,9 @@
       ]
     },
     "skill:packages/core/skills/write-source/SKILL.md": {
-      "fingerprint": "902b6ee6c7e13b4f09495e2dbfc189a8edb501e17cd06380b53d70f46b8cc1e2",
+      "fingerprint": "3996c18568e2108b1fff473790bc2f719544ff8ee4ee46e25a90ac91dbbdcbe7",
       "snapshot": {
-        "docs/writing-a-source.md": "dc05b7971beeeb4d4fdfae7df93fab1c033ac550684331f6aea9498841f95bb5",
+        "docs/writing-a-source.md": "339aa2f05290a84a8dde225e228ee16757f658decb0640e196b66ef4de653e6a",
         "packages/core/skills/write-source/SKILL.md": "dabf2049596333f54774e6933d45d6c0791fa27afb5868853e0ec90e4b3a18eb",
         "packages/core/src/testing/testIncomingSource.ts": "be1da3f18b9fbce666f1ad2374d65510569fbf21154298b4b4b3d2cea0e9b707",
         "packages/core/src/testing/types/IncomingSourceFixture.ts": "a0ca9237261ef9281f116836b938b252f66a41d3b9833946f65722e3ce2e7bd7",
@@ -356,11 +356,11 @@
         "packages/core/src/types/SourceSink.ts": "3456f832f42f083f6fc397f7853522f02c1113fb0dfe4109c0983be8840801e7",
         "packages/core/src/utils/internal/sources/SourceLifetime.ts": "72e30f2589a2491c72270eea3ae10bb3bee0300f46cd57870269d96f9ac0707e"
       },
-      "head": "55458bdbfad463d23c32738cb5c087051f14eb0e",
-      "outcome": "updated",
-      "reason": "declare-intents and migrate-to-junction name the source over a Chime, and declare-intents says how a match narrows its payload. write-source has the expires of an observation. expo-notifications-source says not to use it beside a Chime. What the others teach did not change: they are pending for the version of the last release.",
+      "head": "39c3c5ac465bb51e4d3c74973b25c69f0b1a4b8c",
+      "outcome": "no-change",
+      "reason": "The sentence about a breach of the source contract became a list with the same four rules.",
       "evidence": [
-        "Changed: docs/writing-a-source.md, packages/core/skills/write-source/SKILL.md, packages/core/src/types/SourceObservation.ts at 55458bdbfad463d23c32738cb5c087051f14eb0e"
+        "Changed: docs/writing-a-source.md at 39c3c5ac465bb51e4d3c74973b25c69f0b1a4b8c"
       ]
     },
     "skill:packages/react/skills/react-intents/SKILL.md": {
@@ -384,7 +384,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "41a067cd047cccfd1ff72b6b1527447b5d676e21141c55186ec03e7a9be2b64b",
+      "fingerprint": "bc6630dc3d9667a4455dd2159154450b3e25c5ef6d0b2f74442b5341fe6f8e1f",
       "snapshot": {
         "_artifacts/domain_map.yaml": "061086daed9f23dd40ea5585fe4b10c67c17587f0be1ab2a035895b24f7241e4",
         "_artifacts/skill_spec.md": "45da4266bf02f9ce36f74f9fae295cdefba1cdd675685e2c46ca8ef324c44867",
@@ -416,7 +416,7 @@
         "docs/sources/linking.md": "058fbd21f6b432f05edcb256ac68f89ec8202d94e0081e631807e31eb25f614d",
         "docs/testing.md": "38bdbbf2f0efa07e2dc3051dbc87e6d80d711a7bb6ba0ee115d14c1eafcc3265",
         "docs/url-grammar.md": "3f3ecbaa1ea917f8d5a836bf0074faf993bee8c3f372b13ee60eedd57871e294",
-        "docs/writing-a-source.md": "dc05b7971beeeb4d4fdfae7df93fab1c033ac550684331f6aea9498841f95bb5",
+        "docs/writing-a-source.md": "339aa2f05290a84a8dde225e228ee16757f658decb0640e196b66ef4de653e6a",
         "docs/writing-a-storage.md": "d60e9ab92bf429556cbe0d407188d4e00c984418eec609a409828ab58c373504",
         "packages/adapters/adjust/README.md": "cada64936a5f51ce5d026af7eee708108c5bbf853b7f31529b498069b58ca4de",
         "packages/adapters/adjust/skills/adjust-source/SKILL.md": "bd4e627ce8005e02c67c18ba500686265474e36f9b97172e60693768001d1015",
@@ -567,11 +567,11 @@
         "packages/react/src/hooks/useSourceStatus.ts": "bb7a8b83f2227d2ae492be450acee864539a0716616b645c9eff1ef394dc6000",
         "packages/react/src/types/Register.ts": "e4de0a23a71cfbe262bba0e2311e0bbb28d52d8e5913969a5b6a4cddf1824d15"
       },
-      "head": "55458bdbfad463d23c32738cb5c087051f14eb0e",
-      "outcome": "updated",
-      "reason": "declare-intents and migrate-to-junction name the source over a Chime, and declare-intents says how a match narrows its payload. write-source has the expires of an observation. expo-notifications-source says not to use it beside a Chime. What the others teach did not change: they are pending for the version of the last release.",
+      "head": "39c3c5ac465bb51e4d3c74973b25c69f0b1a4b8c",
+      "outcome": "no-change",
+      "reason": "The sentence about a breach of the source contract became a list with the same four rules.",
       "evidence": [
-        "Changed: _artifacts/skill_tree.yaml, docs/sources-and-routes.md, docs/sources.md, docs/sources/chime.md, docs/writing-a-source.md, packages/adapters/adjust/skills/adjust-source/SKILL.md, packages/adapters/appsflyer-v6/skills/appsflyer-v6-source/SKILL.md, packages/adapters/appsflyer/skills/appsflyer-source/SKILL.md, packages/adapters/branch/skills/branch-source/SKILL.md, packages/adapters/detour/skills/detour-source/SKILL.md, packages/adapters/expo-notifications/README.md, packages/adapters/expo-notifications/skills/expo-notifications-source/SKILL.md, packages/adapters/expo-quick-actions/skills/expo-quick-actions-source/SKILL.md, packages/adapters/react-native/skills/linking-source/SKILL.md, packages/core/skills/bind-accounts/SKILL.md, packages/core/skills/consume-intents/SKILL.md, packages/core/skills/debug-intents/SKILL.md, packages/core/skills/declare-intents/SKILL.md, packages/core/skills/junction-runtime/SKILL.md, packages/core/skills/migrate-to-junction/SKILL.md, packages/core/skills/persist-intents/SKILL.md, packages/core/skills/test-intents/SKILL.md, packages/core/skills/write-source/SKILL.md, packages/core/src/chime/notifications.ts, packages/core/src/types/EventRouteOptions.ts, packages/core/src/types/SourceObservation.ts, packages/core/src/utils/Junction.ts, packages/core/src/utils/internal/inbox/Inbox.ts, packages/react/skills/react-intents/SKILL.md at 55458bdbfad463d23c32738cb5c087051f14eb0e"
+        "Changed: docs/writing-a-source.md at 39c3c5ac465bb51e4d3c74973b25c69f0b1a4b8c"
       ]
     },
     "source:CONTRIBUTING.md": {

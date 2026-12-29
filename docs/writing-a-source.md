@@ -50,7 +50,12 @@ export const pushPresses = (sdk: PushSdk): IncomingSource<Press, PushSdk> => ({
 - `initial()` is the launch read: the entry point that launched the app, as an observation, `null` for none, a throw for a failed read. Junction calls it once, after the listener exists, counts the deadline from the moment the read starts unless the observation claims an `age`, and times it out with `timeout.initial`; a late answer is still admitted, as the launch.
 - `dispose()` removes every listener `attach` installed. It never shuts the SDK down, and Junction ignores whatever arrives after it anyway.
 
-A breach of the contract is contained: an `attach` that throws or answers something other than an attachment fails that source alone, a launch read that answers something other than an observation fails the read, a push that is not an observation, or whose fields throw when read, is refused as `invalid-input`, and a `deferred` that is not a boolean, or an `age` or an `expires.in` that is not a finite number, is kept as no claim.
+A breach of the contract is contained:
+
+- An `attach` that throws or answers something other than an attachment fails that source alone.
+- A launch read that answers something other than an observation fails the read.
+- A push that is not an observation, or whose fields throw when read, is refused as `invalid-input`.
+- A `deferred` that is not a boolean, or an `age` or an `expires.in` that is not a finite number, is kept as no claim.
 
 ## When it came
 
