@@ -45,6 +45,14 @@ On 2026-12-29 the [Chime source](/sources/chime) ran by hand on the same two pho
 
 Not tried: a push from a server, a press on the lock screen, presses closer together, and a press that no route takes. Closing the app in the app switcher did not end its process on the Galaxy, so this says nothing about an app that was closed there.
 
+On the same day the app ran once more on both phones, as a Release build with Chime 0.2.0 and a Junction at `4c99fdb`, which is `b1363ac` on `main`. On both, each of these presses was handled once, as attempt 1 and with the right content:
+
+- A press with the app in the background.
+- A press after the app was ended: there was no process before it and a new one after it.
+- A press while nobody was signed in. It waited as `authentication` and was handled after the sign-in.
+
+Not tried on a phone: `junction.dispose()` while a write is on its way, and a write that fails. What becomes of a press then was tested with a real Chime over its mock adapter, by hand, and with the fake in the tests of the source.
+
 ## Ten minutes with a phone
 
 What a person with an iPhone and an Android phone can check, in an app of your own with one route, one handler that shows the payload, and `junction.diagnostics.events` on the screen. Each line says what these pages promise.
