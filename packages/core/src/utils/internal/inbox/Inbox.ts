@@ -271,7 +271,11 @@ export class Inbox {
     }
 
     const timestamp = candidate.timestamp - candidate.age;
-    const expiresAt = timestamp + prepared.definition.expires.in;
+
+    const expiresAt = Math.min(
+      timestamp + prepared.definition.expires.in,
+      candidate.timestamp + candidate.lifetime,
+    );
 
     if (expiresAt <= this.#now()) {
       return {

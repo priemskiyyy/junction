@@ -92,7 +92,7 @@ Use this when filling in each member of `IncomingSource`, as the setup does.
 | `native`                 | The SDK, returned typed by `junction.source(key).native`; a generic `TSdk extends PushSdk` keeps the app's full SDK type there |
 | `resource`               | Names the exclusive native feed it listens to, or `null`                                                                       |
 | `attach(sink)`           | Called once, synchronously, by `start()`. Installs the listener before it returns                                              |
-| `sink.push(observation)` | Answers the `Admission`. An observation is `{ input, deferred?, age?, interaction? }`                                          |
+| `sink.push(observation)` | Answers the `Admission`. An observation is `{ input, deferred?, age?, expires?, interaction? }`                                |
 | `sink.fail(error)`       | Reports a provider error on the source's status and keeps the source attached                                                  |
 | `initial()`              | The launch read: an observation, `null` for none, or a throw for a failed read                                                 |
 | `dispose()`              | Removes every listener `attach` installed                                                                                      |
@@ -197,6 +197,7 @@ export const widgetTaps = (
 - `age` is the milliseconds since it came, counted back from the push or from the answer of the launch read. The intent's `expires.in` counts from then, and an age past it is `rejected` as `expired`.
 - Leave it out when the source does not know. A push then counts from the push, and a launch read from the moment it began.
 - Answer `age: 0` from a launch read that waits, as one does on Android until there is an activity. Without it, a link that comes more than `expires.in` after the read began is refused as `expired`.
+- `expires: { in }` is the milliseconds until the provider says it stops being valid. The intent expires then, or at its own deadline when that comes first.
 - Take both moments from one clock. A negative age counts as `0`, and one that is not a finite number as no claim.
 
 ### Hold the source to the conformance suite

@@ -327,3 +327,53 @@ test.each([
     expect(effect.mock.calls).toHaveLength(runs);
   },
 );
+
+test("a link whose provider says when it stops being valid ends then, or by the intent's own lifetime when that ends first", async () => {
+  const { junction, links } = start();
+  const input = { url: "myapp://announcements/a-1" };
+
+  await links.emit({ input, age: 60_000, expires: { in: 5_000 } });
+  await links.emit({ input, age: 60_000, expires: { in: 600_000 } });
+  await links.emit({ input, expires: { in: Number.NaN } });
+  await vi.advanceTimersByTimeAsync(0);
+
+  expect(junction.inbox.get()).toMatchObject([
+    { timestamp: 940_000, expires: { at: 1_005_000 } },
+    { timestamp: 940_000, expires: { at: 1_540_000 } },
+    { timestamp: 1_000_000, expires: { at: 1_600_000 } },
+  ]);
+
+  await vi.advanceTimersByTimeAsync(5_000);
+
+  expect(junction.inbox.get()).toHaveLength(2);
+});
+
+test("a link that its provider says is no longer valid is refused as expired", async () => {
+  const { links } = start();
+
+  await expect(
+    links.emit({
+      input: { url: "myapp://announcements/a-1" },
+      expires: { in: 0 },
+    }),
+  ).resolves.toMatchObject({ status: "rejected", reason: "expired" });
+});
+
+test("what a slow launch read says is left counts from its answer", async () => {
+  vi.useFakeTimers();
+  vi.setSystemTime(1_000_000);
+
+  const { junction, links } = createJunction({ initial: "hold" });
+
+  junction.start();
+  await vi.advanceTimersByTimeAsync(1_000);
+  links.initial.settle({
+    input: { url: "myapp://announcements/a-1" },
+    expires: { in: 5_000 },
+  });
+  await vi.advanceTimersByTimeAsync(0);
+
+  expect(junction.inbox.get()).toMatchObject([
+    { timestamp: 1_000_000, expires: { at: 1_006_000 } },
+  ]);
+});

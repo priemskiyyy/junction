@@ -3,6 +3,7 @@
 ## Unreleased
 
 - The `match` of an event route narrows what its `payload` gets: `match: (press) => press.type === "message"`.
+- A source can say how long its observation stays valid with the optional `expires: { in }`, in milliseconds. The intent expires then, or at its own deadline when that comes first.
 
 ## @priemskiyyy/junction 0.1.2 - 2026-12-29
 
