@@ -31,6 +31,20 @@ No test runs on a device, a simulator or a provider's servers. Whether a Univers
 
 On 2026-12-28 it also ran by hand, as Release builds, on an iPhone 12 Pro (iOS 18.3) and a Samsung Galaxy A14 (Android 15), with links sent by `devicectl` and `adb`. On both, a link that started the closed app waited in the inbox until somebody signed in and then opened its document, links to the running app opened theirs, and a link that no route takes was ignored. On Android, the first link after the back button was lost and the one after it arrived, which is the limit that the Linking source names. Notifications, shortcuts and the invite were simulated there too.
 
+### A Chime and a Junction on two phones
+
+On 2026-12-29 the [Chime source](/sources/chime) ran by hand on the same two phones, as Release builds. The app was the Expo example of Chime at `7f36327` with a Junction at `f34ff30` beside it: opening a conversation needed an account and persisted, sending a reply needed neither. The app showed the notifications itself. "Killed" is `am kill` on the Galaxy and `SIGKILL` on the iPhone. On both phones, unless it says otherwise:
+
+- A press with the app in the background was handled once, for the account that was signed in.
+- The button Open was handled once. On the Galaxy also with the process killed, where the press started the app.
+- A reply while nobody was signed in ran at once and without an account, with its text and the id of its notification. On Android the notification was gone after the handler dismissed it.
+- A press while nobody was signed in waited as `authentication` and was handled once after the sign-in, with the same id.
+- A press with the process killed started the app and was handled once. Killed and opened again, the app had nothing waiting and handled nothing.
+- A press that waited for a sign-in when the process was killed was handled once after the next start, with the same id and as attempt 1. Killed and opened once more, nothing came back.
+- Two notifications pressed 3 to 10 seconds apart were handled once each, in the order of the presses: with the process killed on both phones, and with the app in the background on the iPhone. The iPhone had folded the two into a group, the Galaxy showed two entries.
+
+Not tried: a push from a server, a press on the lock screen, presses closer together, and a press that no route takes. Closing the app in the app switcher did not end its process on the Galaxy, so this says nothing about an app that was closed there.
+
 ## Ten minutes with a phone
 
 What a person with an iPhone and an Android phone can check, in an app of your own with one route, one handler that shows the payload, and `junction.diagnostics.events` on the screen. Each line says what these pages promise.
