@@ -496,15 +496,21 @@ export const mutants = [
   },
   {
     file: "packages/core/src/chime/notifications.ts",
-    find: '(admission.retryable || admission.reason === "disposed")',
-    replace: 'admission.reason === "disposed"',
+    find: '!admission.retryable && admission.reason !== "disposed"',
+    replace: 'admission.reason !== "disposed"',
     describes: "a press that the full inbox refused, completed in the Chime",
   },
   {
     file: "packages/core/src/chime/notifications.ts",
-    find: '(admission.retryable || admission.reason === "disposed")',
-    replace: "admission.retryable",
+    find: '!admission.retryable && admission.reason !== "disposed"',
+    replace: "!admission.retryable",
     describes: "a press that a disposed Junction never took, thrown away",
+  },
+  {
+    file: "packages/core/src/chime/notifications.ts",
+    find: "return !isDisposed;",
+    replace: "return true;",
+    describes: "a press lost with the Junction that took it and was disposed",
   },
   {
     file: "packages/core/src/chime/notifications.ts",
