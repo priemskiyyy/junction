@@ -853,15 +853,15 @@
       ]
     },
     "source:docs/verification.md": {
-      "fingerprint": "ed44ec2d9b256f3cfb2e566f32efa168cc0ca564d85846cb8139fc3c372706e8",
+      "fingerprint": "2f3bc56f53a5db3acee5bc96825dea0dc5be2b34bfca185771273489f4da95e6",
       "snapshot": {
-        "docs/verification.md": "6c0d7ac119d8b3fc332f38b76de21734cb9d2d1f434dbc46b175ad226c3a3ff1"
+        "docs/verification.md": "306a4131883e298ff2619b5d4d538a042811a8be9e4cbce1f0dca4733e6cd766"
       },
-      "head": "b06a4f1d1320b6e85ec886c3cebced02bb8e1c81",
-      "outcome": "updated",
-      "reason": "declare-intents says that one route of each notification takes what the others do not, and where a press without a route is named. debug-intents: a source reports more than the errors of its provider.",
+      "head": "486af207d2cda15b474eecfd0cf1d492b4aa7a8a",
+      "outcome": "no-change",
+      "reason": "No skill describes what ran on a phone.",
       "evidence": [
-        "Changed: docs/verification.md at b06a4f1d1320b6e85ec886c3cebced02bb8e1c81"
+        "Changed: docs/verification.md at 486af207d2cda15b474eecfd0cf1d492b4aa7a8a"
       ]
     },
     "source:eslint.config.js": {
