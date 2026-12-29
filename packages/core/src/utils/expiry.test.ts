@@ -328,6 +328,19 @@ test.each([
   },
 );
 
+test("a source in JavaScript that says null for no lifetime has its link accepted, with the intent's own", async () => {
+  const { junction, links } = start();
+  const input = { url: "myapp://announcements/a-1" };
+
+  await links.emit(
+    Object.defineProperty({ input }, "expires", { value: null }),
+  );
+
+  expect(junction.inbox.get()).toMatchObject([
+    { timestamp: 1_000_000, expires: { at: 1_600_000 } },
+  ]);
+});
+
 test("a link whose provider says when it stops being valid ends then, or by the intent's own lifetime when that ends first", async () => {
   const { junction, links } = start();
   const input = { url: "myapp://announcements/a-1" };

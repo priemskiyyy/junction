@@ -556,7 +556,7 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/sources/getClaimedLifetime.ts",
-    find: " || !Number.isFinite(expires.in)",
+    find: " || !Number.isFinite(lifetime)",
     replace: "",
     describes: "a lifetime that is no number written into a deadline",
   },
