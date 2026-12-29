@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## @priemskiyyy/junction 0.1.3 - 2026-12-30
 
 - `@priemskiyyy/junction/chime` is a source over [Chime](https://github.com/priemskiyyy/chime): `sources: { presses: notifications({ chime }) }`. It takes presses and foreground actions from `chime.interactions`, typed by the schema of the Chime, and Junction's inbox is the only queue where they wait. An app with a Chime uses it instead of `@priemskiyyy/junction-expo-notifications`, which stays for an app without one. To change over, remove your own `chime.interactions.consume()` and handle the intents with `junction.subscribe()` or `useIntent()`.
 - The `match` of an event route narrows what its `payload` gets: `match: (press) => press.type === "message"`.
