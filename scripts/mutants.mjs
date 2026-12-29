@@ -495,6 +495,24 @@ export const mutants = [
     describes: "a NOT_FOUND result pushed as a deep link on AppsFlyer 6",
   },
   {
+    file: "packages/core/src/utils/internal/inbox/Inbox.ts",
+    find: "      candidate.timestamp + candidate.lifetime,\n",
+    replace: "",
+    describes: "an intent that outlives what its provider says",
+  },
+  {
+    file: "packages/core/src/utils/Junction.ts",
+    find: "getClaimedLifetime(observation.expires) + receipt.timestamp - timestamp",
+    replace: "getClaimedLifetime(observation.expires)",
+    describes: "a slow launch read that eats the lifetime its provider gave",
+  },
+  {
+    file: "packages/core/src/utils/internal/sources/getClaimedLifetime.ts",
+    find: " || !Number.isFinite(expires.in)",
+    replace: "",
+    describes: "a lifetime that is no number written into a deadline",
+  },
+  {
     file: "packages/adapters/expo-notifications/src/utils/getPressObservation.ts",
     find: "  if (!perAction || key.length > INTERACTION_KEY_LENGTH) {",
     replace: "  if (key.length > INTERACTION_KEY_LENGTH) {",

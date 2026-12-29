@@ -7,5 +7,7 @@ export type Candidate = {
   provenance: IntentProvenance;
   timestamp: number;
   age: number;
+  /** How many milliseconds after `timestamp` its provider ends it: infinite when it says nothing. */
+  lifetime: number;
   interaction: string | null;
 };

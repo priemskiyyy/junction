@@ -59,6 +59,7 @@ import { prepareIntent } from "src/utils/internal/routes/prepareIntent";
 import { RouteTable } from "src/utils/internal/routes/RouteTable";
 import { Clock } from "src/utils/internal/runtime/Clock";
 import { getClaimedAge } from "src/utils/internal/sources/getClaimedAge";
+import { getClaimedLifetime } from "src/utils/internal/sources/getClaimedLifetime";
 import { resolveSource } from "src/utils/internal/sources/resolveSource";
 import { SourceLifetime } from "src/utils/internal/sources/SourceLifetime";
 import { disposeStorage } from "src/utils/internal/storage/disposeStorage";
@@ -419,6 +420,7 @@ export class Junction<
         provenance: DISPATCH_PROVENANCE,
         timestamp: this.#clock.now(),
         age: 0,
+        lifetime: Number.POSITIVE_INFINITY,
         interaction:
           options.interaction === undefined
             ? null
@@ -583,6 +585,9 @@ export class Junction<
 
     const age = getClaimedAge(observation.age);
 
+    // A launch read that claims no age counts from its start, so a slow one never earns a fresher deadline.
+    const timestamp = age === null ? receipt.startedAt : receipt.timestamp;
+
     return this.#admitPrepared({
       name: resolution.name,
       prepared: resolution.prepared,
@@ -597,9 +602,10 @@ export class Junction<
             ? observation.deferred
             : null,
       }),
-      // A launch read that claims no age counts from its start, so a slow one never earns a fresher deadline.
-      timestamp: age === null ? receipt.startedAt : receipt.timestamp,
+      timestamp,
       age: age ?? 0,
+      lifetime:
+        getClaimedLifetime(observation.expires) + receipt.timestamp - timestamp,
       interaction:
         observation.interaction === undefined
           ? null
