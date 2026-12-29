@@ -3,7 +3,7 @@ import type { SourceObservation } from "src/types/SourceObservation";
 
 /**
  * What an attached source reports to: `push` for an actionable observation,
- * `fail` for a provider error that leaves the source attached.
+ * `fail` for an error that leaves the source attached.
  *
  * @example
  * ```ts

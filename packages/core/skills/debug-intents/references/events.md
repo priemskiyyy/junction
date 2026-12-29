@@ -22,7 +22,7 @@ Every event is `{ type, source, intent, timestamp, context }`:
 | ----------------------- | ----------------------------------------------------------------------------------------------------- |
 | `source attached`       | `null`                                                                                                |
 | `source failed`         | `null`: its `attach` threw or answered something other than an attachment                             |
-| `source error`          | `null`: the source reported a provider error through `sink.fail`                                      |
+| `source error`          | `null`: the source reported an error through `sink.fail`, which its status keeps                      |
 | `source dispose failed` | `null`                                                                                                |
 | `initial read settled`  | `{ initial, late }`: `received`, `empty`, `failed` or `timed-out`, and whether past `timeout.initial` |
 | `callback ignored`      | `null`: a provider called back after its source stopped                                               |

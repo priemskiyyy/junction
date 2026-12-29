@@ -3,7 +3,7 @@ import type { ChimePress } from "src/chime/types/ChimePress";
 export type Press = ChimePress & {
   type: "document";
   data: { workspaceId: string; documentId: string; accountId?: string };
-  action: null;
+  action: "archive" | null;
   input: undefined;
 };
 
@@ -159,11 +159,13 @@ export const createFakeChime = () => {
       key = null,
       expires = null,
       at = Date.now(),
+      action = null,
       ...data
     }: Partial<Press["data"]> & {
       key?: string | null;
       expires?: { at: number } | null;
       at?: number;
+      action?: Press["action"];
     } = {}) => {
       state.presses += 1;
 
@@ -173,7 +175,7 @@ export const createFakeChime = () => {
         press: {
           type: "document",
           data: { workspaceId: "w-1", documentId: "d-1", ...data },
-          action: null,
+          action,
           input: undefined,
           interaction: { id },
           captured: { at },

@@ -22,14 +22,16 @@ type ShowAnnouncement = { announcementId: string };
 type Message = ChimePress & {
   type: "message";
   data: { conversationId: string };
+  ref: { id: string } | null;
 } & (
     | { kind: "press"; action: null; input: undefined }
+    | { kind: "action"; action: "open"; input: undefined }
     | { kind: "action"; action: "reply"; input: string }
   );
 
 type Reminder = ChimePress & {
   type: "reminder";
-  data: { taskId: string };
+  data: { conversationId: string };
   kind: "press";
   action: null;
   input: undefined;
@@ -51,7 +53,9 @@ declare global {
     { links: IncomingSource<LinkingInput, unknown> }
   >;
   /** The application's own Chime, with a schema of two types. */
-  const chime: ChimeLike<Message | Reminder>;
+  const chime: ChimeLike<Message | Reminder> & {
+    displayed: { dismiss: (id: string) => Promise<unknown> };
+  };
   /** The application's own identity store. */
   const identity: ObservableValue<JunctionIdentity>;
   /** The application's own storage for persistent intents. */
@@ -63,6 +67,10 @@ declare global {
       account: string;
       signal: AbortSignal;
     }) => Promise<{ allowed: boolean }>;
+    sendReply: (reply: {
+      conversationId: string;
+      text: string;
+    }) => Promise<void>;
   };
   /** The application's own navigation. The DOM has globals of these names, so verify-snippets declares them inside of each example. */
   const applicationNavigation: {

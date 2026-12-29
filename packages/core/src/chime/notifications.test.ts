@@ -135,6 +135,51 @@ test("a press keeps the age that it had in the Chime, and ends with its notifica
   expect(opened).toEqual(["old"]);
 });
 
+test("a press that no route takes leaves the Chime, and the source names its type and its action", async () => {
+  const { chime, press } = createFakeChime();
+
+  const junction = new Junction({
+    intents: {},
+    sources: { presses: notifications({ chime }) },
+  });
+
+  junction.start();
+
+  const { status } = junction.source("presses");
+
+  press({ action: "archive" });
+  await tick();
+
+  expect(chime.interactions.get()).toEqual([]);
+  expect(status.get()).toMatchObject({
+    state: "attached",
+    error: {
+      code: "SOURCE_ERROR",
+      cause: new Error('No route takes the action "archive" of "document".'),
+    },
+  });
+
+  press();
+  await tick();
+
+  expect(status.get()).toMatchObject({
+    error: { cause: new Error('No route takes a press of "document".') },
+  });
+});
+
+test("a press that a route takes is no error", async () => {
+  const { junction, press } = createApplication();
+
+  junction.start();
+  press();
+  await tick();
+
+  expect(junction.source("presses").status.get()).toMatchObject({
+    state: "attached",
+    error: null,
+  });
+});
+
 test("a press that is too old is gone from both queues", async () => {
   const { junction, chime, press } = createApplication();
 
