@@ -36,6 +36,7 @@ const CANONICAL_PAGES = [
   "sources/adjust.md",
   "sources/detour.md",
   "sources/expo-notifications.md",
+  "sources/chime.md",
   "sources/expo-quick-actions.md",
   "writing-a-source.md",
   "storage/silo.md",

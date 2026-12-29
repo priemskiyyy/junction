@@ -422,6 +422,8 @@ const SCHEMA = `const passthrough = <TValue>() => ({
 
 const CONTRACTS = `import { intent, Junction, JunctionError } from "@priemskiyyy/junction";
 import type { JunctionDiagnosticEvent, JunctionIdentity, ObservableValue } from "@priemskiyyy/junction";
+import { notifications as chimePresses } from "@priemskiyyy/junction/chime";
+import type { ChimeLike, ChimePress } from "@priemskiyyy/junction/chime";
 import { createMockSource, createMockStorage } from "@priemskiyyy/junction/mock";
 import type { IncomingSourceFixture } from "@priemskiyyy/junction/testing";
 import { JunctionProvider, useInbox, useIntent, useJunction, useSourceStatus } from "@priemskiyyy/junction-react";
@@ -456,6 +458,9 @@ declare const Detour: DetourLike;
 declare const Notifications: NotificationsLike;
 declare const QuickActions: QuickActionsLike;
 declare const inbox: SiloValueLike;
+declare const chime: ChimeLike<
+  ChimePress & ({ type: "message"; data: { id: string } } | { type: "reminder"; data: { minutes: number } })
+>;
 
 const expectType = <TCheck extends true>(check: TCheck) => check;
 
@@ -507,6 +512,18 @@ for (const entry of junction.inbox.get()) {
 export const persistent = new Junction({
   intents: { kept: intent(passthrough<{ id: string }>(), { persist: { schema: passthrough<{ id: string }>() } }) },
   storage: silo({ value: inbox }),
+});
+
+export const overChime = new Junction({
+  intents: { showAnnouncement: intent(passthrough<{ announcementId: string }>()) },
+  sources: { presses: chimePresses({ chime }) },
+  routes: ({ from }) => ({
+    message: from.presses.event({
+      intent: "showAnnouncement",
+      match: (press) => press.type === "message",
+      payload: ({ data }) => ({ announcementId: data.id }),
+    }),
+  }),
 });
 
 export const mocked = new Junction({

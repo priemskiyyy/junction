@@ -81,19 +81,19 @@ Junction does not navigate, create or host links, attribute installs, initialize
 
 The npm preview includes every package in the catalog:
 
-| Package                                    | What it is                                                                                                                              |
-| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `@priemskiyyy/junction`                    | The core: intents, routes, the inbox, ownership, delivery, identity, persistence and diagnostics, with its `mock` and `testing` entries |
-| `@priemskiyyy/junction-react`              | `JunctionProvider`, `useIntent`, `useInbox`, `useSourceStatus` and `useJunction`                                                        |
-| `@priemskiyyy/junction-react-native`       | Universal Links, App Links and custom schemes through React Native's `Linking` or `expo-linking`                                        |
-| `@priemskiyyy/junction-branch`             | Branch links, deferred ones included                                                                                                    |
-| `@priemskiyyy/junction-appsflyer`          | AppsFlyer 7 deep links                                                                                                                  |
-| `@priemskiyyy/junction-appsflyer-v6`       | AppsFlyer 6 deep links                                                                                                                  |
-| `@priemskiyyy/junction-adjust`             | Adjust deferred deep links                                                                                                              |
-| `@priemskiyyy/junction-detour`             | Detour links, deferred ones included                                                                                                    |
-| `@priemskiyyy/junction-expo-notifications` | Notification presses through expo-notifications                                                                                         |
-| `@priemskiyyy/junction-expo-quick-actions` | Home screen shortcuts through expo-quick-actions                                                                                        |
-| `@priemskiyyy/junction-silo`               | Persistence over a Silo value, on MMKV or AsyncStorage                                                                                  |
+| Package                                    | What it is                                                                                                                                                           |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@priemskiyyy/junction`                    | The core: intents, routes, the inbox, ownership, delivery, identity, persistence and diagnostics, with its `mock` and `testing` entries, and the source over a Chime |
+| `@priemskiyyy/junction-react`              | `JunctionProvider`, `useIntent`, `useInbox`, `useSourceStatus` and `useJunction`                                                                                     |
+| `@priemskiyyy/junction-react-native`       | Universal Links, App Links and custom schemes through React Native's `Linking` or `expo-linking`                                                                     |
+| `@priemskiyyy/junction-branch`             | Branch links, deferred ones included                                                                                                                                 |
+| `@priemskiyyy/junction-appsflyer`          | AppsFlyer 7 deep links                                                                                                                                               |
+| `@priemskiyyy/junction-appsflyer-v6`       | AppsFlyer 6 deep links                                                                                                                                               |
+| `@priemskiyyy/junction-adjust`             | Adjust deferred deep links                                                                                                                                           |
+| `@priemskiyyy/junction-detour`             | Detour links, deferred ones included                                                                                                                                 |
+| `@priemskiyyy/junction-expo-notifications` | Notification presses through expo-notifications                                                                                                                      |
+| `@priemskiyyy/junction-expo-quick-actions` | Home screen shortcuts through expo-quick-actions                                                                                                                     |
+| `@priemskiyyy/junction-silo`               | Persistence over a Silo value, on MMKV or AsyncStorage                                                                                                               |
 
 The guides live in `docs/` (`pnpm dev:docs`), and the Intent Lab, on the web and on Expo, in `examples/` (`pnpm dev`). `pnpm check:release` runs every check a release needs.
 

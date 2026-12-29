@@ -225,6 +225,7 @@ export default defineConfig({
           { text: "Adjust", link: "/sources/adjust" },
           { text: "Detour", link: "/sources/detour" },
           { text: "Expo notifications", link: "/sources/expo-notifications" },
+          { text: "Chime", link: "/sources/chime" },
           { text: "Expo quick actions", link: "/sources/expo-quick-actions" },
           { text: "Writing a source", link: "/writing-a-source" },
         ],

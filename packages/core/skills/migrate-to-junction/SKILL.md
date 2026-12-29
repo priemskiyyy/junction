@@ -45,6 +45,7 @@ List what the app handles today, and what each piece becomes:
 | Adjust's deferred deep link callback, `DetourProvider` links                  | The provider's source, with event or URL routes         |
 | `addNotificationResponseReceivedListener`, `useLastNotificationResponse`      | The notifications source and event routes               |
 | `getLastNotificationResponse`                                                 | The notifications source and event routes               |
+| `chime.interactions.consume()` of `@priemskiyyy/chime`                        | The Chime source and event routes                       |
 | A ref, store or storage key holding a pending deep link                       | An intent that waits: readiness, `account` or `persist` |
 
 ## Core Patterns

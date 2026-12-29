@@ -495,6 +495,48 @@ export const mutants = [
     describes: "a NOT_FOUND result pushed as a deep link on AppsFlyer 6",
   },
   {
+    file: "packages/core/src/chime/notifications.ts",
+    find: '(admission.retryable || admission.reason === "disposed")',
+    replace: 'admission.reason === "disposed"',
+    describes: "a press that the full inbox refused, completed in the Chime",
+  },
+  {
+    file: "packages/core/src/chime/notifications.ts",
+    find: '(admission.retryable || admission.reason === "disposed")',
+    replace: "admission.retryable",
+    describes: "a press that a disposed Junction never took, thrown away",
+  },
+  {
+    file: "packages/core/src/chime/notifications.ts",
+    find: "        if (signal.aborted) {",
+    replace: "        if (false) {",
+    describes: "a press kept in both queues, the inbox and the Chime",
+  },
+  {
+    file: "packages/core/src/chime/notifications.ts",
+    find: '  return { key: interaction.id, scope: "runtime" };',
+    replace: "  return undefined;",
+    describes: "a press retried in the Chime and handled twice",
+  },
+  {
+    file: "packages/core/src/chime/notifications.ts",
+    find: 'scope: "installation"',
+    replace: 'scope: "runtime"',
+    describes: "a press of a Chime handled again after a restart",
+  },
+  {
+    file: "packages/core/src/chime/notifications.ts",
+    find: " && idempotency.key.length <= IDENTIFIER_LENGTH",
+    replace: "",
+    describes: "a press of a Chime lost for its long message id",
+  },
+  {
+    file: "packages/core/src/chime/notifications.ts",
+    find: "          age: timestamp - press.captured.at,\n",
+    replace: "",
+    describes: "a press that grows younger on its way out of the Chime",
+  },
+  {
     file: "packages/core/src/utils/internal/inbox/Inbox.ts",
     find: "      candidate.timestamp + candidate.lifetime,\n",
     replace: "",

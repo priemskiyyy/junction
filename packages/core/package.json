@@ -38,6 +38,11 @@
       "import": "./dist/index.js",
       "default": "./dist/index.js"
     },
+    "./chime": {
+      "types": "./dist/chime.d.ts",
+      "import": "./dist/chime.js",
+      "default": "./dist/chime.js"
+    },
     "./mock": {
       "types": "./dist/mock.d.ts",
       "import": "./dist/mock.js",
