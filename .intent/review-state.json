@@ -242,15 +242,15 @@
       ]
     },
     "skill:packages/core/skills/declare-intents/SKILL.md": {
-      "fingerprint": "b238131509a334ee1b9ca3ea5c4245dcb4de8653a3c7b3a73073f75a7dab3020",
+      "fingerprint": "df07325207c799cd1d1305657259efe67c422beeb3e63567f7d736049e909e95",
       "snapshot": {
         "docs/intents.md": "875496c017172dde388a3ca802e75b7874b90094936db761e5a64624e0548b81",
         "docs/sources-and-routes.md": "6667a4fcbeecd3ce6c2374229f4699e142e8216c78e691a835b6f7a0467b3a59",
-        "docs/sources/chime.md": "60d8a62dd3e7ad26b6aaf8e0a9489ca0ca1b1c85cc2d3d8b8b58604a7a210f0c",
+        "docs/sources/chime.md": "7f595aabb1c33427cc1f1e09bf7d1eaae043b57472efb93791c6a60312fe56da",
         "docs/url-grammar.md": "3f3ecbaa1ea917f8d5a836bf0074faf993bee8c3f372b13ee60eedd57871e294",
         "packages/core/skills/declare-intents/SKILL.md": "d10c3a9d6acaeb40bfa790ffbaabeb9c26837a4de7499d3463779c299ca98710",
         "packages/core/skills/declare-intents/references/url-grammar.md": "cef6927333fe1ec7ab17ed9eee8ae3fc39fd38fba15fc2df77e89b2c52437230",
-        "packages/core/src/chime/notifications.ts": "efac6f859b3ff22d8b27f9cc61cd47f226669ed3ac62fb35eaee49baf6abdce2",
+        "packages/core/src/chime/notifications.ts": "2a26cc9d040be5787b04cf1b11388e3763bc10bdc0a8ba8e3f68f6f23a93fdfe",
         "packages/core/src/types/Admission.ts": "9d8b6632ac61b42bd70c0c5872597a0377ffd285a7d52aa560e6ae87dd43f26e",
         "packages/core/src/types/EventRouteOptions.ts": "b5cee46e02f60578a0c77008027fd71d7038df9ca6558735c9286d58d820ce82",
         "packages/core/src/types/IntentOptions.ts": "4588815a58964caf87ce35a8a0e3b7bb6fcc8e7d29b962ffdda140c5401534cf",
@@ -260,11 +260,11 @@
         "packages/core/src/utils/internal/routes/RouteTable.ts": "289fd09cd53ada71ba6ad7f9bbd912fa3ab49d8deb5d6b9cd729b2f740c128eb",
         "packages/core/src/utils/internal/routes/prepareIntent.ts": "6194e6afbc9b16ebfaae942e85f10880458f412d553441e312519b33c09f21c0"
       },
-      "head": "b06a4f1d1320b6e85ec886c3cebced02bb8e1c81",
-      "outcome": "updated",
-      "reason": "declare-intents says that one route of each notification takes what the others do not, and where a press without a route is named. debug-intents: a source reports more than the errors of its provider.",
+      "head": "1614449bbdcc519bd6c34333fad54e7025729c80",
+      "outcome": "no-change",
+      "reason": "The skills tell an app to take its presses from the Chime source and to leave the queue to it, and both stay as they are. What the source does with a press when its Junction is disposed, and how a lifetime of null is read, are on the pages of the source, and no skill describes them.",
       "evidence": [
-        "Changed: docs/sources/chime.md, packages/core/skills/declare-intents/SKILL.md, packages/core/src/chime/notifications.ts at b06a4f1d1320b6e85ec886c3cebced02bb8e1c81"
+        "Changed: docs/sources/chime.md, packages/core/src/chime/notifications.ts at 1614449bbdcc519bd6c34333fad54e7025729c80"
       ]
     },
     "skill:packages/core/skills/junction-runtime/SKILL.md": {
@@ -384,7 +384,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "a9ad93fa2df37f3b8ec81dd99918e51fa38af679cb6dfabdd9d632fde856226d",
+      "fingerprint": "e8b9ebef384c347192df6481efc7301eee58dea535596156b6d130889a17e36f",
       "snapshot": {
         "_artifacts/domain_map.yaml": "061086daed9f23dd40ea5585fe4b10c67c17587f0be1ab2a035895b24f7241e4",
         "_artifacts/skill_spec.md": "45da4266bf02f9ce36f74f9fae295cdefba1cdd675685e2c46ca8ef324c44867",
@@ -409,7 +409,7 @@
         "docs/sources/appsflyer-v6.md": "44318f97ef47f98a20322bddf5e685854fb23d9fd289d66d23014c2a4bd5c71c",
         "docs/sources/appsflyer.md": "76a14ea35819a3a2575fdffdad44aff706f2f1d2ada15292971351b4db2675d8",
         "docs/sources/branch.md": "e8cc98adec7163f23ff975ec1bba6e0beef1bce28f3e7270af50c9fd5a2d02e5",
-        "docs/sources/chime.md": "60d8a62dd3e7ad26b6aaf8e0a9489ca0ca1b1c85cc2d3d8b8b58604a7a210f0c",
+        "docs/sources/chime.md": "7f595aabb1c33427cc1f1e09bf7d1eaae043b57472efb93791c6a60312fe56da",
         "docs/sources/detour.md": "e1ebcfb2f2e41f9940e156768f50a59d577abee70290c26d94cbe5298a3044a9",
         "docs/sources/expo-notifications.md": "0822dfa9202985e094a5e17069690b9658c3d960e3ed01fd71562a9da14dc8dd",
         "docs/sources/expo-quick-actions.md": "c3dabb4b12612678d772eeb4ca13eb7d4cf68c214183794c835cd09ba0b763aa",
@@ -509,7 +509,7 @@
         "packages/core/skills/persist-intents/SKILL.md": "950279938c13e00fb24d52ecde696d58ae4a1d482a521685c33d6f8686938a5d",
         "packages/core/skills/test-intents/SKILL.md": "3a6feacd32deee6889140311b555a06c19487f207c23e4ca2a8134258dff3162",
         "packages/core/skills/write-source/SKILL.md": "e21b1c48eadd35c61c99970bde93c7f400fd6cd34b65a48d27b4a407f2e31bd0",
-        "packages/core/src/chime/notifications.ts": "efac6f859b3ff22d8b27f9cc61cd47f226669ed3ac62fb35eaee49baf6abdce2",
+        "packages/core/src/chime/notifications.ts": "2a26cc9d040be5787b04cf1b11388e3763bc10bdc0a8ba8e3f68f6f23a93fdfe",
         "packages/core/src/mock/createMockSource.ts": "4f3703b7464475800621028666d4f7ed8f4e7b168a2a2a7243da0d2b4389956d",
         "packages/core/src/mock/createMockStorage.ts": "c7695710587033628747e67813275490769cabeca5f90e3aecedfa6a3e29614a",
         "packages/core/src/mock/types/MockSource.ts": "5ca7fc7c64f18a9667613dbd2262de0753e5bd206b699f723efa985c4870c057",
@@ -567,11 +567,11 @@
         "packages/react/src/hooks/useSourceStatus.ts": "bb7a8b83f2227d2ae492be450acee864539a0716616b645c9eff1ef394dc6000",
         "packages/react/src/types/Register.ts": "e4de0a23a71cfbe262bba0e2311e0bbb28d52d8e5913969a5b6a4cddf1824d15"
       },
-      "head": "b06a4f1d1320b6e85ec886c3cebced02bb8e1c81",
-      "outcome": "updated",
-      "reason": "declare-intents says that one route of each notification takes what the others do not, and where a press without a route is named. debug-intents: a source reports more than the errors of its provider.",
+      "head": "1614449bbdcc519bd6c34333fad54e7025729c80",
+      "outcome": "no-change",
+      "reason": "The skills tell an app to take its presses from the Chime source and to leave the queue to it, and both stay as they are. What the source does with a press when its Junction is disposed, and how a lifetime of null is read, are on the pages of the source, and no skill describes them.",
       "evidence": [
-        "Changed: docs/sources/chime.md, docs/writing-a-source.md, packages/core/skills/bind-accounts/SKILL.md, packages/core/skills/consume-intents/SKILL.md, packages/core/skills/debug-intents/SKILL.md, packages/core/skills/debug-intents/references/events.md, packages/core/skills/declare-intents/SKILL.md, packages/core/skills/junction-runtime/SKILL.md, packages/core/skills/migrate-to-junction/SKILL.md, packages/core/skills/persist-intents/SKILL.md, packages/core/skills/test-intents/SKILL.md, packages/core/skills/write-source/SKILL.md, packages/core/src/chime/notifications.ts, packages/core/src/types/SourceSink.ts, packages/core/src/types/SourceStatus.ts, packages/core/src/utils/internal/sources/SourceLifetime.ts at b06a4f1d1320b6e85ec886c3cebced02bb8e1c81"
+        "Changed: docs/sources/chime.md, packages/core/src/chime/notifications.ts at 1614449bbdcc519bd6c34333fad54e7025729c80"
       ]
     },
     "source:CONTRIBUTING.md": {
@@ -721,15 +721,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "d7a00b04399fd5ce4ca23eb65c2975765967fa618727f348cafecd1eacfc9c83",
+      "fingerprint": "af3627c3f395109bf71a01594775da464e93b276a53703eecd291a812da753fc",
       "snapshot": {
-        "CHANGELOG.md": "8f736bfca28e7a90589790250f0eb8dd13896633682636fccd0dae5efe6143f3"
+        "CHANGELOG.md": "87ef10394afc1888d03fecd8d0a9353387d3d178be2bf5242ba18524aae8f23b"
       },
-      "head": "b06a4f1d1320b6e85ec886c3cebced02bb8e1c81",
-      "outcome": "updated",
-      "reason": "declare-intents says that one route of each notification takes what the others do not, and where a press without a route is named. debug-intents: a source reports more than the errors of its provider.",
+      "head": "1614449bbdcc519bd6c34333fad54e7025729c80",
+      "outcome": "no-change",
+      "reason": "The skills tell an app to take its presses from the Chime source and to leave the queue to it, and both stay as they are. What the source does with a press when its Junction is disposed, and how a lifetime of null is read, are on the pages of the source, and no skill describes them.",
       "evidence": [
-        "Changed: CHANGELOG.md at b06a4f1d1320b6e85ec886c3cebced02bb8e1c81"
+        "Changed: CHANGELOG.md at 1614449bbdcc519bd6c34333fad54e7025729c80"
       ]
     },
     "source:README.md": {
@@ -1057,15 +1057,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "d1ef62cf72cddff2e43efcb6d6f373662d6fa81e10c25b1ad1b80f6197fbf8c8",
+      "fingerprint": "8f7b5281b4fc5342a32e4aad729411a70847abc6269b5a3243bf22f3691e424e",
       "snapshot": {
-        "scripts/mutants.mjs": "41dadf04bf8adf673a5ebca57972c7a80628c1d9e6a4d9e8337133df99cc9329"
+        "scripts/mutants.mjs": "eabd6d3e41a433a8529ab22167fc18adf4bf5e49ee4e6641229f2b3a7b49cfb6"
       },
-      "head": "b06a4f1d1320b6e85ec886c3cebced02bb8e1c81",
-      "outcome": "updated",
-      "reason": "declare-intents says that one route of each notification takes what the others do not, and where a press without a route is named. debug-intents: a source reports more than the errors of its provider.",
+      "head": "1614449bbdcc519bd6c34333fad54e7025729c80",
+      "outcome": "no-change",
+      "reason": "The skills tell an app to take its presses from the Chime source and to leave the queue to it, and both stay as they are. What the source does with a press when its Junction is disposed, and how a lifetime of null is read, are on the pages of the source, and no skill describes them.",
       "evidence": [
-        "Changed: scripts/mutants.mjs at b06a4f1d1320b6e85ec886c3cebced02bb8e1c81"
+        "Changed: scripts/mutants.mjs at 1614449bbdcc519bd6c34333fad54e7025729c80"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -3145,15 +3145,15 @@
       ]
     },
     "source:packages/core/src/utils/expiry.test.ts": {
-      "fingerprint": "a0570ff6a7055f1ade219e9a3e73c49ec3d41cdb4251a2f7d52c5c05ee937cb1",
+      "fingerprint": "f91fe18deaaaf25c7c43696bbe250fa60cf9bde5b04d0f8251d3466b829e6e62",
       "snapshot": {
-        "packages/core/src/utils/expiry.test.ts": "aeb0ce085898bc53eaef1ac9b4b7c01f93e5b292178ada480026fe92613a44e3"
+        "packages/core/src/utils/expiry.test.ts": "e9246e72a5c51c41611fd775d7e7dfc0638bf21addf96f75e1b1e13b0d9bd688"
       },
-      "head": "55458bdbfad463d23c32738cb5c087051f14eb0e",
-      "outcome": "updated",
-      "reason": "declare-intents and migrate-to-junction name the source over a Chime, and declare-intents says how a match narrows its payload. write-source has the expires of an observation. expo-notifications-source says not to use it beside a Chime. What the others teach did not change: they are pending for the version of the last release.",
+      "head": "1614449bbdcc519bd6c34333fad54e7025729c80",
+      "outcome": "no-change",
+      "reason": "The skills tell an app to take its presses from the Chime source and to leave the queue to it, and both stay as they are. What the source does with a press when its Junction is disposed, and how a lifetime of null is read, are on the pages of the source, and no skill describes them.",
       "evidence": [
-        "Changed: packages/core/src/utils/expiry.test.ts at 55458bdbfad463d23c32738cb5c087051f14eb0e"
+        "Changed: packages/core/src/utils/expiry.test.ts at 1614449bbdcc519bd6c34333fad54e7025729c80"
       ]
     },
     "source:packages/core/src/utils/identity.test.ts": {
@@ -4369,15 +4369,15 @@
       ]
     },
     "source:packages/core/src/chime/createFakeChime.fixture.ts": {
-      "fingerprint": "0c11bbad2c64bf848847f83092a4f7a2fd72c8e99e1660fed82e76ab87223061",
+      "fingerprint": "5d157effac9e9977023841d88c425fba9a47a044f5fa2ec3e82255cbf6b77a8c",
       "snapshot": {
-        "packages/core/src/chime/createFakeChime.fixture.ts": "b05bfe9da14292a02e868a62e7916b5222d8f4689d226e778df3326d5c4547ab"
+        "packages/core/src/chime/createFakeChime.fixture.ts": "ffcca1b4a424c06eed2ba4567598370cad8448c47074580e9737cfe473e83ebe"
       },
-      "head": "b06a4f1d1320b6e85ec886c3cebced02bb8e1c81",
-      "outcome": "updated",
-      "reason": "declare-intents says that one route of each notification takes what the others do not, and where a press without a route is named. debug-intents: a source reports more than the errors of its provider.",
+      "head": "1614449bbdcc519bd6c34333fad54e7025729c80",
+      "outcome": "no-change",
+      "reason": "The skills tell an app to take its presses from the Chime source and to leave the queue to it, and both stay as they are. What the source does with a press when its Junction is disposed, and how a lifetime of null is read, are on the pages of the source, and no skill describes them.",
       "evidence": [
-        "Changed: packages/core/src/chime/createFakeChime.fixture.ts at b06a4f1d1320b6e85ec886c3cebced02bb8e1c81"
+        "Changed: packages/core/src/chime/createFakeChime.fixture.ts at 1614449bbdcc519bd6c34333fad54e7025729c80"
       ]
     },
     "source:packages/core/src/chime/notifications.contracts.ts": {
@@ -4393,15 +4393,15 @@
       ]
     },
     "source:packages/core/src/chime/notifications.test.ts": {
-      "fingerprint": "41a046d86760f8a596bf06bd45e1f4ab2efdbb91712088adb27bfd46afcf9bc6",
+      "fingerprint": "9bee6af43c0b5d6da35fd3c3fa23071ceaf362288d20cd061fb3020c26281546",
       "snapshot": {
-        "packages/core/src/chime/notifications.test.ts": "bc8ce44070c733e08a563a951d0ed7a8618ad753714fdd547ca88526a42c4bea"
+        "packages/core/src/chime/notifications.test.ts": "bf7d3db3bb744cf245daa8c20980199b877d2ca73d218bd3b69b52c2253161bd"
       },
-      "head": "b06a4f1d1320b6e85ec886c3cebced02bb8e1c81",
-      "outcome": "updated",
-      "reason": "declare-intents says that one route of each notification takes what the others do not, and where a press without a route is named. debug-intents: a source reports more than the errors of its provider.",
+      "head": "1614449bbdcc519bd6c34333fad54e7025729c80",
+      "outcome": "no-change",
+      "reason": "The skills tell an app to take its presses from the Chime source and to leave the queue to it, and both stay as they are. What the source does with a press when its Junction is disposed, and how a lifetime of null is read, are on the pages of the source, and no skill describes them.",
       "evidence": [
-        "Changed: packages/core/src/chime/notifications.test.ts at b06a4f1d1320b6e85ec886c3cebced02bb8e1c81"
+        "Changed: packages/core/src/chime/notifications.test.ts at 1614449bbdcc519bd6c34333fad54e7025729c80"
       ]
     },
     "source:packages/core/src/chime/types/ChimeLike.ts": {
@@ -4417,15 +4417,15 @@
       ]
     },
     "source:packages/core/src/chime/types/ChimePress.ts": {
-      "fingerprint": "219d1cb87e3025a0098f8c62edce45a10646c0ae5d0fc1afdf5bb160594a5844",
+      "fingerprint": "0954ae59ab3def9136b4e7cf57589946b8c851393cf39bd010c0bd10e2cb9ffa",
       "snapshot": {
-        "packages/core/src/chime/types/ChimePress.ts": "4ef76f10d332a666eb72c8db5c51462a5ad6d2110fe30f6a506d98598d8de5bc"
+        "packages/core/src/chime/types/ChimePress.ts": "f69990a381d3e2e52831d4ed9dcd133af17abb328c50450786da55281c21e579"
       },
-      "head": "b06a4f1d1320b6e85ec886c3cebced02bb8e1c81",
-      "outcome": "updated",
-      "reason": "declare-intents says that one route of each notification takes what the others do not, and where a press without a route is named. debug-intents: a source reports more than the errors of its provider.",
+      "head": "1614449bbdcc519bd6c34333fad54e7025729c80",
+      "outcome": "no-change",
+      "reason": "The skills tell an app to take its presses from the Chime source and to leave the queue to it, and both stay as they are. What the source does with a press when its Junction is disposed, and how a lifetime of null is read, are on the pages of the source, and no skill describes them.",
       "evidence": [
-        "Changed: packages/core/src/chime/types/ChimePress.ts at b06a4f1d1320b6e85ec886c3cebced02bb8e1c81"
+        "Changed: packages/core/src/chime/types/ChimePress.ts at 1614449bbdcc519bd6c34333fad54e7025729c80"
       ]
     },
     "source:packages/core/src/chime/types/ChimeSourceOptions.ts": {
@@ -4453,15 +4453,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/sources/getClaimedLifetime.ts": {
-      "fingerprint": "a431adb3c2532859b4a5c2b6d2e12c900bd384dbabfb3680f434e39d4e6adc47",
+      "fingerprint": "3169803777da71d704afa16669a8babea938cf1a47175932bc021aabe240bbd0",
       "snapshot": {
-        "packages/core/src/utils/internal/sources/getClaimedLifetime.ts": "5a2274db918f24b4e3e6c7366e32a85868e8891984dd836792e104d9bcd8cb48"
+        "packages/core/src/utils/internal/sources/getClaimedLifetime.ts": "1a4c5729194051f5f800f3ac1c6e58e98d52542a124bd28b7d238bb93283bd0d"
       },
-      "head": "55458bdbfad463d23c32738cb5c087051f14eb0e",
-      "outcome": "updated",
-      "reason": "declare-intents and migrate-to-junction name the source over a Chime, and declare-intents says how a match narrows its payload. write-source has the expires of an observation. expo-notifications-source says not to use it beside a Chime. What the others teach did not change: they are pending for the version of the last release.",
+      "head": "1614449bbdcc519bd6c34333fad54e7025729c80",
+      "outcome": "no-change",
+      "reason": "The skills tell an app to take its presses from the Chime source and to leave the queue to it, and both stay as they are. What the source does with a press when its Junction is disposed, and how a lifetime of null is read, are on the pages of the source, and no skill describes them.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/sources/getClaimedLifetime.ts at 55458bdbfad463d23c32738cb5c087051f14eb0e"
+        "Changed: packages/core/src/utils/internal/sources/getClaimedLifetime.ts at 1614449bbdcc519bd6c34333fad54e7025729c80"
       ]
     },
     "source:packages/core/tsdown.config.ts": {
