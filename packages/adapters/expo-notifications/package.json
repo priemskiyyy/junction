@@ -33,13 +33,13 @@
   },
   "scripts": {
     "build": "tsdown",
-    "lint:typescript": "tsc --noEmit -p . && ../../../tools/typescript-7/node_modules/.bin/tsc --noEmit -p .",
+    "lint:typescript": "tsc --noEmit -p . && tsc --noEmit -p tsconfig.expo-58.json && ../../../tools/typescript-7/node_modules/.bin/tsc --noEmit -p .",
     "lint:eslint": "eslint src",
     "test:unit": "vitest run --root ../../.. --project expo-notifications"
   },
   "peerDependencies": {
     "@priemskiyyy/junction": ">=0.1.0 <0.2",
-    "expo-notifications": ">=57.0.0 <58"
+    "expo-notifications": ">=57.0.0 <59"
   },
   "peerDependenciesMeta": {
     "expo-notifications": {
