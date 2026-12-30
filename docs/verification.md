@@ -31,6 +31,8 @@ No test runs on a device, a simulator or a provider's servers. Whether a Univers
 
 On 2026-12-28 it also ran by hand, as Release builds, on an iPhone 12 Pro (iOS 18.3) and a Samsung Galaxy A14 (Android 15), with links sent by `devicectl` and `adb`. On both, a link that started the closed app waited in the inbox until somebody signed in and then opened its document, links to the running app opened theirs, and a link that no route takes was ignored. On Android, the first link after the back button was lost and the one after it arrived, which is the limit that the Linking source names. Notifications, shortcuts and the invite were simulated there too.
 
+On 2026-12-30 the Linking source ran on the same two phones with Expo SDK 58.1.5 and React Native 0.88.2, in a Release build of a private app. A link sent from outside was handled exactly once on both: with the app open, with another app in front, and as the start of the app after its process had been killed. `@priemskiyyy/junction-expo-notifications` is only checked against the types of SDK 58 and was not run with it.
+
 ### A Chime and a Junction on two phones
 
 On 2026-12-29 the [Chime source](/sources/chime) ran by hand on the same two phones, as Release builds. The app was the Expo example of Chime at `7f36327` with a Junction at `f34ff30` beside it: opening a conversation needed an account and persisted, sending a reply needed neither. The app showed the notifications itself. "Killed" is `am kill` on the Galaxy and `SIGKILL` on the iPhone. On both phones, unless it says otherwise:

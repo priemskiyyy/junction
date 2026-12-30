@@ -1,10 +1,10 @@
 # Changelog
 
-## @priemskiyyy/junction-react-native - Unreleased
+## @priemskiyyy/junction-react-native 0.1.3 - 2026-12-30
 
 - It takes React Native 0.88 and the `expo-linking` of Expo SDK 58 too.
 
-## @priemskiyyy/junction-expo-notifications - Unreleased
+## @priemskiyyy/junction-expo-notifications 0.1.3 - 2026-12-30
 
 - It takes the `expo-notifications` of Expo SDK 58 too.
 

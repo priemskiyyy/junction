@@ -112,11 +112,11 @@
       ]
     },
     "skill:packages/adapters/expo-notifications/skills/expo-notifications-source/SKILL.md": {
-      "fingerprint": "4916e5aa73b266b46229d5ae5713f5140d70fa56e1b5cce902fcac97203be526",
+      "fingerprint": "7afb4e2a49f5f7a69bb027ec3eb95da20a425b9fca5dafcef835ac4b54137251",
       "snapshot": {
         "docs/sources/expo-notifications.md": "0822dfa9202985e094a5e17069690b9658c3d960e3ed01fd71562a9da14dc8dd",
         "packages/adapters/expo-notifications/README.md": "9294dffbb0707a19a7fd8b381e01dd14f43a236581a7c1530af6692c905dce8f",
-        "packages/adapters/expo-notifications/skills/expo-notifications-source/SKILL.md": "f89d265ecee77e9bd5829b1ab2bd929b6cf80916e1754b7aa12624ad524e2da7",
+        "packages/adapters/expo-notifications/skills/expo-notifications-source/SKILL.md": "c618a695578df12712014a3c1417677c5fa18371ecf06cb0def8e4fbb5487c1f",
         "packages/adapters/expo-notifications/src/fakeNotifications.fixture.ts": "281599bde25cf74c8fe2cc3158f1427d889985a59536f22621c17a1bab7b976d",
         "packages/adapters/expo-notifications/src/notifications.contracts.ts": "91da8b66969559cda91165ae0782b9d53217ab24a0ab0179885de2906c397966",
         "packages/adapters/expo-notifications/src/notifications.test.ts": "d7c84495b631d0b3a3083379fe088c9f1c56981a25373e554ce9c5c2f79661b4",
@@ -128,11 +128,11 @@
         "packages/adapters/expo-notifications/src/utils/constants/notifications.ts": "e8610d787dc0dd18ac1ba26dbdd2459d503d8b3846bf5954d51e8db2d18488b8",
         "packages/adapters/expo-notifications/src/utils/getPressObservation.ts": "66c75d8d649571c4e5784333ac735cd3cc580362ec8fc6fc74eb02d49c94a3c9"
       },
-      "head": "0e68787083f9c5c6d908de9020ac4ceb8565aea4",
-      "outcome": "updated",
-      "reason": "It says expo-notifications 57 or 58.",
+      "head": "53ef4790f7351ab12857be52accc8b17258cad98",
+      "outcome": "no-change",
+      "reason": "Only the versions and a run on two phones; what the skills teach is the same.",
       "evidence": [
-        "packages/adapters/expo-notifications/skills/expo-notifications-source/SKILL.md"
+        "Changed: packages/adapters/expo-notifications/skills/expo-notifications-source/SKILL.md at 53ef4790f7351ab12857be52accc8b17258cad98"
       ]
     },
     "skill:packages/adapters/expo-quick-actions/skills/expo-quick-actions-source/SKILL.md": {
@@ -158,11 +158,11 @@
       ]
     },
     "skill:packages/adapters/react-native/skills/linking-source/SKILL.md": {
-      "fingerprint": "4191069082698ef99429c159348c6e71243bbd93eb402ffc3c7cebb677c376d8",
+      "fingerprint": "7e0f21517ce498c1367fdd52c9b9a1d1bfe036ce13d60c296a5f20988b3efc80",
       "snapshot": {
         "docs/sources/linking.md": "058fbd21f6b432f05edcb256ac68f89ec8202d94e0081e631807e31eb25f614d",
         "packages/adapters/react-native/README.md": "78d9eded1532d98d15794073e7cba038a9054c3df9bec9c659d01e361d0bbdff",
-        "packages/adapters/react-native/skills/linking-source/SKILL.md": "1feb902a498976b18b5649a5afbed3ef8e422b46d6a638153d16af3ba6a46011",
+        "packages/adapters/react-native/skills/linking-source/SKILL.md": "4ff3f7e12912933a2b083abdb5f1012c5633c6781fe3c1072333c6b1eb633457",
         "packages/adapters/react-native/src/fakeExpoLinking.fixture.ts": "c0429a4250dea561aea1faa4d341ce42382042a5b59d4304800063d22e0fee0e",
         "packages/adapters/react-native/src/linking.test.ts": "3228d944c52e8ec05ecbc4a5c8edc38291ded2d4edc31fb5269d383db940624d",
         "packages/adapters/react-native/src/linking.ts": "54a8499f15cb98cc4190f6752fca4a809502b4b3ecc842135527bb5da75b7df3",
@@ -171,10 +171,12 @@
         "packages/adapters/react-native/src/types/LinkingSourceOptions.ts": "c8b64f0ee7dafbabbb9579c1c3899f8c0f01399b6281b91a52715d8d29e512c1",
         "packages/adapters/react-native/src/utils/constants/linking.ts": "8c0f97e3ff9980afbf8b622f29afb24e06ecd36e91a196b250484bfde14e0bdd"
       },
-      "head": "0e68787083f9c5c6d908de9020ac4ceb8565aea4",
+      "head": "53ef4790f7351ab12857be52accc8b17258cad98",
       "outcome": "no-change",
-      "reason": "Read again. It names no version of the SDK, and nothing it says changed.",
-      "evidence": ["packages/adapters/react-native/README.md"]
+      "reason": "Only the versions and a run on two phones; what the skills teach is the same.",
+      "evidence": [
+        "Changed: packages/adapters/react-native/skills/linking-source/SKILL.md at 53ef4790f7351ab12857be52accc8b17258cad98"
+      ]
     },
     "skill:packages/core/skills/bind-accounts/SKILL.md": {
       "fingerprint": "6b2c4947f6cd92a1784ed2ab4b1c84a8f056697b7f0e2d2a4e7a0366d251ad71",
@@ -382,7 +384,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "3fe82246f9ed8bd6d060b41d73e524c99f0fc5e5013f13f57cf7c1b11747f075",
+      "fingerprint": "52e9f84d435d309df438f6a3758b2f76dfe80b4c2e75cf5327ae29796e3a989b",
       "snapshot": {
         "_artifacts/domain_map.yaml": "63b6ca30353d063bcc295db88c10cff25dc5667e0c0b07944ae940f979bfa46b",
         "_artifacts/skill_spec.md": "45da4266bf02f9ce36f74f9fae295cdefba1cdd675685e2c46ca8ef324c44867",
@@ -466,7 +468,7 @@
         "packages/adapters/detour/src/utils/constants/detour.ts": "6b25f7017251f2f796b880426a53c3d2b5879e6af3a2bf927dee7d42ef797623",
         "packages/adapters/detour/src/utils/getDetourObservation.ts": "3665fdf33cc1a93cb664a4201fd86afd67cedb489a35f9b1db39eed262988ca2",
         "packages/adapters/expo-notifications/README.md": "9294dffbb0707a19a7fd8b381e01dd14f43a236581a7c1530af6692c905dce8f",
-        "packages/adapters/expo-notifications/skills/expo-notifications-source/SKILL.md": "f89d265ecee77e9bd5829b1ab2bd929b6cf80916e1754b7aa12624ad524e2da7",
+        "packages/adapters/expo-notifications/skills/expo-notifications-source/SKILL.md": "c618a695578df12712014a3c1417677c5fa18371ecf06cb0def8e4fbb5487c1f",
         "packages/adapters/expo-notifications/src/fakeNotifications.fixture.ts": "281599bde25cf74c8fe2cc3158f1427d889985a59536f22621c17a1bab7b976d",
         "packages/adapters/expo-notifications/src/notifications.contracts.ts": "91da8b66969559cda91165ae0782b9d53217ab24a0ab0179885de2906c397966",
         "packages/adapters/expo-notifications/src/notifications.test.ts": "d7c84495b631d0b3a3083379fe088c9f1c56981a25373e554ce9c5c2f79661b4",
@@ -488,7 +490,7 @@
         "packages/adapters/expo-quick-actions/src/types/QuickActionsLike.ts": "38fa4f51cf71b81444937adff6596b8b748135aa444a16b953160563f31d5e8f",
         "packages/adapters/expo-quick-actions/src/utils/getActionObservation.ts": "bcdc13b8c8c16f3a557793b76bd9a3b3cd6cc67e72163bff9d0d63828b01dd5f",
         "packages/adapters/react-native/README.md": "78d9eded1532d98d15794073e7cba038a9054c3df9bec9c659d01e361d0bbdff",
-        "packages/adapters/react-native/skills/linking-source/SKILL.md": "1feb902a498976b18b5649a5afbed3ef8e422b46d6a638153d16af3ba6a46011",
+        "packages/adapters/react-native/skills/linking-source/SKILL.md": "4ff3f7e12912933a2b083abdb5f1012c5633c6781fe3c1072333c6b1eb633457",
         "packages/adapters/react-native/src/fakeExpoLinking.fixture.ts": "c0429a4250dea561aea1faa4d341ce42382042a5b59d4304800063d22e0fee0e",
         "packages/adapters/react-native/src/linking.test.ts": "3228d944c52e8ec05ecbc4a5c8edc38291ded2d4edc31fb5269d383db940624d",
         "packages/adapters/react-native/src/linking.ts": "54a8499f15cb98cc4190f6752fca4a809502b4b3ecc842135527bb5da75b7df3",
@@ -565,13 +567,11 @@
         "packages/react/src/hooks/useSourceStatus.ts": "bb7a8b83f2227d2ae492be450acee864539a0716616b645c9eff1ef394dc6000",
         "packages/react/src/types/Register.ts": "e4de0a23a71cfbe262bba0e2311e0bbb28d52d8e5913969a5b6a4cddf1824d15"
       },
-      "head": "0e68787083f9c5c6d908de9020ac4ceb8565aea4",
-      "outcome": "updated",
-      "reason": "It says expo-notifications 57 or 58.",
+      "head": "53ef4790f7351ab12857be52accc8b17258cad98",
+      "outcome": "no-change",
+      "reason": "Only the versions and a run on two phones; what the skills teach is the same.",
       "evidence": [
-        "_artifacts/domain_map.yaml",
-        "_artifacts/skill_tree.yaml",
-        "packages/adapters/expo-notifications/skills/expo-notifications-source/SKILL.md"
+        "Changed: packages/adapters/expo-notifications/skills/expo-notifications-source/SKILL.md, packages/adapters/react-native/skills/linking-source/SKILL.md at 53ef4790f7351ab12857be52accc8b17258cad98"
       ]
     },
     "source:CONTRIBUTING.md": {
@@ -721,14 +721,16 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "8c76be05a9782a5faf0d28900819ea58648be4e76c9c71dfecdbc0c6fb96af06",
+      "fingerprint": "134786a0aba27b039d30de8d33102dc6048f60accd693d742fc5c724966edbfc",
       "snapshot": {
-        "CHANGELOG.md": "e3d2d78e30b536eb3d6dfd5608a7973ee2b076d7eb405b6fface5111856221dd"
+        "CHANGELOG.md": "c36dd9ba85be3bcb4985d7779f83a5d8af93ba9f510c72f297919bf99a911509"
       },
-      "head": "0e68787083f9c5c6d908de9020ac4ceb8565aea4",
+      "head": "53ef4790f7351ab12857be52accc8b17258cad98",
       "outcome": "no-change",
-      "reason": "No behavior that a skill describes changed.",
-      "evidence": ["CHANGELOG.md"]
+      "reason": "Only the versions and a run on two phones; what the skills teach is the same.",
+      "evidence": [
+        "Changed: CHANGELOG.md at 53ef4790f7351ab12857be52accc8b17258cad98"
+      ]
     },
     "source:README.md": {
       "fingerprint": "35e14c200c896fb9d2ba1d656b6900dcabba2e4fcd44bc3dd279e6c9b3d08cdc",
@@ -851,15 +853,15 @@
       ]
     },
     "source:docs/verification.md": {
-      "fingerprint": "2f3bc56f53a5db3acee5bc96825dea0dc5be2b34bfca185771273489f4da95e6",
+      "fingerprint": "f7ebd6805a6a3e8fe53b4773415608c1a99aa6c4625673d6610668a9c6523cd8",
       "snapshot": {
-        "docs/verification.md": "306a4131883e298ff2619b5d4d538a042811a8be9e4cbce1f0dca4733e6cd766"
+        "docs/verification.md": "270387d3f928f169114ce8b6f88dec2d509c6f60663804bd618635ecd7ea0e4b"
       },
-      "head": "486af207d2cda15b474eecfd0cf1d492b4aa7a8a",
+      "head": "53ef4790f7351ab12857be52accc8b17258cad98",
       "outcome": "no-change",
-      "reason": "No skill describes what ran on a phone.",
+      "reason": "Only the versions and a run on two phones; what the skills teach is the same.",
       "evidence": [
-        "Changed: docs/verification.md at 486af207d2cda15b474eecfd0cf1d492b4aa7a8a"
+        "Changed: docs/verification.md at 53ef4790f7351ab12857be52accc8b17258cad98"
       ]
     },
     "source:eslint.config.js": {
