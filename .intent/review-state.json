@@ -242,11 +242,11 @@
       ]
     },
     "skill:packages/core/skills/declare-intents/SKILL.md": {
-      "fingerprint": "df07325207c799cd1d1305657259efe67c422beeb3e63567f7d736049e909e95",
+      "fingerprint": "3c5cfe998a208959cfd0aec5c72b7f909218156121c537a7f4c94535de6c34e9",
       "snapshot": {
         "docs/intents.md": "875496c017172dde388a3ca802e75b7874b90094936db761e5a64624e0548b81",
         "docs/sources-and-routes.md": "6667a4fcbeecd3ce6c2374229f4699e142e8216c78e691a835b6f7a0467b3a59",
-        "docs/sources/chime.md": "7f595aabb1c33427cc1f1e09bf7d1eaae043b57472efb93791c6a60312fe56da",
+        "docs/sources/chime.md": "750be612b12bcceeb381f591af2812b7947d860e250c30692ce240653fb33500",
         "docs/url-grammar.md": "3f3ecbaa1ea917f8d5a836bf0074faf993bee8c3f372b13ee60eedd57871e294",
         "packages/core/skills/declare-intents/SKILL.md": "d10c3a9d6acaeb40bfa790ffbaabeb9c26837a4de7499d3463779c299ca98710",
         "packages/core/skills/declare-intents/references/url-grammar.md": "cef6927333fe1ec7ab17ed9eee8ae3fc39fd38fba15fc2df77e89b2c52437230",
@@ -260,11 +260,11 @@
         "packages/core/src/utils/internal/routes/RouteTable.ts": "289fd09cd53ada71ba6ad7f9bbd912fa3ab49d8deb5d6b9cd729b2f740c128eb",
         "packages/core/src/utils/internal/routes/prepareIntent.ts": "6194e6afbc9b16ebfaae942e85f10880458f412d553441e312519b33c09f21c0"
       },
-      "head": "1614449bbdcc519bd6c34333fad54e7025729c80",
+      "head": "e7aa78e80f394575687174fceb8c5f561557025f",
       "outcome": "no-change",
-      "reason": "The skills tell an app to take its presses from the Chime source and to leave the queue to it, and both stay as they are. What the source does with a press when its Junction is disposed, and how a lifetime of null is read, are on the pages of the source, and no skill describes them.",
+      "reason": "The skill says nothing about which tests ran.",
       "evidence": [
-        "Changed: docs/sources/chime.md, packages/core/src/chime/notifications.ts at 1614449bbdcc519bd6c34333fad54e7025729c80"
+        "Changed: docs/sources/chime.md at e7aa78e80f394575687174fceb8c5f561557025f"
       ]
     },
     "skill:packages/core/skills/junction-runtime/SKILL.md": {
@@ -384,7 +384,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "e8b9ebef384c347192df6481efc7301eee58dea535596156b6d130889a17e36f",
+      "fingerprint": "98878c1aed34c3c021b2f57cc3f08a61947176f817c57aace092b91facf5e7ad",
       "snapshot": {
         "_artifacts/domain_map.yaml": "061086daed9f23dd40ea5585fe4b10c67c17587f0be1ab2a035895b24f7241e4",
         "_artifacts/skill_spec.md": "45da4266bf02f9ce36f74f9fae295cdefba1cdd675685e2c46ca8ef324c44867",
@@ -409,7 +409,7 @@
         "docs/sources/appsflyer-v6.md": "44318f97ef47f98a20322bddf5e685854fb23d9fd289d66d23014c2a4bd5c71c",
         "docs/sources/appsflyer.md": "76a14ea35819a3a2575fdffdad44aff706f2f1d2ada15292971351b4db2675d8",
         "docs/sources/branch.md": "e8cc98adec7163f23ff975ec1bba6e0beef1bce28f3e7270af50c9fd5a2d02e5",
-        "docs/sources/chime.md": "7f595aabb1c33427cc1f1e09bf7d1eaae043b57472efb93791c6a60312fe56da",
+        "docs/sources/chime.md": "750be612b12bcceeb381f591af2812b7947d860e250c30692ce240653fb33500",
         "docs/sources/detour.md": "e1ebcfb2f2e41f9940e156768f50a59d577abee70290c26d94cbe5298a3044a9",
         "docs/sources/expo-notifications.md": "0822dfa9202985e094a5e17069690b9658c3d960e3ed01fd71562a9da14dc8dd",
         "docs/sources/expo-quick-actions.md": "c3dabb4b12612678d772eeb4ca13eb7d4cf68c214183794c835cd09ba0b763aa",
@@ -567,11 +567,11 @@
         "packages/react/src/hooks/useSourceStatus.ts": "bb7a8b83f2227d2ae492be450acee864539a0716616b645c9eff1ef394dc6000",
         "packages/react/src/types/Register.ts": "e4de0a23a71cfbe262bba0e2311e0bbb28d52d8e5913969a5b6a4cddf1824d15"
       },
-      "head": "1614449bbdcc519bd6c34333fad54e7025729c80",
+      "head": "e7aa78e80f394575687174fceb8c5f561557025f",
       "outcome": "no-change",
-      "reason": "The skills tell an app to take its presses from the Chime source and to leave the queue to it, and both stay as they are. What the source does with a press when its Junction is disposed, and how a lifetime of null is read, are on the pages of the source, and no skill describes them.",
+      "reason": "The skill says nothing about which tests ran.",
       "evidence": [
-        "Changed: docs/sources/chime.md, packages/core/src/chime/notifications.ts at 1614449bbdcc519bd6c34333fad54e7025729c80"
+        "Changed: docs/sources/chime.md at e7aa78e80f394575687174fceb8c5f561557025f"
       ]
     },
     "source:CONTRIBUTING.md": {
