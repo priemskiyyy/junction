@@ -27,13 +27,16 @@ const getUnroutedError = ({ type, action }: ChimePress) => {
 };
 
 // Whether Junction answers for the press from here on. One disposed meanwhile may have lost what it took.
-const isSettled = (admission: Admission, isDisposed: boolean) => {
+const isSettled = (
+  admission: Admission,
+  { disposed }: { disposed: boolean },
+) => {
   if (
     admission.status === "accepted" ||
     admission.status === "duplicate" ||
     admission.status === "unconfirmed"
   ) {
-    return !isDisposed;
+    return !disposed;
   }
 
   if (admission.status === "rejected") {
@@ -89,7 +92,7 @@ export const notifications = <TPress extends ChimePress, TChime>({
         }
 
         // Thrown so that the press stays in the Chime: as failed, or as the uncertain one it already is.
-        if (!isSettled(admission, state.disposed)) {
+        if (!isSettled(admission, state)) {
           throw new Error("Junction does not keep the press.");
         }
 
