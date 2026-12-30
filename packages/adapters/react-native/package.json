@@ -33,14 +33,14 @@
   },
   "scripts": {
     "build": "tsdown",
-    "lint:typescript": "tsc --noEmit -p . && tsc --noEmit -p tsconfig.expo-58.json && tsc --noEmit -p tsconfig.strict.json && ../../../tools/typescript-7/node_modules/.bin/tsc --noEmit -p . && ../../../tools/typescript-7/node_modules/.bin/tsc --noEmit -p tsconfig.strict.json",
+    "lint:typescript": "tsc --noEmit -p . && tsc --noEmit -p tsconfig.expo-58.json && tsc --noEmit -p tsconfig.strict.json && tsc --noEmit -p tsconfig.react-native-89.json && ../../../tools/typescript-7/node_modules/.bin/tsc --noEmit -p . && ../../../tools/typescript-7/node_modules/.bin/tsc --noEmit -p tsconfig.strict.json",
     "lint:eslint": "eslint src",
     "test:unit": "vitest run --root ../../.. --project react-native"
   },
   "peerDependencies": {
     "@priemskiyyy/junction": ">=0.1.0 <0.2",
     "expo-linking": ">=6.0.0 <59",
-    "react-native": ">=0.65.0 <0.89"
+    "react-native": ">=0.65.0 <0.90"
   },
   "peerDependenciesMeta": {
     "expo-linking": {

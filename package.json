@@ -64,6 +64,7 @@
     "react-dom": "19.3.0",
     "react-native": "0.86.3",
     "react-native-88": "npm:react-native@0.88.2",
+    "react-native-89": "npm:react-native@0.89.1",
     "react-native-adjust": "5.8.0",
     "react-native-appsflyer": "7.0.2",
     "react-native-appsflyer-v6": "npm:react-native-appsflyer@6.18.0",

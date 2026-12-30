@@ -1,0 +1,12 @@
+// The strict contracts, over React Native 0.89.
+{
+  "extends": "./tsconfig.strict.json",
+  "compilerOptions": {
+    "paths": {
+      "src/*": ["./src/*"],
+      "react-native": [
+        "../../../node_modules/react-native-89/types_generated/index.d.ts"
+      ]
+    }
+  }
+}

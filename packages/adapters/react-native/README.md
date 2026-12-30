@@ -102,8 +102,9 @@ Junction reads what the operating system delivers and configures nothing. Links 
 
 ## Tests
 
-- **Ran**: the source through a real Junction against in-process fakes of React Native 0.86.3's `Linking` and expo-linking 57.0.11 (whose listener and launch read are React Native's, with Expo's own cached URL beside them); the conformance suite for both; type contracts against react-native 0.86.3's default declarations, its `react-native-strict-api` declarations (the default from 0.87), those of react-native 0.88.2, and those of expo-linking 57.0.11 and 58.0.18.
-- **Did not run**: a device, a simulator or React Native's native modules. Whether Universal Links and App Links verify is decided by your native configuration.
+- **Ran**: the source through a real Junction against in-process fakes of React Native 0.86.3's `Linking` and expo-linking 57.0.11 (whose listener and launch read are React Native's, with Expo's own cached URL beside them); the conformance suite for both; type contracts against react-native 0.86.3's default declarations, its `react-native-strict-api` declarations (the default from 0.87), those of react-native 0.88.2 and 0.89.1, and those of expo-linking 57.0.11 and 58.0.18.
+- **Ran on phones**: an iPhone 12 Pro (iOS 18.3) and a Galaxy A14 (Android 15), with React Native 0.88.2 and 0.89.1. [What was tried there](https://github.com/priemskiyyy/junction/blob/main/docs/verification.md).
+- **Did not run**: the automated tests do not start React Native's native modules. Whether Universal Links and App Links verify is decided by your native configuration.
 
 ## License
 

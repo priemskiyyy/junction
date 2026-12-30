@@ -33,6 +33,8 @@ On 2026-12-28 it also ran by hand, as Release builds, on an iPhone 12 Pro (iOS 1
 
 On 2026-12-30 the Linking source ran on the same two phones with Expo SDK 58.1.5 and React Native 0.88.2, in a Release build of a private app. A link sent from outside was handled exactly once on both: with the app open, with another app in front, and as the start of the app after its process had been killed. `@priemskiyyy/junction-expo-notifications` is only checked against the types of SDK 58 and was not run with it.
 
+That evening the Linking source also ran on both phones with React Native 0.89.1, on the beta of Expo SDK 59 (59.0.7) and as a Release build again, on Android with R8. One link arrived with the app open, and one as the start of the app after its process had ended, each of them once.
+
 ### A Chime and a Junction on two phones
 
 On 2026-12-29 the [Chime source](/sources/chime) ran by hand on the same two phones, as Release builds. The app was the Expo example of Chime at `7f36327` with a Junction at `f34ff30` beside it: opening a conversation needed an account and persisted, sending a reply needed neither. The app showed the notifications itself. "Killed" is `am kill` on the Galaxy and `SIGKILL` on the iPhone. On both phones, unless it says otherwise:
