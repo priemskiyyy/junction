@@ -112,11 +112,11 @@
       ]
     },
     "skill:packages/adapters/expo-notifications/skills/expo-notifications-source/SKILL.md": {
-      "fingerprint": "9ef6937ea6f9f04692c2598d294c71538f79a4bdd86dfa73902e49a5e491a748",
+      "fingerprint": "4916e5aa73b266b46229d5ae5713f5140d70fa56e1b5cce902fcac97203be526",
       "snapshot": {
         "docs/sources/expo-notifications.md": "0822dfa9202985e094a5e17069690b9658c3d960e3ed01fd71562a9da14dc8dd",
-        "packages/adapters/expo-notifications/README.md": "75c8a87af44b52950b7896c1f9e4983e8abeaddf10302c047e34e7e2ed8be542",
-        "packages/adapters/expo-notifications/skills/expo-notifications-source/SKILL.md": "26a1ab8bad2807d9dae4ef0105044540c2cf9167ef5fdc85bfad5ba59161f4d0",
+        "packages/adapters/expo-notifications/README.md": "9294dffbb0707a19a7fd8b381e01dd14f43a236581a7c1530af6692c905dce8f",
+        "packages/adapters/expo-notifications/skills/expo-notifications-source/SKILL.md": "f89d265ecee77e9bd5829b1ab2bd929b6cf80916e1754b7aa12624ad524e2da7",
         "packages/adapters/expo-notifications/src/fakeNotifications.fixture.ts": "281599bde25cf74c8fe2cc3158f1427d889985a59536f22621c17a1bab7b976d",
         "packages/adapters/expo-notifications/src/notifications.contracts.ts": "91da8b66969559cda91165ae0782b9d53217ab24a0ab0179885de2906c397966",
         "packages/adapters/expo-notifications/src/notifications.test.ts": "d7c84495b631d0b3a3083379fe088c9f1c56981a25373e554ce9c5c2f79661b4",
@@ -128,11 +128,11 @@
         "packages/adapters/expo-notifications/src/utils/constants/notifications.ts": "e8610d787dc0dd18ac1ba26dbdd2459d503d8b3846bf5954d51e8db2d18488b8",
         "packages/adapters/expo-notifications/src/utils/getPressObservation.ts": "66c75d8d649571c4e5784333ac735cd3cc580362ec8fc6fc74eb02d49c94a3c9"
       },
-      "head": "55458bdbfad463d23c32738cb5c087051f14eb0e",
+      "head": "0e68787083f9c5c6d908de9020ac4ceb8565aea4",
       "outcome": "updated",
-      "reason": "declare-intents and migrate-to-junction name the source over a Chime, and declare-intents says how a match narrows its payload. write-source has the expires of an observation. expo-notifications-source says not to use it beside a Chime. What the others teach did not change: they are pending for the version of the last release.",
+      "reason": "It says expo-notifications 57 or 58.",
       "evidence": [
-        "Changed: packages/adapters/expo-notifications/README.md, packages/adapters/expo-notifications/skills/expo-notifications-source/SKILL.md at 55458bdbfad463d23c32738cb5c087051f14eb0e"
+        "packages/adapters/expo-notifications/skills/expo-notifications-source/SKILL.md"
       ]
     },
     "skill:packages/adapters/expo-quick-actions/skills/expo-quick-actions-source/SKILL.md": {
@@ -158,10 +158,10 @@
       ]
     },
     "skill:packages/adapters/react-native/skills/linking-source/SKILL.md": {
-      "fingerprint": "9b650715f4c0ab0ee54508b7f4261a03738ae41837a915ec02c9c05f100b2aae",
+      "fingerprint": "4191069082698ef99429c159348c6e71243bbd93eb402ffc3c7cebb677c376d8",
       "snapshot": {
         "docs/sources/linking.md": "058fbd21f6b432f05edcb256ac68f89ec8202d94e0081e631807e31eb25f614d",
-        "packages/adapters/react-native/README.md": "27d2ee1b0f9be02753da1636fb82f1df2d16a18b03c575677302dacff9c9bd15",
+        "packages/adapters/react-native/README.md": "78d9eded1532d98d15794073e7cba038a9054c3df9bec9c659d01e361d0bbdff",
         "packages/adapters/react-native/skills/linking-source/SKILL.md": "1feb902a498976b18b5649a5afbed3ef8e422b46d6a638153d16af3ba6a46011",
         "packages/adapters/react-native/src/fakeExpoLinking.fixture.ts": "c0429a4250dea561aea1faa4d341ce42382042a5b59d4304800063d22e0fee0e",
         "packages/adapters/react-native/src/linking.test.ts": "3228d944c52e8ec05ecbc4a5c8edc38291ded2d4edc31fb5269d383db940624d",
@@ -171,12 +171,10 @@
         "packages/adapters/react-native/src/types/LinkingSourceOptions.ts": "c8b64f0ee7dafbabbb9579c1c3899f8c0f01399b6281b91a52715d8d29e512c1",
         "packages/adapters/react-native/src/utils/constants/linking.ts": "8c0f97e3ff9980afbf8b622f29afb24e06ecd36e91a196b250484bfde14e0bdd"
       },
-      "head": "55458bdbfad463d23c32738cb5c087051f14eb0e",
-      "outcome": "updated",
-      "reason": "declare-intents and migrate-to-junction name the source over a Chime, and declare-intents says how a match narrows its payload. write-source has the expires of an observation. expo-notifications-source says not to use it beside a Chime. What the others teach did not change: they are pending for the version of the last release.",
-      "evidence": [
-        "Changed: packages/adapters/react-native/skills/linking-source/SKILL.md at 55458bdbfad463d23c32738cb5c087051f14eb0e"
-      ]
+      "head": "0e68787083f9c5c6d908de9020ac4ceb8565aea4",
+      "outcome": "no-change",
+      "reason": "Read again. It names no version of the SDK, and nothing it says changed.",
+      "evidence": ["packages/adapters/react-native/README.md"]
     },
     "skill:packages/core/skills/bind-accounts/SKILL.md": {
       "fingerprint": "6b2c4947f6cd92a1784ed2ab4b1c84a8f056697b7f0e2d2a4e7a0366d251ad71",
@@ -384,11 +382,11 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "98878c1aed34c3c021b2f57cc3f08a61947176f817c57aace092b91facf5e7ad",
+      "fingerprint": "3fe82246f9ed8bd6d060b41d73e524c99f0fc5e5013f13f57cf7c1b11747f075",
       "snapshot": {
-        "_artifacts/domain_map.yaml": "061086daed9f23dd40ea5585fe4b10c67c17587f0be1ab2a035895b24f7241e4",
+        "_artifacts/domain_map.yaml": "63b6ca30353d063bcc295db88c10cff25dc5667e0c0b07944ae940f979bfa46b",
         "_artifacts/skill_spec.md": "45da4266bf02f9ce36f74f9fae295cdefba1cdd675685e2c46ca8ef324c44867",
-        "_artifacts/skill_tree.yaml": "dab4e28caf0743ce88377771498974edea2cb5c71ee3b0aa68236909eadcc22c",
+        "_artifacts/skill_tree.yaml": "000508089940d8d5227c0eb9f71d34f7a124a7b308e1b834e85ad548ad42199e",
         "docs/consumers.md": "120c49159d2f33e796defcce4e8724cd5f7422c61d6c5a3f560a73d3634a742f",
         "docs/delivery-and-recovery.md": "1bc9fc3b293665d86584e793ec9837384be9cabc581693f666c4b8084f51cdf5",
         "docs/diagnostics.md": "05d61b0e61480a629c19a07fc918a9edb2de87a0fa6f24532aa5d7e77e141439",
@@ -467,8 +465,8 @@
         "packages/adapters/detour/src/types/DetourLike.ts": "991445d328948e6f07f2779776ee5107115e973b9465185328de9d8ba5a43195",
         "packages/adapters/detour/src/utils/constants/detour.ts": "6b25f7017251f2f796b880426a53c3d2b5879e6af3a2bf927dee7d42ef797623",
         "packages/adapters/detour/src/utils/getDetourObservation.ts": "3665fdf33cc1a93cb664a4201fd86afd67cedb489a35f9b1db39eed262988ca2",
-        "packages/adapters/expo-notifications/README.md": "75c8a87af44b52950b7896c1f9e4983e8abeaddf10302c047e34e7e2ed8be542",
-        "packages/adapters/expo-notifications/skills/expo-notifications-source/SKILL.md": "26a1ab8bad2807d9dae4ef0105044540c2cf9167ef5fdc85bfad5ba59161f4d0",
+        "packages/adapters/expo-notifications/README.md": "9294dffbb0707a19a7fd8b381e01dd14f43a236581a7c1530af6692c905dce8f",
+        "packages/adapters/expo-notifications/skills/expo-notifications-source/SKILL.md": "f89d265ecee77e9bd5829b1ab2bd929b6cf80916e1754b7aa12624ad524e2da7",
         "packages/adapters/expo-notifications/src/fakeNotifications.fixture.ts": "281599bde25cf74c8fe2cc3158f1427d889985a59536f22621c17a1bab7b976d",
         "packages/adapters/expo-notifications/src/notifications.contracts.ts": "91da8b66969559cda91165ae0782b9d53217ab24a0ab0179885de2906c397966",
         "packages/adapters/expo-notifications/src/notifications.test.ts": "d7c84495b631d0b3a3083379fe088c9f1c56981a25373e554ce9c5c2f79661b4",
@@ -489,7 +487,7 @@
         "packages/adapters/expo-quick-actions/src/types/QuickActionLike.ts": "3d2047675637db1b01e569dd88e7c98af2239b6e2494b9c06abbb51e0491548f",
         "packages/adapters/expo-quick-actions/src/types/QuickActionsLike.ts": "38fa4f51cf71b81444937adff6596b8b748135aa444a16b953160563f31d5e8f",
         "packages/adapters/expo-quick-actions/src/utils/getActionObservation.ts": "bcdc13b8c8c16f3a557793b76bd9a3b3cd6cc67e72163bff9d0d63828b01dd5f",
-        "packages/adapters/react-native/README.md": "27d2ee1b0f9be02753da1636fb82f1df2d16a18b03c575677302dacff9c9bd15",
+        "packages/adapters/react-native/README.md": "78d9eded1532d98d15794073e7cba038a9054c3df9bec9c659d01e361d0bbdff",
         "packages/adapters/react-native/skills/linking-source/SKILL.md": "1feb902a498976b18b5649a5afbed3ef8e422b46d6a638153d16af3ba6a46011",
         "packages/adapters/react-native/src/fakeExpoLinking.fixture.ts": "c0429a4250dea561aea1faa4d341ce42382042a5b59d4304800063d22e0fee0e",
         "packages/adapters/react-native/src/linking.test.ts": "3228d944c52e8ec05ecbc4a5c8edc38291ded2d4edc31fb5269d383db940624d",
@@ -567,11 +565,13 @@
         "packages/react/src/hooks/useSourceStatus.ts": "bb7a8b83f2227d2ae492be450acee864539a0716616b645c9eff1ef394dc6000",
         "packages/react/src/types/Register.ts": "e4de0a23a71cfbe262bba0e2311e0bbb28d52d8e5913969a5b6a4cddf1824d15"
       },
-      "head": "e7aa78e80f394575687174fceb8c5f561557025f",
-      "outcome": "no-change",
-      "reason": "The skill says nothing about which tests ran.",
+      "head": "0e68787083f9c5c6d908de9020ac4ceb8565aea4",
+      "outcome": "updated",
+      "reason": "It says expo-notifications 57 or 58.",
       "evidence": [
-        "Changed: docs/sources/chime.md at e7aa78e80f394575687174fceb8c5f561557025f"
+        "_artifacts/domain_map.yaml",
+        "_artifacts/skill_tree.yaml",
+        "packages/adapters/expo-notifications/skills/expo-notifications-source/SKILL.md"
       ]
     },
     "source:CONTRIBUTING.md": {
@@ -721,16 +721,14 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "af3627c3f395109bf71a01594775da464e93b276a53703eecd291a812da753fc",
+      "fingerprint": "8c76be05a9782a5faf0d28900819ea58648be4e76c9c71dfecdbc0c6fb96af06",
       "snapshot": {
-        "CHANGELOG.md": "87ef10394afc1888d03fecd8d0a9353387d3d178be2bf5242ba18524aae8f23b"
+        "CHANGELOG.md": "e3d2d78e30b536eb3d6dfd5608a7973ee2b076d7eb405b6fface5111856221dd"
       },
-      "head": "1614449bbdcc519bd6c34333fad54e7025729c80",
+      "head": "0e68787083f9c5c6d908de9020ac4ceb8565aea4",
       "outcome": "no-change",
-      "reason": "The skills tell an app to take its presses from the Chime source and to leave the queue to it, and both stay as they are. What the source does with a press when its Junction is disposed, and how a lifetime of null is read, are on the pages of the source, and no skill describes them.",
-      "evidence": [
-        "Changed: CHANGELOG.md at 1614449bbdcc519bd6c34333fad54e7025729c80"
-      ]
+      "reason": "No behavior that a skill describes changed.",
+      "evidence": ["CHANGELOG.md"]
     },
     "source:README.md": {
       "fingerprint": "35e14c200c896fb9d2ba1d656b6900dcabba2e4fcd44bc3dd279e6c9b3d08cdc",
@@ -4487,6 +4485,36 @@
       "evidence": [
         "Changed: scripts/verify-lint-rules.mjs at 55458bdbfad463d23c32738cb5c087051f14eb0e"
       ]
+    },
+    "source:packages/adapters/expo-notifications/tsconfig.expo-58.json": {
+      "fingerprint": "45fcfb55064192776d48562d6c672088649a63eca1183c28b278ff20cd3add7e",
+      "snapshot": {
+        "packages/adapters/expo-notifications/tsconfig.expo-58.json": "5f62cfa44753d0d9ed98b3a8b617696416180453c13cbaeb755a3c65d019e43a"
+      },
+      "head": "0e68787083f9c5c6d908de9020ac4ceb8565aea4",
+      "outcome": "no-change",
+      "reason": "No behavior that a skill describes changed.",
+      "evidence": ["packages/adapters/expo-notifications/tsconfig.expo-58.json"]
+    },
+    "source:packages/adapters/react-native/src/linking.contracts.ts": {
+      "fingerprint": "4a5b436ff0dbc47b4b60813aa7f2a53bfe9972d44a2b8364725046613c96abe7",
+      "snapshot": {
+        "packages/adapters/react-native/src/linking.contracts.ts": "eb247a479cbd01fb52d26ade9d79c77b3a8a685842c80e9505284fa4fb02444d"
+      },
+      "head": "0e68787083f9c5c6d908de9020ac4ceb8565aea4",
+      "outcome": "no-change",
+      "reason": "No behavior that a skill describes changed.",
+      "evidence": ["packages/adapters/react-native/src/linking.contracts.ts"]
+    },
+    "source:packages/adapters/react-native/tsconfig.expo-58.json": {
+      "fingerprint": "f60b93a333e6a485a8936958c530d839f095c911f4f9ffe0c6e9276e8dc8209f",
+      "snapshot": {
+        "packages/adapters/react-native/tsconfig.expo-58.json": "9b26c03d97f324f34a4a306f4f8593d71ed1ead98ee836de43bc500ce43055b0"
+      },
+      "head": "0e68787083f9c5c6d908de9020ac4ceb8565aea4",
+      "outcome": "no-change",
+      "reason": "No behavior that a skill describes changed.",
+      "evidence": ["packages/adapters/react-native/tsconfig.expo-58.json"]
     }
   }
 }
