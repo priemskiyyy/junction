@@ -85,7 +85,7 @@ Junction configures nothing. Presses reach the app once it is set up for notific
 
 ## Tests
 
-- **Ran**: the source through a real Junction against an in-process fake of expo-notifications 57.0.21, modelled on its kept last response, its emitter that drops a press when JavaScript has no listener, and the press that reaches both the kept response and a listener added just then; the conformance suite; type contracts against expo-notifications 57.0.21's declarations.
+- **Ran**: the source through a real Junction against an in-process fake of expo-notifications 57.0.21, modelled on its kept last response, its emitter that drops a press when JavaScript has no listener, and the press that reaches both the kept response and a listener added just then; the conformance suite; type contracts against the declarations of expo-notifications 57.0.21 and 58.1.12. The native code of 57.0.26 and 58.1.12 was compared, and it reports a press in the same way.
 - **Did not run**: a device, APNs or FCM. When a press reaches JavaScript, and whether native keeps it, is decided by the platform.
 
 ## License

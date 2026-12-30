@@ -494,7 +494,7 @@ skills:
     package: packages/adapters/expo-notifications
     path: skills/expo-notifications-source/SKILL.md
     description: "Use when routing notification presses through Junction with
-      @priemskiyyy/junction-expo-notifications and expo-notifications 57:
+      @priemskiyyy/junction-expo-notifications and expo-notifications 57 or 58:
       turning a tap on a notification or one of its action buttons, the press
       that launched the app included, into an intent routed by the action,
       reading a reply's typed text, handling a launch press that arrives twice,

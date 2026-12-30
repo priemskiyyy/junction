@@ -678,7 +678,7 @@ skills:
   - name: expo-notifications-source
     slug: expo-notifications-source
     domain: sources
-    description: "Use when routing notification presses through Junction with @priemskiyyy/junction-expo-notifications and expo-notifications 57: turning a tap on a notification or one of its action buttons, the press that launched the app included, into an intent routed by the action, reading a reply's typed text, handling a launch press that arrives twice, deduplicating presses by notification, and clearing the press Expo keeps. Not for notifications that arrive without a press, scheduling or permissions, declaring intents (declare-intents) or starting the Junction (junction-runtime)."
+    description: "Use when routing notification presses through Junction with @priemskiyyy/junction-expo-notifications and expo-notifications 57 or 58: turning a tap on a notification or one of its action buttons, the press that launched the app included, into an intent routed by the action, reading a reply's typed text, handling a launch press that arrives twice, deduplicating presses by notification, and clearing the press Expo keeps. Not for notifications that arrive without a press, scheduling or permissions, declaring intents (declare-intents) or starting the Junction (junction-runtime)."
     packages:
       - "@priemskiyyy/junction-expo-notifications"
     tasks:

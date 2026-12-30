@@ -102,7 +102,7 @@ Junction reads what the operating system delivers and configures nothing. Links 
 
 ## Tests
 
-- **Ran**: the source through a real Junction against in-process fakes of React Native 0.86.3's `Linking` and expo-linking 57.0.11 (whose listener and launch read are React Native's, with Expo's own cached URL beside them); the conformance suite for both; type contracts against react-native 0.86.3's default declarations, its `react-native-strict-api` declarations (the default from 0.87), and expo-linking 57.0.11's.
+- **Ran**: the source through a real Junction against in-process fakes of React Native 0.86.3's `Linking` and expo-linking 57.0.11 (whose listener and launch read are React Native's, with Expo's own cached URL beside them); the conformance suite for both; type contracts against react-native 0.86.3's default declarations, its `react-native-strict-api` declarations (the default from 0.87), those of react-native 0.88.2, and those of expo-linking 57.0.11 and 58.0.18.
 - **Did not run**: a device, a simulator or React Native's native modules. Whether Universal Links and App Links verify is decided by your native configuration.
 
 ## License
