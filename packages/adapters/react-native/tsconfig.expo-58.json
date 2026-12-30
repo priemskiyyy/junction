@@ -1,0 +1,13 @@
+// The same contracts, over the modules of Expo SDK 58.
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "src/*": ["./src/*"],
+      "expo-linking": ["../../../node_modules/expo-linking-58"],
+      "react-native": [
+        "../../../node_modules/react-native-88/types_generated/index.d.ts"
+      ]
+    }
+  }
+}

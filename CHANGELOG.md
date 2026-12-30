@@ -1,5 +1,13 @@
 # Changelog
 
+## @priemskiyyy/junction-react-native - Unreleased
+
+- It takes React Native 0.88 and the `expo-linking` of Expo SDK 58 too.
+
+## @priemskiyyy/junction-expo-notifications - Unreleased
+
+- It takes the `expo-notifications` of Expo SDK 58 too.
+
 ## @priemskiyyy/junction 0.1.3 - 2026-12-30
 
 - `@priemskiyyy/junction/chime` is a source over [Chime](https://github.com/priemskiyyy/chime): `sources: { presses: notifications({ chime }) }`. It takes presses and foreground actions from `chime.interactions`, typed by the schema of the Chime, and Junction's inbox is the only queue where they wait. An app with a Chime uses it instead of `@priemskiyyy/junction-expo-notifications`, which stays for an app without one. To change over, remove your own `chime.interactions.consume()` and handle the intents with `junction.subscribe()` or `useIntent()`. When no route takes a press, the status of the source has an error whose `cause` names the notification and its button. A press that a Junction had not finished taking when it was disposed stays in the Chime as `uncertain`.

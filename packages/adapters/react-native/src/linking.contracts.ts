@@ -17,8 +17,9 @@ declare const appState: typeof AppState;
 
 expectTypeOf(reactNativeLinking).toExtend<LinkingLike>();
 expectTypeOf(expoLinking).toExtend<LinkingLike>();
-expectTypeOf(reactNativeLinking.getInitialURL).returns.resolves.toEqualTypeOf<
-  string | null
+// `tsconfig.expo-58.json` puts React Native 0.88 here, which says `undefined` too.
+expectTypeOf(reactNativeLinking.getInitialURL).returns.resolves.toExtend<
+  string | null | undefined
 >();
 expectTypeOf(expoLinking.getInitialURL).returns.resolves.toEqualTypeOf<
   string | null
