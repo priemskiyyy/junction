@@ -508,7 +508,7 @@ export const mutants = [
   },
   {
     file: "packages/core/src/chime/notifications.ts",
-    find: "return !isDisposed;",
+    find: "return !disposed;",
     replace: "return true;",
     describes: "a press lost with the Junction that took it and was disposed",
   },

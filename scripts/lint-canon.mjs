@@ -60,7 +60,7 @@ const eslint = new ESLint({
         "packages/*/src/index.ts",
         "packages/adapters/*/src/index.ts",
         "packages/integrations/*/src/index.ts",
-        "packages/core/src/{mock,testing}.ts",
+        "packages/core/src/{chime,mock,testing}.ts",
       ],
     }),
     ...node({ files: ["{scripts,evals}/**/*.mjs", "*.config.js"] }),
