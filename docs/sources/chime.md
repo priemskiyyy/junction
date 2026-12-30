@@ -131,5 +131,6 @@ Put the recipient into the data of the notification, or take it from the `audien
 ## Tests
 
 - **Ran**: the source through a real Junction against an in-process fake of the queue of Chime 0.1.1, the conformance suite, and type contracts.
+- **Ran by hand in Node**: Junction 0.1.3 as it is packed, over the real Chime 0.1.1 and 0.2.0 with its mock adapter. A press became an intent, also one that waited in the background.
 - **Ran by hand**: an app with a Chime and a Junction on an iPhone and an Android phone, with notifications that the app showed itself, see [the run](/verification#a-chime-and-a-junction-on-two-phones).
 - **Did not run**: a push from a server.
