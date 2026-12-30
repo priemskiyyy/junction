@@ -1,6 +1,6 @@
 ---
 name: expo-notifications-source
-description: "Use when routing notification presses through Junction with @priemskiyyy/junction-expo-notifications and expo-notifications 57: turning a tap on a notification or one of its action buttons, the press that launched the app included, into an intent routed by the action, reading a reply's typed text, handling a launch press that arrives twice, deduplicating presses by notification, and clearing the press Expo keeps. Not for notifications that arrive without a press, scheduling or permissions, declaring intents (declare-intents) or starting the Junction (junction-runtime)."
+description: "Use when routing notification presses through Junction with @priemskiyyy/junction-expo-notifications and expo-notifications 57 or 58: turning a tap on a notification or one of its action buttons, the press that launched the app included, into an intent routed by the action, reading a reply's typed text, handling a launch press that arrives twice, deduplicating presses by notification, and clearing the press Expo keeps. Not for notifications that arrive without a press, scheduling or permissions, declaring intents (declare-intents) or starting the Junction (junction-runtime)."
 metadata:
   purpose: "Teach how to turn every press on a notification or one of its actions into one routed, validated intent, how the press that launched the app is read and why it can arrive twice, and when the per-notification-action occurrence policy deduplicates correctly and when it drops a real press."
   type: core
