@@ -158,10 +158,10 @@
       ]
     },
     "skill:packages/adapters/react-native/skills/linking-source/SKILL.md": {
-      "fingerprint": "7e0f21517ce498c1367fdd52c9b9a1d1bfe036ce13d60c296a5f20988b3efc80",
+      "fingerprint": "24d27b8297453770df9c63207e611b834d0f475b1b595a876bcd8a5649fce42d",
       "snapshot": {
         "docs/sources/linking.md": "058fbd21f6b432f05edcb256ac68f89ec8202d94e0081e631807e31eb25f614d",
-        "packages/adapters/react-native/README.md": "78d9eded1532d98d15794073e7cba038a9054c3df9bec9c659d01e361d0bbdff",
+        "packages/adapters/react-native/README.md": "7a30c2e88ce96f38a638ee33e7588b5e27325ebbc763de8d86d987abadb19beb",
         "packages/adapters/react-native/skills/linking-source/SKILL.md": "4ff3f7e12912933a2b083abdb5f1012c5633c6781fe3c1072333c6b1eb633457",
         "packages/adapters/react-native/src/fakeExpoLinking.fixture.ts": "c0429a4250dea561aea1faa4d341ce42382042a5b59d4304800063d22e0fee0e",
         "packages/adapters/react-native/src/linking.test.ts": "3228d944c52e8ec05ecbc4a5c8edc38291ded2d4edc31fb5269d383db940624d",
@@ -171,11 +171,11 @@
         "packages/adapters/react-native/src/types/LinkingSourceOptions.ts": "c8b64f0ee7dafbabbb9579c1c3899f8c0f01399b6281b91a52715d8d29e512c1",
         "packages/adapters/react-native/src/utils/constants/linking.ts": "8c0f97e3ff9980afbf8b622f29afb24e06ecd36e91a196b250484bfde14e0bdd"
       },
-      "head": "53ef4790f7351ab12857be52accc8b17258cad98",
+      "head": "1e0b747d70cf07baac7d11e2eaddea2580a47682",
       "outcome": "no-change",
-      "reason": "Only the versions and a run on two phones; what the skills teach is the same.",
+      "reason": "React Native 0.89 is only a wider range; Linking and AppState are the same there",
       "evidence": [
-        "Changed: packages/adapters/react-native/skills/linking-source/SKILL.md at 53ef4790f7351ab12857be52accc8b17258cad98"
+        "Changed: packages/adapters/react-native/README.md at 1e0b747d70cf07baac7d11e2eaddea2580a47682"
       ]
     },
     "skill:packages/core/skills/bind-accounts/SKILL.md": {
@@ -384,7 +384,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "52e9f84d435d309df438f6a3758b2f76dfe80b4c2e75cf5327ae29796e3a989b",
+      "fingerprint": "d1cc5964b7eb99d7e37063c72d2dcbf07fa841211dcf0937f6b04c1efd7f812a",
       "snapshot": {
         "_artifacts/domain_map.yaml": "63b6ca30353d063bcc295db88c10cff25dc5667e0c0b07944ae940f979bfa46b",
         "_artifacts/skill_spec.md": "45da4266bf02f9ce36f74f9fae295cdefba1cdd675685e2c46ca8ef324c44867",
@@ -489,7 +489,7 @@
         "packages/adapters/expo-quick-actions/src/types/QuickActionLike.ts": "3d2047675637db1b01e569dd88e7c98af2239b6e2494b9c06abbb51e0491548f",
         "packages/adapters/expo-quick-actions/src/types/QuickActionsLike.ts": "38fa4f51cf71b81444937adff6596b8b748135aa444a16b953160563f31d5e8f",
         "packages/adapters/expo-quick-actions/src/utils/getActionObservation.ts": "bcdc13b8c8c16f3a557793b76bd9a3b3cd6cc67e72163bff9d0d63828b01dd5f",
-        "packages/adapters/react-native/README.md": "78d9eded1532d98d15794073e7cba038a9054c3df9bec9c659d01e361d0bbdff",
+        "packages/adapters/react-native/README.md": "7a30c2e88ce96f38a638ee33e7588b5e27325ebbc763de8d86d987abadb19beb",
         "packages/adapters/react-native/skills/linking-source/SKILL.md": "4ff3f7e12912933a2b083abdb5f1012c5633c6781fe3c1072333c6b1eb633457",
         "packages/adapters/react-native/src/fakeExpoLinking.fixture.ts": "c0429a4250dea561aea1faa4d341ce42382042a5b59d4304800063d22e0fee0e",
         "packages/adapters/react-native/src/linking.test.ts": "3228d944c52e8ec05ecbc4a5c8edc38291ded2d4edc31fb5269d383db940624d",
@@ -567,11 +567,11 @@
         "packages/react/src/hooks/useSourceStatus.ts": "bb7a8b83f2227d2ae492be450acee864539a0716616b645c9eff1ef394dc6000",
         "packages/react/src/types/Register.ts": "e4de0a23a71cfbe262bba0e2311e0bbb28d52d8e5913969a5b6a4cddf1824d15"
       },
-      "head": "53ef4790f7351ab12857be52accc8b17258cad98",
+      "head": "1e0b747d70cf07baac7d11e2eaddea2580a47682",
       "outcome": "no-change",
-      "reason": "Only the versions and a run on two phones; what the skills teach is the same.",
+      "reason": "React Native 0.89 is only a wider range; Linking and AppState are the same there",
       "evidence": [
-        "Changed: packages/adapters/expo-notifications/skills/expo-notifications-source/SKILL.md, packages/adapters/react-native/skills/linking-source/SKILL.md at 53ef4790f7351ab12857be52accc8b17258cad98"
+        "Changed: packages/adapters/react-native/README.md at 1e0b747d70cf07baac7d11e2eaddea2580a47682"
       ]
     },
     "source:CONTRIBUTING.md": {
@@ -721,15 +721,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "134786a0aba27b039d30de8d33102dc6048f60accd693d742fc5c724966edbfc",
+      "fingerprint": "7acba6caad4617f186249b5b902a0165706ec1536987c597d7aa400b9bbf9f6e",
       "snapshot": {
-        "CHANGELOG.md": "c36dd9ba85be3bcb4985d7779f83a5d8af93ba9f510c72f297919bf99a911509"
+        "CHANGELOG.md": "6694f600f375a0974e3eb3dd8e0899a57cce61b68b9ee70cac4f52fa665eb2f2"
       },
-      "head": "53ef4790f7351ab12857be52accc8b17258cad98",
+      "head": "1e0b747d70cf07baac7d11e2eaddea2580a47682",
       "outcome": "no-change",
-      "reason": "Only the versions and a run on two phones; what the skills teach is the same.",
+      "reason": "React Native 0.89 is only a wider range; Linking and AppState are the same there",
       "evidence": [
-        "Changed: CHANGELOG.md at 53ef4790f7351ab12857be52accc8b17258cad98"
+        "Changed: CHANGELOG.md at 1e0b747d70cf07baac7d11e2eaddea2580a47682"
       ]
     },
     "source:README.md": {
@@ -853,15 +853,15 @@
       ]
     },
     "source:docs/verification.md": {
-      "fingerprint": "f7ebd6805a6a3e8fe53b4773415608c1a99aa6c4625673d6610668a9c6523cd8",
+      "fingerprint": "16822c44a2412d304731a26fa9e9dc242a2c3cf087111cd666713269c2e02730",
       "snapshot": {
-        "docs/verification.md": "270387d3f928f169114ce8b6f88dec2d509c6f60663804bd618635ecd7ea0e4b"
+        "docs/verification.md": "e550ad6c6b8070439d3fe69f0695e0d0881ce83214c1f7c58f3d81d2bd0e3de1"
       },
-      "head": "53ef4790f7351ab12857be52accc8b17258cad98",
+      "head": "1e0b747d70cf07baac7d11e2eaddea2580a47682",
       "outcome": "no-change",
-      "reason": "Only the versions and a run on two phones; what the skills teach is the same.",
+      "reason": "React Native 0.89 is only a wider range; Linking and AppState are the same there",
       "evidence": [
-        "Changed: docs/verification.md at 53ef4790f7351ab12857be52accc8b17258cad98"
+        "Changed: docs/verification.md at 1e0b747d70cf07baac7d11e2eaddea2580a47682"
       ]
     },
     "source:eslint.config.js": {
@@ -4517,6 +4517,18 @@
       "outcome": "no-change",
       "reason": "No behavior that a skill describes changed.",
       "evidence": ["packages/adapters/react-native/tsconfig.expo-58.json"]
+    },
+    "source:packages/adapters/react-native/tsconfig.react-native-89.json": {
+      "fingerprint": "81fc1df91ad9e666f2b6b8f782f2388bcb3ff31805163fbf5562526b2859fe6c",
+      "snapshot": {
+        "packages/adapters/react-native/tsconfig.react-native-89.json": "9b1025956181ef5b9e9ca5f8a8ce511443038729a8c610eb3ccfc5b313919cc3"
+      },
+      "head": "1e0b747d70cf07baac7d11e2eaddea2580a47682",
+      "outcome": "no-change",
+      "reason": "React Native 0.89 is only a wider range; Linking and AppState are the same there",
+      "evidence": [
+        "Changed: packages/adapters/react-native/tsconfig.react-native-89.json at 1e0b747d70cf07baac7d11e2eaddea2580a47682"
+      ]
     }
   }
 }
