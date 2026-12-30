@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to turn every press on a notification or one of its actions into one routed, validated intent, how the press that launched the app is read and why it can arrive twice, and when the per-notification-action occurrence policy deduplicates correctly and when it drops a real press."
   type: core
   library: "@priemskiyyy/junction-expo-notifications"
-  library_version: "0.1.2"
+  library_version: "0.1.3"
 sources:
   - src/notifications.ts
   - src/utils/getPressObservation.ts
